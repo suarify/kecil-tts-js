@@ -544,6 +544,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       lastAudio = audio;
       currentWav = encodeWav(audio, sampleRate);
       $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
+      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
       $('audioOut').hidden = false;
       $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
       drawWave(audio);
