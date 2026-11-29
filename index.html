@@ -26,6 +26,7 @@
     body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
     .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
     .topbar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:20px; box-shadow:0 8px 26px #0a2b3a0d; }
+    .topbar h2 { margin:0 0 10px; }
     .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
     .topbar a { color:var(--accent); font-weight:600; text-decoration:none; }
     .topbar a:hover { text-decoration:underline; }
@@ -110,9 +111,19 @@
   <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">🌙</button>
 
   <div class="wrap">
+    <header class="hero">
+      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
+      <div>
+        <p class="eyebrow">@suarify/kecil-tts</p>
+        <h1>Kecil-TTS browser test</h1>
+        <p class="sub">Malay text to speech, fully on your device. No API key, no server.</p>
+      </div>
+    </header>
+
     <div class="topbar">
+      <h2>Get started</h2>
       <div class="topbar-row">
-        <div><strong>@suarify/kecil-tts</strong> · <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a></div>
+        <div><a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a></div>
         <div class="install">
           <code id="installCmd">npm i @suarify/kecil-tts</code>
           <button id="copyInstall">Copy</button>
@@ -127,16 +138,9 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
     </div>
 
-    <header class="hero">
-      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
-      <div>
-        <p class="eyebrow">@suarify/kecil-tts</p>
-        <h1>Kecil-TTS browser test</h1>
-        <p class="sub">Malay text to speech, fully on your device. No API key, no server.</p>
-      </div>
-    </header>
-
-    <section class="card">
+    <details id="tryDetails" class="card" open>
+      <summary>Try It</summary>
+      <div class="details-body">
       <div class="text-wrap">
         <label>Text
           <textarea id="text" disabled>Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
@@ -194,7 +198,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <h3 style="margin-top:18px">Log</h3>
       <pre id="log">Ready — load the model to begin.</pre>
-    </section>
+      </div>
+    </details>
 
     <section class="card">
       <h2>Available voices &amp; versions</h2>
@@ -502,11 +507,15 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       $('version').disabled = true;
       $('speed').disabled = true;
       $('generate').disabled = true;
-      $('loadOverlay').hidden = false;
+      $('loadOverlay').hidden = !$('tryDetails').open;
       $('overlayLoad').disabled = false;
       $('overlayLoad').textContent = 'Load model';
       overlayLog(reason);
     }
+    $('tryDetails').addEventListener('toggle', () => {
+      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
+      else if (!modelReady) requireLoad('Load the model to continue.');
+    });
     $('overlayLoad').addEventListener('click', async () => {
       $('overlayLoad').disabled = true;
       $('overlayLoad').textContent = 'Loading…';
