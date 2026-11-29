@@ -11,7 +11,7 @@ A zero-build browser page that imports the package source directly and checks th
 4. Generated audio auto-plays, shows a waveform, duration/sample count and a small ⬇ download button.
 5. **Effects** and **Sample code** are collapsed by default — expand them when needed. Each code snippet has a **Try it** button that runs it and prints the result in the log.
 
-The header uses the animated chick GIF (`chick_animation.gif`) from the Kecil image set.
+The header uses the animated chick GIF (`chick_animation.gif`), and a mid-page brand strip shows the Suarify logo with links to the original Hugging Face Space and suarify.my.
 
 ## Run
 

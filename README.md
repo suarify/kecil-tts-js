@@ -16,6 +16,8 @@ Inspired by [Kokoro](https://github.com/hexgrad/kokoro), Kecil-TTS fills a real 
 
 Built on `sahilmahendrakar/Paradee-8M-v1.3`, Kokoro-82M and Chatterbox. See [`NOTICE`](NOTICE) for model credits and licenses.
 
+<img src="https://raw.githubusercontent.com/suarify/kucing-tts-js/main/sample/client-side-testing/suarify-logo.png" width="48" alt="Suarify logo" /> Built by [Suarify](https://suarify.my). Original browser demo: [Kecil-TTS web Space](https://huggingface.co/spaces/Suarify/kecil-tts-web).
+
 - Runs the 8 MB ONNX models locally with [transformers.js](https://github.com/huggingface/transformers.js) — no API key, no server required.
 - WebGPU in browsers (WASM fallback), CPU in Node.js.
 - Malay text normalization + G2P are bundled, so consumers ship no extra lexicon files.
