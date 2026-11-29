@@ -36,6 +36,10 @@
     .quickstart { margin-top:12px; position:relative; }
     .quickstart > button { position:absolute; right:10px; top:10px; font-size:.74rem; padding:5px 9px; }
     .quickstart pre { padding-right:76px; }
+    .brand { display:flex; align-items:center; gap:16px; }
+    .brand img { width:54px; height:54px; flex:none; border-radius:14px; border:1px solid var(--line); }
+    .brand a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .brand a:hover { text-decoration:underline; }
     .hero { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
     .hero img { width:76px; height:76px; flex:none; border-radius:18px; padding:6px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 30px #0a2b3a18; }
     .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
@@ -123,7 +127,7 @@
     <div class="topbar">
       <h2>Get started</h2>
       <div class="topbar-row">
-        <div><a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a></div>
+        <div><a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a> · <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">HF Space ↗</a></div>
         <div class="install">
           <code id="installCmd">npm i @suarify/kecil-tts</code>
           <button id="copyInstall">Copy</button>
@@ -208,6 +212,14 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <div id="voiceList"></div>
       </div>
     </details>
+
+    <section class="card brand">
+      <img src="./suarify-logo.png" alt="Suarify logo" />
+      <div>
+        <h2 style="margin:0 0 4px">Built by Suarify</h2>
+        <p class="note" style="margin:0">Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> · <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a></p>
+      </div>
+    </section>
 
     <details id="codeDetails">
       <summary>Sample code — click to expand <span class="tag">copy &amp; try</span></summary>
