@@ -10,6 +10,12 @@ Malay text-to-speech for **browsers and Node.js**, wrapped as an npm package aro
 
 **Live demo:** [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) (hosted from the [`gh-pages`](https://github.com/suarify/kucing-tts-js/tree/gh-pages) branch).
 
+## Why this exists
+
+Inspired by [Kokoro](https://github.com/hexgrad/kokoro), Kecil-TTS fills a real gap: there was no lightweight, easy-to-use **Bahasa Malaysia** text-to-speech model under 8 MB that runs on a plain CPU — and directly in a browser. The models here have 7.9M parameters, download in one small ONNX file, and need no GPU, API key or server round-trip. This package makes them usable from any frontend or Node.js service with a few lines of code.
+
+Built on `sahilmahendrakar/Paradee-8M-v1.3`, Kokoro-82M and Chatterbox. See [`NOTICE`](NOTICE) for model credits and licenses.
+
 - Runs the 8 MB ONNX models locally with [transformers.js](https://github.com/huggingface/transformers.js) — no API key, no server required.
 - WebGPU in browsers (WASM fallback), CPU in Node.js.
 - Malay text normalization + G2P are bundled, so consumers ship no extra lexicon files.
