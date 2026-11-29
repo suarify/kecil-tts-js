@@ -12,129 +12,90 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f5f8fa;
-      --card: #ffffff;
-      --ink: #173042;
-      --muted: #5c7484;
-      --line: #d9e5ec;
-      --accent: #0f9b9b;
-      --accent-soft: #e4f6f5;
-      --code-bg: #10232f;
-      --code-ink: #d9ecf2;
+      --bg: #f5f8fa; --card: #fff; --ink: #173042; --muted: #5c7484;
+      --line: #d9e5ec; --accent: #0f9b9b; --accent-soft: #e4f6f5;
+      --code-bg: #10232f; --code-ink: #d9ecf2;
       font-family: 'Outfit', system-ui, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1b26;
-        --card: #142735;
-        --ink: #e6f1f6;
-        --muted: #9db1bf;
-        --line: #274055;
-        --accent: #45d6cf;
-        --accent-soft: #173d42;
-        --code-bg: #08151e;
-      }
+      :root { --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e; }
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      min-height: 100vh;
-    }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 72px; }
-    .hero { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
-    .hero img {
-      width: 76px; height: 76px; flex: none;
-      border-radius: 18px; padding: 8px;
-      background: var(--card); border: 1px solid var(--line);
-      box-shadow: 0 10px 30px #0a2b3a18;
-    }
-    .eyebrow { margin: 0; color: var(--accent); font-weight: 600; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { font-family: 'Sora', 'Outfit', sans-serif; font-size: 1.75rem; margin: 2px 0 2px; letter-spacing: -.02em; }
-    h2 { font-family: 'Sora', 'Outfit', sans-serif; font-size: 1.05rem; margin: 0 0 14px; }
-    h3 { font-size: .95rem; margin: 0; font-weight: 600; }
-    .sub { margin: 0; color: var(--muted); font-size: .95rem; }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      padding: 20px; margin-bottom: 18px; box-shadow: 0 8px 26px #0a2b3a0d;
-    }
-    label { display: block; font-weight: 500; font-size: .9rem; color: var(--muted); }
-    textarea, select, input[type=range] { width: 100%; font: inherit; margin-top: 6px; }
-    textarea, select {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--bg); color: var(--ink); font-family: 'Outfit', sans-serif;
-    }
-    textarea { min-height: 104px; resize: vertical; }
-    textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 14px; margin: 14px 0; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-    button {
-      font: 600 .9rem 'Outfit', sans-serif; padding: 9px 16px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
-      transition: transform .12s ease, border-color .12s ease, background .12s ease;
-    }
-    button:hover { transform: translateY(-1px); border-color: var(--accent); }
-    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    button.primary:hover { filter: brightness(1.08); }
-    audio { width: 100%; margin: 8px 0 14px; }
-    pre {
-      background: var(--code-bg); color: var(--code-ink); border-radius: 12px;
-      padding: 14px 16px; overflow: auto;
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: .82rem; line-height: 1.65; margin: 0;
-      font-variant-ligatures: none; tab-size: 2;
-    }
-    #log { height: 160px; white-space: pre-wrap; }
-    .note { color: var(--muted); font-size: .88rem; margin: 0 0 16px; }
-    .snippet { margin-bottom: 18px; }
-    .snippet-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-    .head-actions { display: flex; gap: 6px; flex: none; }
-    .copy, .try { font-size: .78rem; padding: 5px 11px; }
-    .try { border-color: var(--accent); color: var(--accent); }
-    .try:hover { background: var(--accent-soft); }
-    .fx-preview { width: 100%; margin-top: 10px; }
-    .purpose { margin: 0 0 8px; color: var(--muted); font-size: .82rem; }
-    .fx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 12px; }
-    .fx-grid fieldset { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0; }
-    .fx-grid legend { font-weight: 600; font-size: .82rem; padding: 0 6px; }
-    .fx-row { margin: 8px 0; }
-    .fx-row .lbl { display: flex; justify-content: space-between; font-size: .76rem; }
-    .fx-row input { width: 100%; accent-color: var(--accent); }
-    .voice-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    .voice-table td { border-top: 1px solid var(--line); padding: 9px 6px; vertical-align: top; }
-    .chip { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .72rem; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 8px; margin: 2px 3px 0 0; }
-    .tag {
-      display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
-      color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 9px; margin-left: 8px;
-    }
-    code { font-family: inherit; }
-    /* syntax colors (dark code panel) */
-    .tok-keyword { color: #c792ea; }
-    .tok-string { color: #c3e88d; }
-    .tok-number { color: #f78c6c; }
-    .tok-comment { color: #7d94a3; font-style: italic; }
-    .tok-fn { color: #82aaff; }
-    .tok-const { color: #ffcb6b; }
-    @media (max-width: 700px) {
-      .row { grid-template-columns: 1fr; }
-      pre { font-size: .76rem; }
-    }
+    body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
+    .hero { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
+    .hero img { width:76px; height:76px; flex:none; border-radius:18px; padding:6px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 30px #0a2b3a18; }
+    .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-family:'Sora',sans-serif; font-size:1.75rem; margin:2px 0; letter-spacing:-.02em; }
+    h2 { font-family:'Sora',sans-serif; font-size:1rem; margin:0 0 12px; }
+    h3 { font-size:.92rem; margin:0; font-weight:600; }
+    .sub, .note, .muted { color:var(--muted); font-size:.88rem; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    label { display:block; font-weight:500; font-size:.9rem; color:var(--muted); }
+    textarea, select, input[type=range] { width:100%; font:inherit; margin-top:6px; }
+    textarea, select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; }
+    textarea { min-height:104px; resize:vertical; }
+    textarea:disabled, select:disabled, input:disabled { opacity:.55; cursor:not-allowed; }
+    .row { display:grid; grid-template-columns:1fr 1fr .8fr; gap:14px; margin:14px 0; }
+    button { font:600 .9rem 'Outfit',sans-serif; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; transition:transform .12s, border-color .12s; }
+    button:hover:not(:disabled) { transform:translateY(-1px); border-color:var(--accent); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .generate-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:14px; }
+    .check { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--muted); }
+    .check input { width:auto; margin:0; accent-color:var(--accent); }
+    .audio-out { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+    #wave { width:100%; height:74px; display:block; border-radius:8px; background:var(--card); }
+    .audio-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; }
+    .icon-btn { width:38px; height:38px; padding:0; font-size:1.1rem; border-radius:10px; flex:none; }
+    audio { width:100%; }
+    pre { background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow:auto; font-family:'JetBrains Mono',monospace; font-size:.82rem; line-height:1.65; margin:0; font-variant-ligatures:none; }
+    #log { height:150px; white-space:pre-wrap; }
+    details { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:0; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    details > summary { list-style:none; cursor:pointer; padding:16px 20px; font-family:'Sora',sans-serif; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    details > summary::-webkit-details-marker { display:none; }
+    details > summary::after { content:'+'; font-size:1.2rem; color:var(--accent); }
+    details[open] > summary::after { content:'−'; }
+    .details-body { padding:0 20px 20px; }
+    .tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 9px; margin-left:8px; }
+    .snippet { margin-bottom:18px; }
+    .snippet-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .head-actions { display:flex; gap:6px; flex:none; }
+    .copy, .try { font-size:.78rem; padding:5px 11px; }
+    .try { border-color:var(--accent); color:var(--accent); }
+    .try:hover { background:var(--accent-soft); }
+    .purpose { margin:0 0 8px; color:var(--muted); font-size:.82rem; }
+    .fx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:12px; }
+    .fx-grid fieldset { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0; }
+    .fx-grid legend { font-weight:600; font-size:.82rem; padding:0 6px; }
+    .fx-row { margin:8px 0; }
+    .fx-row .lbl { display:flex; justify-content:space-between; font-size:.76rem; }
+    .fx-row input { width:100%; accent-color:var(--accent); }
+    .fx-preview { width:100%; margin-top:10px; }
+    .voice-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .voice-table td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
+    .chip { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 8px; margin:2px 3px 0 0; }
+    /* syntax colors */
+    .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
+    .tok-comment { color:#7d94a3; font-style:italic; } .tok-fn { color:#82aaff; }
+    /* loading overlay */
+    .overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28b8; backdrop-filter:blur(4px); z-index:50; padding:20px; }
+    .overlay[hidden] { display:none; }
+    .overlay-card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; width:min(420px,100%); text-align:center; box-shadow:0 24px 70px #0005; }
+    .overlay-card img { width:110px; height:110px; object-fit:contain; }
+    .overlay-card p { color:var(--muted); font-size:.9rem; }
+    .overlay-card pre { text-align:left; max-height:120px; font-size:.72rem; margin-top:14px; }
+    @media (max-width:700px) { .row { grid-template-columns:1fr; } }
   </style>
 
   <script type="importmap">
-    {
-      "imports": {
-        "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm"
-      }
-    }
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm" } }
   </script>
 </head>
 <body>
   <div class="wrap">
     <header class="hero">
-      <img src="./kecil-logo.png" alt="Kecil chick logo" />
+      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
       <div>
         <p class="eyebrow">@suarify/kecil-tts</p>
         <h1>Kecil-TTS browser test</h1>
@@ -143,215 +104,201 @@
     </header>
 
     <section class="card">
-      <h2>Try it</h2>
-      <p class="note">The model (~8.5 MB) downloads from Hugging Face on first use and is then cached by your browser.</p>
-
       <label>Text
-        <textarea id="text">Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
+        <textarea id="text" disabled>Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
       </label>
 
       <div class="row">
         <label>Speaker
-          <select id="voice">
+          <select id="voice" disabled>
             <option value="yati">Yati — female · default</option>
             <option value="michael">Michael — male</option>
             <option value="firdaus">Firdaus — male · early release</option>
             <option value="nicole">Nicole — female</option>
           </select>
         </label>
-        <label>Version
-          <select id="version"></select>
-        </label>
+        <label>Version <select id="version" disabled></select></label>
         <label>Speed: <span id="speedValue">1.0</span>
-          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
         </label>
       </div>
 
-      <div class="actions">
-        <button id="load" class="primary">Load model</button>
-        <button id="speak">Speak (buffered)</button>
-        <button id="stream">Stream (common use case)</button>
-        <button id="download">Download WAV</button>
+      <details id="fxDetails">
+        <summary>Effects <span class="tag">same knobs as the HF Space</span></summary>
+        <div class="details-body">
+          <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
+          <label>Preset
+            <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
+          </label>
+          <div id="fxWidget" class="fx-grid"></div>
+        </div>
+      </details>
+
+      <div class="generate-row">
+        <label class="check"><input id="useStream" type="checkbox" checked /> Stream (recommended)</label>
+        <button id="generate" class="primary" disabled>Generate audio</button>
       </div>
 
-      <div style="margin-top:18px">
-        <h2>Effects <span class="tag">same knobs as the HF Space</span></h2>
-        <p class="note">Choose a preset or move any slider. The generated code at the bottom updates to match these settings.</p>
-        <label>Preset
-          <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
-        </label>
-        <div id="fxWidget" class="fx-grid"></div>
+      <div id="audioOut" class="audio-out" hidden>
+        <canvas id="wave" width="800" height="74"></canvas>
+        <div class="audio-meta">
+          <span id="duration" class="muted"></span>
+          <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
+        </div>
+        <audio id="player" controls></audio>
       </div>
 
-      <audio id="player" controls></audio>
-      <h3>Log</h3>
-      <pre id="log">Ready.</pre>
+      <h3 style="margin-top:18px">Log</h3>
+      <pre id="log">Ready — load the model to begin.</pre>
     </section>
 
     <section class="card">
       <h2>Available voices &amp; versions</h2>
-      <p class="note">These come from <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
+      <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
       <div id="voiceList"></div>
     </section>
 
-    <section class="card">
-      <h2>Sample code <span class="tag">copy &amp; paste · try it</span></h2>
-      <p class="note">Start with the first snippet — it is the most common use case. Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above; the effects snippet at the bottom has its own audio preview. Install in a real app with <code>npm i @suarify/kecil-tts</code>; this page imports the local source directly.</p>
+    <details id="codeDetails">
+      <summary>Sample code — click to expand <span class="tag">copy &amp; try</span></summary>
+      <div class="details-body">
+        <p class="note">Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above.</p>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
-        <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
-        <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
+          <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
+          <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kecil-tts';
 
-// First call loads the model automatically (WebGPU, or WASM fallback) and caches it.
 const chunks = [];
-for await (const pcm of stream('Selamat pagi, boleh saya bantu?', {
-  voice: 'yati',          // yati | michael | firdaus | nicole
-  version: 'v0.5 (latest)',
-  speed: 1,
-})) {
-  chunks.push(pcm);       // Float32Array, ready as soon as it is synthesized
+for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'yati' })) {
+  chunks.push(pcm);
 }
-
-const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
+const audio = concatFloat32(chunks);
+const wav = encodeWav(audio, SAMPLE_RATE);
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
-      </div>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>listVoices() / listVersions() — all speakers &amp; versions</h3><div class="head-actions"><button class="try" data-run="code-list">Try it</button><button class="copy" data-code="code-list">Copy</button></div></div>
-        <p class="purpose">Returns every speaker and published version so you can build voice/version selectors.</p>
-        <pre><code id="code-list">import { listVoices, listVersions } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>listVoices() / listVersions()</h3><div class="head-actions"><button class="try" data-run="code-list">Try it</button><button class="copy" data-code="code-list">Copy</button></div></div>
+          <p class="purpose">Returns every speaker and published version so you can build voice/version selectors.</p>
+          <pre><code id="code-list">import { listVoices, listVersions } from '@suarify/kecil-tts';
 
 const speakers = listVoices();
-// [{ key: 'yati', name: 'Yati', versions: [{ id, label }, ...] }, ...]
-
 const yatiVersions = listVersions('yati');
-const everyVersion = listVersions();   // { yati: [...], michael: [...], ... }</code></pre>
-      </div>
+const everyVersion = listVersions();</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>downloadWav() — trigger a browser download</h3><div class="head-actions"><button class="try" data-run="code-download">Try it</button><button class="copy" data-code="code-download">Copy</button></div></div>
-        <p class="purpose">Saves rendered audio as a .wav file from a browser.</p>
-        <pre><code id="code-download">import { speak, downloadWav } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>downloadWav()</h3><div class="head-actions"><button class="try" data-run="code-download">Try it</button><button class="copy" data-code="code-download">Copy</button></div></div>
+          <p class="purpose">Saves rendered audio as a .wav file from a browser.</p>
+          <pre><code id="code-download">import { speak, downloadWav } from '@suarify/kecil-tts';
 
 const { wav } = await speak('Selamat pagi.');
-downloadWav(wav, { filename: 'selamat-pagi.wav' });
-// In Node: writeFileSync('out.wav', Buffer.from(wav))</code></pre>
-      </div>
+downloadWav(wav, { filename: 'selamat-pagi.wav' });</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>loadTTS() — initialize / reuse the model</h3><div class="head-actions"><button class="try" data-run="code-load">Try it</button><button class="copy" data-code="code-load">Copy</button></div></div>
-        <p class="purpose">Initializes and caches a model instance for repeated synthesis.</p>
-        <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>loadTTS()</h3><div class="head-actions"><button class="try" data-run="code-load">Try it</button><button class="copy" data-code="code-load">Copy</button></div></div>
+          <p class="purpose">Initializes and caches a model instance for repeated synthesis.</p>
+          <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from '@suarify/kecil-tts';
 
 const tts = await loadTTS({
   voice: 'michael',
-  version: VOICE_VERSIONS.michael[0].id,  // or a label: 'v0.3.1 (latest)'
-  device: 'auto',       // webgpu | wasm | cpu (Node)
-  progressCallback: (p) =&gt; console.log(p.status, p.file, p.progress),
-});
-// Instances are cached: speak() and stream() reuse this model.</code></pre>
-      </div>
+  version: VOICE_VERSIONS.michael[0].id,
+  progressCallback: (p) =&gt; console.log(p.status, p.file),
+});</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>speak() — buffered speech + WAV</h3><div class="head-actions"><button class="try" data-run="code-speak">Try it</button><button class="copy" data-code="code-speak">Copy</button></div></div>
-        <p class="purpose">Synthesizes a whole sentence at once and returns Float32 PCM plus a ready WAV.</p>
-        <pre><code id="code-speak">import { speak } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>speak()</h3><div class="head-actions"><button class="try" data-run="code-speak">Try it</button><button class="copy" data-code="code-speak">Copy</button></div></div>
+          <p class="purpose">Synthesizes a whole sentence at once and returns Float32 PCM plus a ready WAV.</p>
+          <pre><code id="code-speak">import { speak } from '@suarify/kecil-tts';
 
-const { audio, sampleRate, wav } = await speak(
-  'Selamat pagi, boleh saya bantu encik hari ini?',
-  { voice: 'nicole', version: 'v0.2 (latest)', speed: 1 }
-);
+const { audio, sampleRate, wav } = await speak('Selamat pagi.', {
+  voice: 'nicole', version: 'v0.2 (latest)', speed: 1,
+});</code></pre>
+        </div>
 
-const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
-new Audio(url).play();
-// audio is Float32Array PCM at 24 kHz; wav is an ArrayBuffer.</code></pre>
-      </div>
+        <div class="snippet">
+          <div class="snippet-head"><h3>stream()</h3><div class="head-actions"><button class="try" data-run="code-stream">Try it</button><button class="copy" data-code="code-stream">Copy</button></div></div>
+          <p class="purpose">Yields audio piece by piece so playback can start before the whole sentence is rendered.</p>
+          <pre><code id="code-stream">import { stream, SAMPLE_RATE } from '@suarify/kecil-tts';
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>stream() — chunk by chunk</h3><div class="head-actions"><button class="try" data-run="code-stream">Try it</button><button class="copy" data-code="code-stream">Copy</button></div></div>
-        <p class="purpose">Yields audio piece by piece so playback can start before the whole sentence is rendered.</p>
-        <pre><code id="code-stream">import { stream, SAMPLE_RATE } from '@suarify/kecil-tts';
-
-for await (const pcm of stream('Assalamualaikum, ini adalah ujian.', { voice: 'firdaus' })) {
-  playChunk(pcm, SAMPLE_RATE);   // e.g. a Web Audio buffer source
-  console.log(pcm.length / SAMPLE_RATE, 'seconds of audio');
+for await (const pcm of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) {
+  playChunk(pcm, SAMPLE_RATE);
 }</code></pre>
-      </div>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>speakPCM() — collect audio without WAV</h3><div class="head-actions"><button class="try" data-run="code-pcm">Try it</button><button class="copy" data-code="code-pcm">Copy</button></div></div>
-        <p class="purpose">Collects a stream into raw Float32Array PCM without encoding a WAV.</p>
-        <pre><code id="code-pcm">import { speakPCM } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>speakPCM()</h3><div class="head-actions"><button class="try" data-run="code-pcm">Try it</button><button class="copy" data-code="code-pcm">Copy</button></div></div>
+          <p class="purpose">Collects a stream into raw Float32Array PCM without encoding a WAV.</p>
+          <pre><code id="code-pcm">import { speakPCM } from '@suarify/kecil-tts';
 
-const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');
-console.log(audio.length, sampleRate);   // Float32Array, 24000 Hz</code></pre>
-      </div>
+const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>encodeWav() / concatFloat32() — audio helpers</h3><div class="head-actions"><button class="try" data-run="code-wav">Try it</button><button class="copy" data-code="code-wav">Copy</button></div></div>
-        <p class="purpose">Concatenates PCM chunks and encodes them as 16-bit mono WAV.</p>
-        <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>encodeWav() / concatFloat32()</h3><div class="head-actions"><button class="try" data-run="code-wav">Try it</button><button class="copy" data-code="code-wav">Copy</button></div></div>
+          <p class="purpose">Concatenates PCM chunks and encodes them as 16-bit mono WAV.</p>
+          <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from '@suarify/kecil-tts';
 
-const chunks = [new Float32Array(24000), new Float32Array(12000)];
-const audio = concatFloat32(chunks);
-const wav = encodeWav(audio, SAMPLE_RATE);  // 16-bit mono WAV ArrayBuffer</code></pre>
-      </div>
+const audio = concatFloat32([new Float32Array(24000), new Float32Array(12000)]);
+const wav = encodeWav(audio, SAMPLE_RATE);</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>createG2P() / normalize() — Malay front end</h3><div class="head-actions"><button class="try" data-run="code-g2p">Try it</button><button class="copy" data-code="code-g2p">Copy</button></div></div>
-        <p class="purpose">Normalizes Malay text and converts it to phonemes and token ids (the model front end).</p>
-        <pre><code id="code-g2p">import { normalize, createG2P } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>createG2P() / normalize()</h3><div class="head-actions"><button class="try" data-run="code-g2p">Try it</button><button class="copy" data-code="code-g2p">Copy</button></div></div>
+          <p class="purpose">Normalizes Malay text and converts it to phonemes and token ids (the model front end).</p>
+          <pre><code id="code-g2p">import { normalize, createG2P } from '@suarify/kecil-tts';
 
 const text = normalize('Harga RM12.50, 3 hari lepas.');
 const g2p = createG2P();
 const phonemes = g2p.phonemize(text);
-const ids = g2p.tokens(phonemes);   // phoneme ids, 0 at both ends</code></pre>
-      </div>
+const ids = g2p.tokens(phonemes);</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>KecilTTS — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
-        <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
-        <pre><code id="code-class">import { KecilTTS } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>KecilTTS — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
+          <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
+          <pre><code id="code-class">import { KecilTTS } from '@suarify/kecil-tts';
 
 const tts = await KecilTTS.load({ model: 'Suarify/kecil-tts-yati-v0.5.0' });
-const { audio, sampleRate } = await tts.speak('Selamat malam.');
-for await (const pcm of tts.stream('Selamat malam.', { speed: 0.9 })) {
-  console.log(pcm.length, sampleRate);
-}
-// tts.phonemize(text), tts.pieces(text), tts.synth(phonemes, speed)</code></pre>
-      </div>
+const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>Node.js server-side (Node 20+)</h3><div class="head-actions"><button class="try" data-run="code-node">Try it</button><button class="copy" data-code="code-node">Copy</button></div></div>
-        <p class="purpose">Server-side Node 20+ usage; writes the WAV with node:fs.</p>
-        <pre><code id="code-node">import { speak } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>Node.js server-side</h3><div class="head-actions"><button class="try" data-run="code-node">Try it</button><button class="copy" data-code="code-node">Copy</button></div></div>
+          <p class="purpose">Server-side Node 20+ usage; writes the WAV with node:fs.</p>
+          <pre><code id="code-node">import { speak } from '@suarify/kecil-tts';
 import { writeFileSync } from 'node:fs';
 
-const { wav, sampleRate } = await speak('Selamat pagi.', { voice: 'yati' });
-writeFileSync('out.wav', Buffer.from(wav)); // 24 kHz mono WAV
-// Full HTTP example: examples/node-server.mjs</code></pre>
-      </div>
+const { wav } = await speak('Selamat pagi.', { voice: 'yati' });
+writeFileSync('out.wav', Buffer.from(wav));</code></pre>
+        </div>
 
-      <div class="snippet">
-        <div class="snippet-head"><h3>applyEffects() — render audio your way (with preview)</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
-        <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
-        <pre><code id="code-fx">import { speak, applyEffects, listFxPresets } from '@suarify/kecil-tts';
+        <div class="snippet">
+          <div class="snippet-head"><h3>applyEffects() — with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
+          <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
+          <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kecil-tts';
 
-// Effects can be applied during synthesis:
-const { audio, sampleRate, wav } = await speak('Selamat malam.', {
-  voice: 'nicole',
-  effects: 'Warm + presence',   // or { preset: 'Brighter', aiG: 6, ecM: 0.2 }
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: 'yati', effects: { preset: 'Warm + presence' },
 });
-
-// Or to audio you already have (works in Node too):
-const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM: 0.2 } });
-// listFxParameters() exposes every knob, range and default;
-// listFxPresets() returns the presets from the HF Space.</code></pre>
-        <audio id="fxPreview" class="fx-preview" controls></audio>
-        <p class="note">Press <b>Try it</b> to render the snippet and hear the result here.</p>
+const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + presence' } });</code></pre>
+          <audio id="fxPreview" class="fx-preview" controls></audio>
+          <p class="note">Press <b>Try it</b> to render the snippet and hear it here.</p>
+        </div>
       </div>
-    </section>
+    </details>
+  </div>
+
+  <div id="loadOverlay" class="overlay">
+    <div class="overlay-card">
+      <img src="./chick_animation.gif" alt="Animated Kecil chick" />
+      <h2>Load the model</h2>
+      <p>The text box unlocks after the model is ready. The first download is about 8.5 MB.</p>
+      <button id="overlayLoad" class="primary">Load model</button>
+      <pre id="overlayLog">Waiting…</pre>
+    </div>
   </div>
 
   <script type="module">
@@ -365,28 +312,19 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
     } from '../../src/index.js';
 
     const $ = (id) => document.getElementById(id);
-    const logEl = $('log');
     const log = (msg) => {
-      logEl.textContent += `\n${msg}`;
-      logEl.scrollTop = logEl.scrollHeight;
+      $('log').textContent += `\n${msg}`;
+      $('log').scrollTop = $('log').scrollHeight;
+    };
+    const overlayLog = (msg) => {
+      $('overlayLog').textContent += `\n${msg}`;
+      $('overlayLog').scrollTop = $('overlayLog').scrollHeight;
     };
 
-    let wav = null;
+    let currentWav = null;
+    let modelReady = false;
 
-    function fillVersions() {
-      const speaker = $('voice').value;
-      $('version').innerHTML = '';
-      for (const v of VOICE_VERSIONS[speaker]) {
-        const option = document.createElement('option');
-        option.value = v.id;
-        option.textContent = v.label;
-        $('version').appendChild(option);
-      }
-    }
-    $('voice').addEventListener('change', fillVersions);
-    fillVersions();
-
-    // Voice / version catalogue, above the code section.
+    // ---- Voice catalogue ----
     const voices = listVoices();
     const table = document.createElement('table');
     table.className = 'voice-table';
@@ -407,20 +345,31 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
     }
     $('voiceList').appendChild(table);
 
-    // Effects widget — same parameters/presets as the HF Space.
+    function fillVersions() {
+      $('version').innerHTML = '';
+      for (const v of listVersions($('voice').value)) {
+        const o = document.createElement('option');
+        o.value = v.id;
+        o.textContent = v.label;
+        $('version').appendChild(o);
+      }
+    }
+    $('voice').addEventListener('change', () => { fillVersions(); requireLoad(); });
+    $('version').addEventListener('change', requireLoad);
+    fillVersions();
+
+    // ---- Effects widget ----
     const fxParams = listFxParameters();
     const presets = listFxPresets();
-    const fxInputs = {};
-    const fxLabels = {};
-    const fxDefaults = {};
-    for (const group of fxParams) for (const p of group.params) fxDefaults[p.key] = p.default;
-
+    const inputs = {};
+    const defaults = {};
+    for (const group of fxParams) for (const p of group.params) defaults[p.key] = p.default;
     for (const name of Object.keys(presets)) {
       if (name === 'No effects') continue;
-      const option = document.createElement('option');
-      option.value = name;
-      option.textContent = name;
-      $('fxPreset').appendChild(option);
+      const o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      $('fxPreset').appendChild(o);
     }
     for (const group of fxParams) {
       const fs = document.createElement('fieldset');
@@ -432,9 +381,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
         row.className = 'fx-row';
         const lbl = document.createElement('div');
         lbl.className = 'lbl';
-        const valueLabel = document.createElement('span');
-        valueLabel.textContent = p.default;
-        lbl.append(document.createTextNode(p.label), valueLabel);
+        const value = document.createElement('span');
+        value.textContent = p.default;
+        lbl.append(document.createTextNode(p.label), value);
         const input = document.createElement('input');
         input.type = 'range';
         input.min = p.min;
@@ -442,96 +391,165 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
         input.step = p.step;
         input.value = p.default;
         input.addEventListener('input', () => {
-          valueLabel.textContent = input.value;
+          value.textContent = input.value;
           $('fxPreset').value = '';
           updateFxCode();
         });
-        fxInputs[p.key] = input;
-        fxLabels[p.key] = valueLabel;
+        inputs[p.key] = { input, value };
         row.append(lbl, input);
         fs.appendChild(row);
       }
       $('fxWidget').appendChild(fs);
     }
     $('fxPreset').addEventListener('change', () => {
-      const name = $('fxPreset').value;
-      const values = presets[name] || {};
+      const values = presets[$('fxPreset').value] || {};
       for (const group of fxParams) for (const p of group.params) {
-        const value = values[p.key] ?? p.default;
-        fxInputs[p.key].value = value;
-        fxLabels[p.key].textContent = value;
+        const v = values[p.key] ?? p.default;
+        inputs[p.key].input.value = v;
+        inputs[p.key].value.textContent = v;
       }
       updateFxCode();
     });
 
     function currentEffects() {
       const values = {};
-      for (const group of fxParams) for (const p of group.params) values[p.key] = Number(fxInputs[p.key].value);
-      if ($('fxPreset').value === 'No effects') return 'No effects';
-      return values;
+      for (const p of fxParams.flatMap((g) => g.params)) values[p.key] = Number(inputs[p.key].input.value);
+      return $('fxPreset').value === 'No effects' ? 'No effects' : values;
+    }
+    function effectsLiteral() {
+      if (currentEffects() === 'No effects') return "'No effects'";
+      const preset = $('fxPreset').value;
+      const base = preset && presets[preset] ? presets[preset] : defaults;
+      const lines = [];
+      if (preset) lines.push(`  preset: '${preset}',`);
+      for (const p of fxParams.flatMap((g) => g.params)) {
+        const value = Number(inputs[p.key].input.value);
+        if (value !== (base[p.key] ?? p.default)) lines.push(`  ${p.key}: ${value},`);
+      }
+      if (!lines.length) lines.push('  // defaults');
+      return `{\n${lines.join('\n')}\n}`;
+    }
+    function updateFxCode() {
+      const literal = effectsLiteral();
+      const code = `import { speak, applyEffects } from '@suarify/kecil-tts';
+
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: '${$('voice').value}',
+  speed: ${Number($('speed').value)},
+  effects: ${literal},
+});
+const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
+      const el = $('code-fx');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
     }
 
-    const progress = (p) => {
-      if (p.status === 'progress' && p.file) log(`${p.file}: ${(p.progress ?? 0).toFixed(0)}%`);
-      else if (p.status !== 'done') log(`${p.status}: ${p.file ?? ''}`);
-    };
-    const opts = () => ({
-      voice: $('voice').value,
-      version: $('version').value,
-      speed: Number($('speed').value),
-      effects: currentEffects(),
-      progressCallback: progress,
+    $('speed').addEventListener('input', () => {
+      $('speedValue').textContent = $('speed').value;
+      updateFxCode();
+    });
+    $('voice').addEventListener('change', updateFxCode);
+
+    // ---- Load overlay ----
+    function requireLoad(reason = 'Model changed — load again to continue.') {
+      modelReady = false;
+      $('text').disabled = true;
+      $('speed').disabled = true;
+      $('generate').disabled = true;
+      $('loadOverlay').hidden = false;
+      $('overlayLoad').disabled = false;
+      $('overlayLoad').textContent = 'Load model';
+      overlayLog(reason);
+    }
+    $('overlayLoad').addEventListener('click', async () => {
+      $('overlayLoad').disabled = true;
+      $('overlayLoad').textContent = 'Loading…';
+      const model = resolveModel($('voice').value, { version: $('version').value });
+      overlayLog(`Loading ${model}...`);
+      try {
+        await loadTTS({
+          voice: $('voice').value,
+          version: $('version').value,
+          progressCallback: (p) => {
+            if (p.status === 'progress' && p.file) overlayLog(`${p.file}: ${(p.progress ?? 0).toFixed(0)}%`);
+            else if (p.status !== 'done') overlayLog(`${p.status}: ${p.file ?? ''}`);
+          },
+        });
+        modelReady = true;
+        $('text').disabled = false;
+        $('speed').disabled = false;
+        $('generate').disabled = false;
+        $('loadOverlay').hidden = true;
+        log(`Model ready: ${model}`);
+      } catch (e) {
+        overlayLog(`ERROR: ${e.message}`);
+        $('overlayLoad').disabled = false;
+        $('overlayLoad').textContent = 'Retry';
+      }
     });
 
-    $('speed').addEventListener('input', () => { $('speedValue').textContent = $('speed').value; });
-
-    $('load').addEventListener('click', async () => {
+    // ---- Generate ----
+    function opts() {
+      return { voice: $('voice').value, version: $('version').value, speed: Number($('speed').value) };
+    }
+    function playAndShow(audio, sampleRate) {
+      currentWav = encodeWav(audio, sampleRate);
+      $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
+      $('audioOut').hidden = false;
+      $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
+      drawWave(audio);
+    }
+    function drawWave(audio) {
+      const canvas = $('wave');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth || 800;
+      const h = canvas.height = 74;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--card').trim() || '#fff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#0f9b9b';
+      const per = Math.max(1, Math.floor(audio.length / w));
+      for (let x = 0; x < w; x++) {
+        let peak = 0;
+        const start = x * per;
+        for (let i = 0; i < per && start + i < audio.length; i++) peak = Math.max(peak, Math.abs(audio[start + i]));
+        const bar = Math.max(1, peak * (h - 8));
+        ctx.fillRect(x, (h - bar) / 2, 1, bar);
+      }
+    }
+    $('generate').addEventListener('click', async () => {
+      if (!modelReady) return;
+      $('generate').disabled = true;
       try {
-        const o = opts();
-        log(`Loading ${resolveModel(o.voice, { version: o.version })}...`);
-        await loadTTS(o);
-        log('Model ready.');
-      } catch (e) { log(`ERROR: ${e.message}`); console.error(e); }
-    });
-
-    $('speak').addEventListener('click', async () => {
-      try {
-        log('Synthesizing (buffered)...');
         const t0 = performance.now();
-        const result = await speak($('text').value, opts());
-        wav = result.wav;
-        $('player').src = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
-        log(`Done: ${result.audio.length} samples @ ${result.sampleRate} Hz in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
-      } catch (e) { log(`ERROR: ${e.message}`); console.error(e); }
-    });
-
-    $('stream').addEventListener('click', async () => {
-      try {
-        log('Synthesizing (streaming)...');
-        const t0 = performance.now();
-        const chunks = [];
-        for await (const chunk of stream($('text').value, opts())) {
-          chunks.push(chunk);
-          log(`chunk: ${chunk.length} samples (${(chunk.length / SAMPLE_RATE).toFixed(2)}s)`);
+        if ($('useStream').checked) {
+          const chunks = [];
+          for await (const chunk of stream($('text').value, opts())) chunks.push(chunk);
+          let audio = concatFloat32(chunks);
+          if (currentEffects() !== 'No effects') {
+            audio = applyEffects(audio, { sampleRate: SAMPLE_RATE, effects: currentEffects() });
+          }
+          playAndShow(audio, SAMPLE_RATE);
+          log(`Streamed ${chunks.length} chunks in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+        } else {
+          const r = await speak($('text').value, { ...opts(), effects: currentEffects() });
+          playAndShow(r.audio, r.sampleRate);
+          log(`Rendered ${r.audio.length} samples in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
         }
-        let audio = concatFloat32(chunks);
-        if (currentEffects() !== 'No effects') {
-          audio = applyEffects(audio, { sampleRate: SAMPLE_RATE, effects: currentEffects() });
-          log('Effects applied after collecting the stream.');
-        }
-        wav = encodeWav(audio, SAMPLE_RATE);
-        $('player').src = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
-        log(`Done: ${audio.length} samples in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
-      } catch (e) { log(`ERROR: ${e.message}`); console.error(e); }
+      } catch (e) {
+        log(`ERROR: ${e.message}`);
+        console.error(e);
+      } finally {
+        $('generate').disabled = false;
+      }
     });
-
-    $('download').addEventListener('click', () => {
-      if (!wav) return log('No audio yet — speak first.');
-      downloadWav(wav, { filename: 'kecil-tts.wav' });
+    $('downloadIcon').addEventListener('click', () => {
+      if (!currentWav) return log('Generate audio first.');
+      downloadWav(currentWav, { filename: 'kecil-tts.wav' });
       log('Downloaded kecil-tts.wav');
     });
 
-    // --- "Try it" runners for each snippet ---
+    // ---- Try-it runners ----
     const TEST_TEXT = 'Selamat malam, ini ujian.';
     const playResult = (audio, sampleRate, target = 'player') => {
       $(target).src = URL.createObjectURL(new Blob([encodeWav(audio, sampleRate)], { type: 'audio/wav' }));
@@ -539,7 +557,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
     const describe = (r) => {
       if (r == null) return '';
       if (typeof r === 'string') return r;
-      if (r.audio) return `${r.audio.length} samples @ ${r.sampleRate} Hz${r.wav ? `, ${r.wav.byteLength} WAV bytes` : ''}`;
+      if (r.audio) return `${r.audio.length} samples @ ${r.sampleRate} Hz`;
       return JSON.stringify(r, null, 2);
     };
     const runners = {
@@ -550,23 +568,15 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
         playResult(audio, SAMPLE_RATE);
         return { audio, sampleRate: SAMPLE_RATE, chunks: chunks.length };
       },
-      'code-list': async () => {
-        const v = listVoices();
-        return { speakers: v.map((x) => `${x.name}: ${x.versions.length} versions`), firstVersion: v[0].versions[0] };
-      },
-      'code-fx': async () => {
-        const r = await speak('Selamat malam, ini ujian efek.', { voice: 'nicole', effects: currentEffects() });
-        playResult(r.audio, r.sampleRate, 'fxPreview');
-        return r;
-      },
+      'code-list': async () => ({ speakers: listVoices().map((x) => `${x.name}: ${x.versions.length}`) }),
       'code-download': async () => {
         const r = await speak('Selamat pagi.');
         downloadWav(r.wav, { filename: 'try-download.wav' });
-        return { message: 'downloadWav() triggered: try-download.wav', bytes: r.wav.byteLength };
+        return { message: 'triggered try-download.wav' };
       },
       'code-load': async () => {
         const tts = await loadTTS({ voice: 'michael', version: VOICE_VERSIONS.michael[0].id });
-        return { message: `Loaded ${VOICE_VERSIONS.michael[0].id}`, device: tts.device };
+        return { device: tts.device, model: VOICE_VERSIONS.michael[0].id };
       },
       'code-speak': async () => {
         const r = await speak('Selamat pagi, boleh saya bantu?', { voice: 'nicole', version: 'v0.2 (latest)' });
@@ -576,96 +586,44 @@ const shaped = applyEffects(audio, { sampleRate, effects: { bdG: 3, aiG: 2, rvM:
       'code-stream': async () => {
         const chunks = [];
         for await (const c of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) chunks.push(c);
-        const audio = concatFloat32(chunks);
-        playResult(audio, SAMPLE_RATE);
-        return { audio, sampleRate: SAMPLE_RATE, chunks: chunks.length };
+        return { chunks: chunks.length, samples: concatFloat32(chunks).length };
       },
-      'code-pcm': async () => {
-        const r = await speakPCM('Harganya RM12.50 ya.');
-        playResult(r.audio, r.sampleRate);
-        return r;
-      },
+      'code-pcm': async () => speakPCM('Harganya RM12.50 ya.'),
       'code-wav': async () => {
         const audio = new Float32Array(24000);
         for (let i = 0; i < audio.length; i++) audio[i] = Math.sin(i / 12) * 0.3;
-        const wav = encodeWav(audio, SAMPLE_RATE);
-        playResult(audio, SAMPLE_RATE);
-        return { message: 'Sine wave encoded to WAV', bytes: wav.byteLength };
+        return { wavBytes: encodeWav(audio, SAMPLE_RATE).byteLength };
       },
       'code-g2p': async () => {
         const text = normalize('Harga RM12.50, 3 hari lepas.');
         const g2p = createG2P();
-        const phonemes = g2p.phonemize(text);
-        const ids = g2p.tokens(phonemes);
-        return { text, phonemes, firstIds: ids.slice(0, 12), totalIds: ids.length };
+        return { text, phonemes: g2p.phonemize(text) };
       },
       'code-class': async () => {
         const tts = await KecilTTS.load({ model: 'Suarify/kecil-tts-yati-v0.5.0' });
-        const r = await tts.speak('Selamat malam.');
-        playResult(r.audio, r.sampleRate);
+        return { samples: (await tts.speak('Selamat malam.')).audio.length };
+      },
+      'code-node': async () => ({ message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs' }),
+      'code-fx': async () => {
+        const r = await speak('Selamat malam, ini ujian efek.', { voice: 'nicole', effects: currentEffects() });
+        playResult(r.audio, r.sampleRate, 'fxPreview');
         return r;
       },
-      'code-node': async () => ({
-        message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs (or examples/node-server.mjs)',
-      }),
     };
     document.querySelectorAll('.try').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.run;
         const label = btn.textContent;
-        const all = [...document.querySelectorAll('.try')];
-        all.forEach((b) => { b.disabled = true; });
+        btn.disabled = true;
         btn.textContent = 'Running…';
-        try {
-          const result = await runners[id]();
-          log(`[Try it: ${id}]\n${describe(result)}`);
-        } catch (e) {
-          log(`[Try it: ${id}] ERROR: ${e.message}`);
-          console.error(e);
-        } finally {
-          all.forEach((b) => { b.disabled = false; });
-          btn.textContent = label;
-        }
+        try { log(`[Try it: ${id}]\n${describe(await runners[id]())}`); }
+        catch (e) { log(`[Try it: ${id}] ERROR: ${e.message}`); console.error(e); }
+        finally { btn.disabled = false; btn.textContent = label; }
       });
     });
 
-    // Keep the effects snippet in sync with the widget above.
-    function effectsLiteral() {
-      if (currentEffects() === 'No effects') return "'No effects'";
-      const preset = $('fxPreset').value;
-      const base = preset && presets[preset] ? presets[preset] : fxDefaults;
-      const lines = [];
-      if (preset) lines.push(`  preset: '${preset}',`);
-      for (const group of fxParams) for (const p of group.params) {
-        const value = Number(fxInputs[p.key].value);
-        if (value !== (base[p.key] ?? p.default)) lines.push(`  ${p.key}: ${value},`);
-      }
-      if (!lines.length) lines.push('  // defaults');
-      return `{\n${lines.join('\n')}\n}`;
-    }
-    function updateFxCode() {
-      const literal = effectsLiteral();
-      const code = `import { speak, applyEffects, listFxPresets } from '@suarify/kecil-tts';
-
-// Effects chosen in the widget above:
-const { audio, sampleRate, wav } = await speak('Selamat malam.', {
-  voice: 'nicole',
-  effects: ${literal},
-});
-
-// Or apply the same settings to audio you already have (works in Node too):
-const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });
-// listFxParameters() exposes every knob, range and default;
-// listFxPresets() returns the presets from the HF Space.`;
-      const el = $('code-fx');
-      el.dataset.raw = code;
-      el.innerHTML = highlight(code);
-    }
-
-    // --- Tiny syntax highlighter for the static code samples ---
-    function escapeHtml(s) {
-      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
+    // ---- Syntax highlighting + copy ----
+    function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     function highlight(src) {
       let s = escapeHtml(src);
       const parts = [];
@@ -679,8 +637,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });
       s = s.replace(/\b(?:import|from|const|let|await|async|for|of|new|return|if|else|throw|export|default|try|catch|yield|function)\b/g,
         (m) => `<span class="tok-keyword">${m}</span>`);
       s = s.replace(/\b([A-Za-z_$][\w$]*)(?=\()/g, (m, name) => `<span class="tok-fn">${name}</span>`);
-      s = s.replace(/\u0001([\ue000-\uf8ff])\u0002/g, (_, c) => parts[c.charCodeAt(0) - 0xe000]);
-      return s;
+      return s.replace(/\u0001([\ue000-\uf8ff])\u0002/g, (_, c) => parts[c.charCodeAt(0) - 0xe000]);
     }
     document.querySelectorAll('pre code').forEach((code) => {
       const raw = code.textContent;
@@ -688,21 +645,15 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });
       code.innerHTML = highlight(raw);
     });
     updateFxCode();
-
     document.querySelectorAll('.copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const raw = $(btn.dataset.code).dataset.raw;
         try {
-          await navigator.clipboard.writeText(raw);
+          await navigator.clipboard.writeText($(btn.dataset.code).dataset.raw);
           btn.textContent = 'Copied';
           setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
-        } catch {
-          btn.textContent = 'Select manually';
-        }
+        } catch { btn.textContent = 'Select manually'; }
       });
     });
   </script>
 </body>
 </html>
-
-
