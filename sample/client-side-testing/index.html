@@ -132,20 +132,20 @@
       <div class="quickstart">
         <pre><code id="quickCode">import { speak } from '@suarify/kecil-tts';
 
-const { wav } = await speak('Selamat pagi.', { voice: 'yati' });
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
 new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
         <button id="copyQuick">Copy</button>
       </div>
     </div>
 
-    <details id="tryDetails" class="card" open>
+    <details id="tryDetails" class="card">
       <summary>Try It</summary>
       <div class="details-body">
       <div class="text-wrap">
         <label>Text
-          <textarea id="text" disabled>Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
+          <textarea id="text" disabled>Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50 dan temu janji pukul empat petang?</textarea>
         </label>
-        <div id="loadOverlay" class="overlay">
+        <div id="loadOverlay" class="overlay" hidden>
           <div class="overlay-card">
             <img src="./chick_animation.gif" alt="Animated Kecil chick" />
             <h2>Load the model</h2>
@@ -201,11 +201,13 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
     </details>
 
-    <section class="card">
-      <h2>Available voices &amp; versions</h2>
-      <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
-      <div id="voiceList"></div>
-    </section>
+    <details id="voiceDetails" class="card">
+      <summary>Available voices &amp; versions</summary>
+      <div class="details-body">
+        <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
+        <div id="voiceList"></div>
+      </div>
+    </details>
 
     <details id="codeDetails">
       <summary>Sample code — click to expand <span class="tag">copy &amp; try</span></summary>
@@ -320,7 +322,7 @@ const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
           <pre><code id="code-node">import { speak } from '@suarify/kecil-tts';
 import { writeFileSync } from 'node:fs';
 
-const { wav } = await speak('Selamat pagi.', { voice: 'yati' });
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
 writeFileSync('out.wav', Buffer.from(wav));</code></pre>
         </div>
 
@@ -500,23 +502,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     $('voice').addEventListener('change', updateFxCode);
 
     // ---- Load overlay ----
-    function requireLoad(reason = 'Model changed — load again to continue.') {
-      modelReady = false;
-      $('text').disabled = true;
-      $('voice').disabled = true;
-      $('version').disabled = true;
-      $('speed').disabled = true;
-      $('generate').disabled = true;
+    let loadingModel = false;
+    async function performLoad() {
+      if (modelReady || loadingModel) return;
+      loadingModel = true;
       $('loadOverlay').hidden = !$('tryDetails').open;
-      $('overlayLoad').disabled = false;
-      $('overlayLoad').textContent = 'Load model';
-      overlayLog(reason);
-    }
-    $('tryDetails').addEventListener('toggle', () => {
-      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
-      else if (!modelReady) requireLoad('Load the model to continue.');
-    });
-    $('overlayLoad').addEventListener('click', async () => {
       $('overlayLoad').disabled = true;
       $('overlayLoad').textContent = 'Loading…';
       const model = resolveModel($('voice').value, { version: $('version').value });
@@ -542,8 +532,28 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         overlayLog(`ERROR: ${e.message}`);
         $('overlayLoad').disabled = false;
         $('overlayLoad').textContent = 'Retry';
+      } finally {
+        loadingModel = false;
       }
+    }
+    function requireLoad(reason = 'Model changed — load again to continue.') {
+      modelReady = false;
+      $('text').disabled = true;
+      $('voice').disabled = true;
+      $('version').disabled = true;
+      $('speed').disabled = true;
+      $('generate').disabled = true;
+      $('loadOverlay').hidden = !$('tryDetails').open;
+      $('overlayLoad').disabled = false;
+      $('overlayLoad').textContent = 'Load model';
+      overlayLog(reason);
+      if ($('tryDetails').open) performLoad();
+    }
+    $('tryDetails').addEventListener('toggle', () => {
+      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
+      else if (!modelReady) performLoad();
     });
+    $('overlayLoad').addEventListener('click', performLoad);
 
     // ---- Generate ----
     function opts() {

@@ -5,7 +5,7 @@ A zero-build browser page that imports the package source directly and checks th
 ## UI flow
 
 0. The top bar links to the npm package, offers a one-click copy of `npm i @suarify/kecil-tts`, and shows a short quick-start snippet.
-1. The **Try It** section is a collapsible block, open by default. The floating **Load model** overlay only appears while that block is open. On load, the text area is disabled until the model is ready.
+1. The **Try It** and **Available voices & versions** sections are collapsed by default. Opening **Try It** automatically starts loading the model — the floating overlay shows progress and disappears when ready, with no extra click. Changing speaker/version re-loads automatically.
 2. After loading, the overlay disappears and the text area unlocks. Changing speaker/version brings the overlay back.
 3. Use **Generate audio** at the bottom. The **Stream** checkbox is on by default; uncheck it for buffered `speak()`.
 4. Generated audio auto-plays, shows a waveform, duration/sample count and a small ⬇ download button.
