@@ -10,27 +10,43 @@ Malay text-to-speech for **browsers and Node.js**, wrapped as an npm package aro
 
 **Live demo:** [https://suarify.github.io/kecil-tts-js/](https://suarify.github.io/kecil-tts-js/) (hosted from the [`gh-pages`](https://github.com/suarify/kecil-tts-js/tree/gh-pages) branch).
 
-## Why this exists
-
-Inspired by [Kokoro](https://github.com/hexgrad/kokoro), Kecil-TTS fills a real gap: there was no lightweight, easy-to-use **Bahasa Malaysia** text-to-speech model under 8 MB that runs on a plain CPU — and directly in a browser. The models here have 7.9M parameters, download in one small ONNX file, and need no GPU, API key or server round-trip. This package makes them usable from any frontend or Node.js service with a few lines of code.
-
-Built on `sahilmahendrakar/Paradee-8M-v1.3`, Kokoro-82M and Chatterbox. See [`NOTICE`](NOTICE) for model credits and licenses.
-
-<img src="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/suarify-logo.png" width="48" alt="Suarify logo" /> Built by [Suarify](https://suarify.my). Original browser demo: [Kecil-TTS web Space](https://huggingface.co/spaces/Suarify/kecil-tts-web).
-
-- Runs the 8 MB ONNX models locally with [transformers.js](https://github.com/huggingface/transformers.js) — no API key, no server required.
-- WebGPU in browsers (WASM fallback), CPU in Node.js.
-- Malay text normalization + G2P are bundled, so consumers ship no extra lexicon files.
-- Outputs `Float32Array` PCM or ready-to-play 16-bit WAV.
-- Supports incremental streaming synthesis.
-
-## Install
+## Easy start
 
 ```bash
 npm i @suarify/kecil-tts
 ```
 
+```js
+import { speak } from '@suarify/kecil-tts';
+
+const { wav, sampleRate } = await speak(
+  'Selamat pagi, boleh saya bantu encik hari ini?',
+  { voice: 'yati', speed: 1 }
+);
+
+// Browser:
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();
+// Node: writeFileSync('out.wav', Buffer.from(wav));
+```
+
 Node.js 20+ is required for server-side use. Browsers need a modern build tool (Vite, Webpack, Next.js, etc.) or an import map.
+
+## Use cases
+
+- **Web frontends** — in-browser Malay speech with WebGPU (WASM fallback); text never leaves the device.
+- **Node services** — generate WAV for IVR, call-centre prompts, kiosks and notifications.
+- **Edge / offline** — 8 MB models run on one CPU thread with no GPU, API key or per-request cost.
+- **Streaming** — start playback before the whole sentence is synthesized.
+- **Voice variety** — four speakers (Yati, Michael, Firdaus, Nicole) with multiple versions and an effects lab matching the HF Space.
+
+## Why this package
+
+- Runs the 8 MB ONNX models locally with [transformers.js](https://github.com/huggingface/transformers.js) — no API key, no server required.
+- Malay text normalization + G2P are bundled, so consumers ship no extra lexicon files.
+- Outputs `Float32Array` PCM or ready-to-play 16-bit WAV, plus streaming and effects presets.
+- `checkOnnxRuntime()` / `runtimeInfo()` give a clear preflight on servers.
+
+<img src="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/suarify-logo.png" width="48" alt="Suarify logo" /> Built by [Suarify](https://suarify.my). Original browser demo: [Kecil-TTS web Space](https://huggingface.co/spaces/Suarify/kecil-tts-web).
 
 ## Browser
 
@@ -233,3 +249,9 @@ audio duration: 1.000 s
 npm test                  # front-end and WAV checks (no model download)
 node scripts/embed-g2p.cjs  # regenerate embedded lexicons from _upstream/g2p
 ```
+
+## Motivation & inspiration
+
+Inspired by [Kokoro](https://github.com/hexgrad/kokoro), Kecil-TTS fills a real gap: there was no lightweight, easy-to-use **Bahasa Malaysia** text-to-speech model under 8 MB that runs on a plain CPU — and directly in a browser. The models here have 7.9M parameters, download in one small ONNX file, and need no GPU, API key or server round-trip.
+
+Built on `sahilmahendrakar/Paradee-8M-v1.3`, Kokoro-82M and Chatterbox. See [`NOTICE`](NOTICE) for model credits and licenses.
