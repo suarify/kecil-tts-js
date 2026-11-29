@@ -4,10 +4,11 @@ A zero-build browser page that imports the package source directly and checks th
 
 ## UI flow
 
+0. The top bar links to the npm package, offers a one-click copy of `npm i @suarify/kecil-tts`, and shows a short quick-start snippet.
 1. On load, the text area is disabled and a centered **Load model** overlay is shown.
 2. After loading, the overlay disappears and the text area unlocks. Changing speaker/version brings the overlay back.
 3. Use **Generate audio** at the bottom. The **Stream** checkbox is on by default; uncheck it for buffered `speak()`.
-4. Generated audio shows a waveform, duration/sample count, playback and a small ⬇ download button.
+4. Generated audio auto-plays, shows a waveform, duration/sample count and a small ⬇ download button.
 5. **Effects** and **Sample code** are collapsed by default — expand them when needed. Each code snippet has a **Try it** button that runs it and prints the result in the log.
 
 The header uses the animated chick GIF (`chick_animation.gif`) from the Kecil image set.

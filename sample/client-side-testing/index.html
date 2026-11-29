@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,19 +10,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
-      color-scheme: light dark;
+    :root, :root[data-theme="light"] {
+      color-scheme: light;
       --bg: #f5f8fa; --card: #fff; --ink: #173042; --muted: #5c7484;
       --line: #d9e5ec; --accent: #0f9b9b; --accent-soft: #e4f6f5;
       --code-bg: #10232f; --code-ink: #d9ecf2;
       font-family: 'Outfit', system-ui, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e; }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e;
     }
+    .theme-toggle { position:fixed; top:12px; right:12px; z-index:70; width:40px; height:40px; padding:0; font-size:1.1rem; border-radius:50%; box-shadow:0 4px 16px #0002; }
     * { box-sizing: border-box; }
     body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
     .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
+    .topbar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:20px; box-shadow:0 8px 26px #0a2b3a0d; }
+    .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .topbar a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .topbar a:hover { text-decoration:underline; }
+    .install { display:flex; align-items:center; gap:8px; }
+    .install code { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:.8rem; }
+    .install button { padding:6px 10px; font-size:.78rem; }
+    .quickstart { margin-top:12px; position:relative; }
+    .quickstart > button { position:absolute; right:10px; top:10px; font-size:.74rem; padding:5px 9px; }
+    .quickstart pre { padding-right:76px; }
     .hero { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
     .hero img { width:76px; height:76px; flex:none; border-radius:18px; padding:6px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 30px #0a2b3a18; }
     .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
@@ -78,13 +90,15 @@
     /* syntax colors */
     .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
     .tok-comment { color:#7d94a3; font-style:italic; } .tok-fn { color:#82aaff; }
-    /* loading overlay */
-    .overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28b8; backdrop-filter:blur(4px); z-index:50; padding:20px; }
+    /* loading overlay — floats over only the text section */
+    .text-wrap { position:relative; }
+    .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28c9; backdrop-filter:blur(2px); border-radius:12px; z-index:5; padding:12px; }
     .overlay[hidden] { display:none; }
-    .overlay-card { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:28px; width:min(420px,100%); text-align:center; box-shadow:0 24px 70px #0005; }
-    .overlay-card img { width:110px; height:110px; object-fit:contain; }
-    .overlay-card p { color:var(--muted); font-size:.9rem; }
-    .overlay-card pre { text-align:left; max-height:120px; font-size:.72rem; margin-top:14px; }
+    .overlay-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; width:min(360px,100%); text-align:center; box-shadow:0 12px 32px #0004; }
+    .overlay-card img { width:62px; height:62px; object-fit:contain; }
+    .overlay-card h2 { font-size:1rem; margin:4px 0; }
+    .overlay-card p { color:var(--muted); font-size:.8rem; margin:4px 0 10px; }
+    .overlay-card pre { text-align:left; max-height:74px; overflow:auto; font-size:.68rem; margin-top:10px; }
     @media (max-width:700px) { .row { grid-template-columns:1fr; } }
   </style>
 
@@ -93,7 +107,26 @@
   </script>
 </head>
 <body>
+  <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">🌙</button>
+
   <div class="wrap">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><strong>@suarify/kecil-tts</strong> · <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a></div>
+        <div class="install">
+          <code id="installCmd">npm i @suarify/kecil-tts</code>
+          <button id="copyInstall">Copy</button>
+        </div>
+      </div>
+      <div class="quickstart">
+        <pre><code id="quickCode">import { speak } from '@suarify/kecil-tts';
+
+const { wav } = await speak('Selamat pagi.', { voice: 'yati' });
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+        <button id="copyQuick">Copy</button>
+      </div>
+    </div>
+
     <header class="hero">
       <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
       <div>
@@ -104,9 +137,20 @@
     </header>
 
     <section class="card">
-      <label>Text
-        <textarea id="text" disabled>Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
-      </label>
+      <div class="text-wrap">
+        <label>Text
+          <textarea id="text" disabled>Selamat pagi, boleh saya bantu encik hari ini? Harganya RM12.50 ya.</textarea>
+        </label>
+        <div id="loadOverlay" class="overlay">
+          <div class="overlay-card">
+            <img src="./chick_animation.gif" alt="Animated Kecil chick" />
+            <h2>Load the model</h2>
+            <p>Text unlocks when ready · first download ~8.5 MB</p>
+            <button id="overlayLoad" class="primary">Load model</button>
+            <pre id="overlayLog">Waiting…</pre>
+          </div>
+        </div>
+      </div>
 
       <div class="row">
         <label>Speaker
@@ -291,16 +335,6 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     </details>
   </div>
 
-  <div id="loadOverlay" class="overlay">
-    <div class="overlay-card">
-      <img src="./chick_animation.gif" alt="Animated Kecil chick" />
-      <h2>Load the model</h2>
-      <p>The text box unlocks after the model is ready. The first download is about 8.5 MB.</p>
-      <button id="overlayLoad" class="primary">Load model</button>
-      <pre id="overlayLog">Waiting…</pre>
-    </div>
-  </div>
-
   <script type="module">
     import {
       loadTTS, speak, stream, speakPCM, KecilTTS,
@@ -322,7 +356,17 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     };
 
     let currentWav = null;
+    let lastAudio = null;
     let modelReady = false;
+
+    // Always start in light mode; the toggle only changes the current session.
+    document.documentElement.dataset.theme = 'light';
+    $('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
+      $('themeToggle').textContent = isDark ? '🌙' : '☀️';
+      if (lastAudio) drawWave(lastAudio);
+    });
 
     // ---- Voice catalogue ----
     const voices = listVoices();
@@ -454,6 +498,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     function requireLoad(reason = 'Model changed — load again to continue.') {
       modelReady = false;
       $('text').disabled = true;
+      $('voice').disabled = true;
+      $('version').disabled = true;
       $('speed').disabled = true;
       $('generate').disabled = true;
       $('loadOverlay').hidden = false;
@@ -477,6 +523,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
         });
         modelReady = true;
         $('text').disabled = false;
+        $('voice').disabled = false;
+        $('version').disabled = false;
         $('speed').disabled = false;
         $('generate').disabled = false;
         $('loadOverlay').hidden = true;
@@ -493,8 +541,10 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       return { voice: $('voice').value, version: $('version').value, speed: Number($('speed').value) };
     }
     function playAndShow(audio, sampleRate) {
+      lastAudio = audio;
       currentWav = encodeWav(audio, sampleRate);
       $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
+      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
       $('audioOut').hidden = false;
       $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
       drawWave(audio);
@@ -645,6 +695,21 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       code.innerHTML = highlight(raw);
     });
     updateFxCode();
+    $('installCmd').dataset.raw = $('installCmd').textContent;
+    $('copyInstall').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('installCmd').dataset.raw);
+        $('copyInstall').textContent = 'Copied';
+        setTimeout(() => { $('copyInstall').textContent = 'Copy'; }, 1200);
+      } catch { $('copyInstall').textContent = 'Select manually'; }
+    });
+    $('copyQuick').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('quickCode').dataset.raw);
+        $('copyQuick').textContent = 'Copied';
+        setTimeout(() => { $('copyQuick').textContent = 'Copy'; }, 1200);
+      } catch { $('copyQuick').textContent = 'Select manually'; }
+    });
     document.querySelectorAll('.copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
