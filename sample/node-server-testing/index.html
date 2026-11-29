@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kecil-TTS — Node server test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f8fa; --card: #fff; --ink: #173042; --muted: #5c7484;
+      --line: #d9e5ec; --accent: #0f9b9b; --accent-soft: #e4f6f5;
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(1000px 500px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.5; }
+    .wrap { max-width:880px; margin:0 auto; padding:32px 20px 72px; }
+    .hero { display:flex; gap:18px; align-items:center; margin-bottom:24px; }
+    .hero img { width:70px; height:70px; border-radius:18px; padding:8px; background:var(--card); border:1px solid var(--line); }
+    .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-family:'Sora',sans-serif; font-size:1.6rem; margin:2px 0; }
+    h2 { font-family:'Sora',sans-serif; font-size:1rem; margin:0 0 12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    label { display:block; font-size:.88rem; color:var(--muted); font-weight:500; }
+    textarea, select { width:100%; font:inherit; margin-top:6px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+    textarea { min-height:90px; resize:vertical; }
+    .row { display:grid; grid-template-columns:1fr 1fr .8fr; gap:14px; margin:14px 0; }
+    button { font:600 .9rem 'Outfit',sans-serif; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .fx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    fieldset { border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0; }
+    legend { font-weight:600; font-size:.85rem; padding:0 6px; }
+    .fx-row { margin:8px 0; }
+    .fx-row .lbl { display:flex; justify-content:space-between; font-size:.78rem; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    audio { width:100%; margin-top:12px; }
+    pre { background:#10232f; color:#d9ecf2; border-radius:10px; padding:12px; font-family:'JetBrains Mono',monospace; font-size:.78rem; white-space:pre-wrap; max-height:180px; overflow:auto; }
+    .note { color:var(--muted); font-size:.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <img src="./kecil-logo.png" alt="Kecil chick logo" />
+      <div>
+        <p class="eyebrow">sample / node-server-testing</p>
+        <h1>Kecil-TTS through a Node server</h1>
+        <p class="note">The browser calls the sample server; synthesis and effects run in Node via our library.</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Render</h2>
+      <label>Text<textarea id="text">Selamat pagi, boleh saya bantu encik hari ini?</textarea></label>
+      <div class="row">
+        <label>Speaker<select id="voice"></select></label>
+        <label>Version<select id="version"></select></label>
+        <label>Speed: <span id="speedValue">1.0</span><input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" /></label>
+      </div>
+      <button id="render" class="primary">Render via Node</button>
+      <audio id="player" controls></audio>
+      <p><a id="download" href="#" download="node-kecil.wav" style="display:none">Download WAV</a></p>
+      <pre id="status">Loading voices and effects from the server…</pre>
+    </section>
+
+    <section class="card">
+      <h2>Effects (same controls as the HF Space)</h2>
+      <p class="note">Pick a preset, then tweak any slider. All settings are passed to <code>applyEffects()</code> in Node before the WAV is returned.</p>
+      <label>Preset<select id="preset"><option value="">Custom</option></select></label>
+      <div id="fx" class="fx-grid"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const status = (s) => { $('status').textContent = s; };
+    const sliders = {};
+    let voices = [];
+
+    const [vr, er] = await Promise.all([
+      fetch('/voices').then((r) => r.json()),
+      fetch('/effects').then((r) => r.json()),
+    ]);
+    voices = vr.voices;
+    const fx = er;
+
+    for (const v of voices) {
+      const o = document.createElement('option');
+      o.value = v.key;
+      o.textContent = `${v.name} — ${v.sub}`;
+      $('voice').appendChild(o);
+    }
+    function fillVersions() {
+      const v = voices.find((x) => x.key === $('voice').value);
+      $('version').innerHTML = '';
+      for (const ver of v.versions) {
+        const o = document.createElement('option');
+        o.value = ver.id;
+        o.textContent = ver.label;
+        $('version').appendChild(o);
+      }
+    }
+    $('voice').addEventListener('change', fillVersions);
+    fillVersions();
+
+    for (const name of Object.keys(fx.presets)) {
+      const o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      $('preset').appendChild(o);
+    }
+
+    for (const group of fx.parameters) {
+      const fs = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = group.group;
+      fs.appendChild(legend);
+      for (const p of group.params) {
+        const row = document.createElement('div');
+        row.className = 'fx-row';
+        const lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        lbl.innerHTML = `<span>${p.label}</span><span data-val="${p.key}">${p.default}</span>`;
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.min = p.min; input.max = p.max; input.step = p.step; input.value = p.default;
+        input.addEventListener('input', () => {
+          lbl.querySelector(`[data-val="${p.key}"]`).textContent = input.value;
+          $('preset').value = '';
+        });
+        sliders[p.key] = input;
+        row.append(lbl, input);
+        fs.appendChild(row);
+      }
+      $('fx').appendChild(fs);
+    }
+
+    $('preset').addEventListener('change', () => {
+      const preset = fx.presets[$('preset').value] || {};
+      for (const group of fx.parameters) {
+        for (const p of group.params) {
+          const v = preset[p.key] ?? p.default;
+          sliders[p.key].value = v;
+          document.querySelector(`[data-val="${p.key}"]`).textContent = v;
+        }
+      }
+    });
+
+    $('speed').addEventListener('input', () => { $('speedValue').textContent = $('speed').value; });
+
+    $('render').addEventListener('click', async () => {
+      const effects = {};
+      for (const group of fx.parameters) for (const p of group.params) effects[p.key] = Number(sliders[p.key].value);
+      status('Rendering in Node…');
+      try {
+        const res = await fetch('/speak', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            text: $('text').value,
+            voice: $('voice').value,
+            version: $('version').value,
+            speed: Number($('speed').value),
+            effects,
+          }),
+        });
+        if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        $('player').src = url;
+        $('download').href = url;
+        $('download').style.display = 'inline';
+        status(`Model: ${res.headers.get('x-model')}\nAudio: ${res.headers.get('x-duration-ms')} ms\nRendered in: ${res.headers.get('x-render-ms')} ms`);
+      } catch (e) { status(`ERROR: ${e.message}`); }
+    });
+
+    status('Ready. Voices and effects loaded from the Node server.');
+  </script>
+</body>
+</html>

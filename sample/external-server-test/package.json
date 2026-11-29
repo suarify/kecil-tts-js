@@ -1,0 +1,17 @@
+{
+  "name": "kecil-tts-external-server-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Node.js developer test that installs @suarify/kecil-tts from the public npm registry and exercises server-side features.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "@suarify/kecil-tts": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

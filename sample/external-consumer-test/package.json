@@ -1,0 +1,14 @@
+{
+  "name": "kecil-tts-external-consumer-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone frontend that installs @suarify/kecil-tts from the public npm registry and exercises every exported feature.",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "@suarify/kecil-tts": "^0.1.0"
+  }
+}
