@@ -8,6 +8,8 @@ Malay text-to-speech for **browsers and Node.js**, wrapped as an npm package aro
 
 ![Browser test UI with voices, effects widget and code samples](https://raw.githubusercontent.com/suarify/kucing-tts-js/main/docs/screenshot.jpg)
 
+**Live demo:** [https://suarify.github.io/kucing-tts-js/](https://suarify.github.io/kucing-tts-js/) (hosted from the [`gh-pages`](https://github.com/suarify/kucing-tts-js/tree/gh-pages) branch).
+
 - Runs the 8 MB ONNX models locally with [transformers.js](https://github.com/huggingface/transformers.js) — no API key, no server required.
 - WebGPU in browsers (WASM fallback), CPU in Node.js.
 - Malay text normalization + G2P are bundled, so consumers ship no extra lexicon files.
