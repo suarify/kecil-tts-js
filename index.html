@@ -58,7 +58,7 @@
     button:hover:not(:disabled) { transform:translateY(-1px); border-color:var(--accent); }
     button:disabled { opacity:.5; cursor:not-allowed; }
     button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
-    .generate-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:14px; }
+    .generate-row { display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap; margin-top:14px; }
     .check { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--muted); }
     .check input { width:auto; margin:0; accent-color:var(--accent); }
     .audio-out { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
@@ -67,7 +67,23 @@
     .icon-btn { width:38px; height:38px; padding:0; font-size:1.1rem; border-radius:10px; flex:none; }
     audio { width:100%; }
     pre { background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow:auto; font-family:'JetBrains Mono',monospace; font-size:.82rem; line-height:1.65; margin:0; font-variant-ligatures:none; }
-    #log { height:150px; white-space:pre-wrap; }
+    #log { height:150px; white-space:pre-wrap; font-size:.57rem; line-height:1.5; }
+    .copied-label { font-size:.72rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 8px; }
+    .source-links { display:flex; gap:8px; align-items:center; }
+    .source-links a { position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--bg); }
+    .source-links img { width:20px; height:20px; display:block; }
+    .source-links a:hover { background:var(--accent-soft); border-color:var(--accent); }
+    .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--ink); color:var(--card); font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5; }
+    .source-links a:hover::after { opacity:1; }
+    .install code { cursor:pointer; user-select:all; }
+    .live-code { margin:14px 0 0; }
+    .live-code .snippet-head { margin-bottom:8px; }
+    #logDetails { border:0; box-shadow:none; margin:12px 0 0; background:transparent; }
+    #logDetails > summary { padding:8px 0; font-size:.9rem; }
+    footer { background:linear-gradient(180deg,var(--accent-soft),transparent); border-radius:0 0 16px 16px; padding:22px 16px 40px; margin-top:20px; text-align:center; color:var(--muted); font-size:13px; }
+    footer .footer-cat { width:64px; height:64px; object-fit:contain; display:block; margin:0 auto 8px; }
+    footer .footer-brand { font:700 15px 'Sora',sans-serif; color:var(--accent); margin-bottom:6px; }
+    footer a { color:var(--accent); }
     details { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:0; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
     details > summary { list-style:none; cursor:pointer; padding:16px 20px; font-family:'Sora',sans-serif; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:12px; }
     details > summary::-webkit-details-marker { display:none; }
@@ -127,10 +143,20 @@
     <div class="topbar">
       <h2>Get started</h2>
       <div class="topbar-row">
-        <div><a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">npm latest ↗</a> · <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">HF Space ↗</a></div>
+        <div class="source-links">
+          <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener" title="npm package" aria-label="npm package">
+            <img src="./icons/npm.svg" alt="npm" />
+          </a>
+          <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener" title="GitHub repository" aria-label="GitHub repository">
+            <img src="./icons/github.svg" alt="GitHub" />
+          </a>
+          <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space">
+            <img src="./icons/huggingface.svg" alt="Hugging Face" />
+          </a>
+        </div>
         <div class="install">
-          <code id="installCmd">npm i @suarify/kecil-tts</code>
-          <button id="copyInstall">Copy</button>
+          <code id="installCmd" title="Click to copy">npm i @suarify/kecil-tts</code>
+          <span id="installCopied" class="copied-label" hidden>Copied</span>
         </div>
       </div>
       <div class="quickstart">
@@ -200,8 +226,18 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <audio id="player" controls></audio>
       </div>
 
-      <h3 style="margin-top:18px">Log</h3>
-      <pre id="log">Ready — load the model to begin.</pre>
+      <div class="live-code">
+        <div class="snippet-head">
+          <h3>Sample code for your settings</h3>
+          <button id="copyLive" class="copy">Copy</button>
+        </div>
+        <pre><code id="liveCode"></code></pre>
+      </div>
+
+      <details id="logDetails">
+        <summary>Log</summary>
+        <pre id="log">Ready - load the model to begin.</pre>
+      </details>
       </div>
     </details>
 
@@ -354,6 +390,17 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     </details>
   </div>
 
+  <footer>
+    <img class="footer-cat" src="./cat_running.gif" alt="Running Kucing cat" />
+    <div class="footer-brand">Built by Suarify</div>
+    <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a>
+    <div style="margin-top:8px">
+      Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> ·
+      companion: <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">@suarify/kecil-tts on GitHub ↗</a> ·
+      package: <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">@suarify/kecil-tts ↗</a>
+    </div>
+  </footer>
+
   <script type="module">
     import {
       loadTTS, speak, stream, speakPCM, KecilTTS,
@@ -457,6 +504,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
           value.textContent = input.value;
           $('fxPreset').value = '';
           updateFxCode();
+          updateLiveCode();
         });
         inputs[p.key] = { input, value };
         row.append(lbl, input);
@@ -472,6 +520,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         inputs[p.key].value.textContent = v;
       }
       updateFxCode();
+      updateLiveCode();
     });
 
     function currentEffects() {
@@ -507,11 +556,32 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       el.innerHTML = highlight(code);
     }
 
+    function updateLiveCode() {
+      const model = $('version').value;
+      const speed = Number($('speed').value);
+      const literal = effectsLiteral();
+      const body = $('useStream').checked
+        ? `const chunks = [];\nfor await (const pcm of stream(text, { model: '${model}', speed: ${speed}, effects: ${literal} })) chunks.push(pcm);\nconst wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);`
+        : `const { wav } = await speak(text, { model: '${model}', speed: ${speed}, effects: ${literal} });`;
+      const code = `import { ${$('useStream').checked ? 'stream, concatFloat32, encodeWav, SAMPLE_RATE' : 'speak'} } from '@suarify/kecil-tts';
+
+const text = ${JSON.stringify($('text').value)};
+${body}
+`;
+      const el = $('liveCode');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
+    }
+
     $('speed').addEventListener('input', () => {
       $('speedValue').textContent = $('speed').value;
       updateFxCode();
+      updateLiveCode();
     });
-    $('voice').addEventListener('change', updateFxCode);
+    $('voice').addEventListener('change', () => { updateFxCode(); updateLiveCode(); });
+    $('version').addEventListener('change', updateLiveCode);
+    $('useStream').addEventListener('change', updateLiveCode);
+    $('text').addEventListener('input', updateLiveCode);
 
     // ---- Load overlay ----
     let loadingModel = false;
@@ -726,13 +796,18 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       code.innerHTML = highlight(raw);
     });
     updateFxCode();
+    updateLiveCode();
     $('installCmd').dataset.raw = $('installCmd').textContent;
-    $('copyInstall').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText($('installCmd').dataset.raw);
-        $('copyInstall').textContent = 'Copied';
-        setTimeout(() => { $('copyInstall').textContent = 'Copy'; }, 1200);
-      } catch { $('copyInstall').textContent = 'Select manually'; }
+    $('installCmd').addEventListener('click', async () => {
+      const el = $('installCmd');
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { await navigator.clipboard.writeText(el.dataset.raw); } catch {}
+      $('installCopied').hidden = false;
+      setTimeout(() => { $('installCopied').hidden = true; sel.removeAllRanges(); }, 1200);
     });
     $('copyQuick').addEventListener('click', async () => {
       try {
@@ -749,6 +824,13 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
           setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
         } catch { btn.textContent = 'Select manually'; }
       });
+    });
+    $('copyLive').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('liveCode').dataset.raw);
+        $('copyLive').textContent = 'Copied';
+        setTimeout(() => { $('copyLive').textContent = 'Copy'; }, 1200);
+      } catch { $('copyLive').textContent = 'Select manually'; }
     });
   </script>
 </body>
