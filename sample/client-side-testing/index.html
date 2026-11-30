@@ -1,9 +1,27 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="ms" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>@suarify/kecil-tts — client-side test</title>
+  <title>Kecil TTS — Malay text-to-speech in your browser | Suarify</title>
+  <meta name="description" content="Kecil TTS — lightweight Malay (Bahasa Melayu) text-to-speech, 8 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
+  <meta name="keywords" content="kecil tts, malay tts, bahasa melayu text to speech, suarify, kokoro malay, onnx tts, browser tts, webgpu, malaysian voice" />
+  <meta name="author" content="Suarify" />
+  <meta name="theme-color" content="#123f4d" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suarify.github.io/kecil-tts-js/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kecil TTS by Suarify" />
+  <meta property="og:title" content="Kecil TTS — lightweight Malay text-to-speech" />
+  <meta property="og:description" content="Compact Malay voices in your browser. No GPU, no API key, nothing leaves your device." />
+  <meta property="og:url" content="https://suarify.github.io/kecil-tts-js/" />
+  <meta property="og:image" content="https://suarify.github.io/kecil-tts-js/favicon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kecil TTS — Malay text-to-speech" />
+  <meta name="twitter:description" content="8 MB Malay voices that run in a browser or on one CPU thread." />
+  <meta name="twitter:image" content="https://suarify.github.io/kecil-tts-js/favicon.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +39,9 @@
       color-scheme: dark;
       --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e;
     }
-    .theme-toggle { position:fixed; top:12px; right:12px; z-index:70; width:40px; height:40px; padding:0; font-size:1.1rem; border-radius:50%; box-shadow:0 4px 16px #0002; }
+    .theme-toggle, .lang-toggle { position:fixed; top:12px; z-index:70; width:40px; height:40px; padding:0; border-radius:50%; box-shadow:0 4px 16px #0002; display:grid; place-items:center; background:#eaf7f5; border:1px solid var(--line); color:var(--accent); font:600 13px 'Outfit',sans-serif; }
+    .theme-toggle { right:12px; }
+    .lang-toggle { right:60px; }
     * { box-sizing: border-box; }
     body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
     .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
@@ -72,6 +92,7 @@
     .source-links { display:flex; gap:8px; align-items:center; }
     .source-links a { position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--bg); }
     .source-links img { width:20px; height:20px; display:block; }
+    :root[data-theme="dark"] .source-links img[alt="GitHub"] { filter:invert(1); }
     .source-links a:hover { background:var(--accent-soft); border-color:var(--accent); }
     .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--ink); color:var(--card); font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5; }
     .source-links a:hover::after { opacity:1; }
@@ -129,7 +150,11 @@
   </script>
 </head>
 <body>
-  <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">🌙</button>
+  <button id="langToggle" class="lang-toggle" title="Bahasa Melayu / English" aria-label="Bahasa Melayu / English">EN</button>
+  <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+    <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
 
   <div class="wrap">
     <header class="hero">
@@ -137,12 +162,12 @@
       <div>
         <p class="eyebrow">@suarify/kecil-tts</p>
         <h1>Kecil-TTS browser test</h1>
-        <p class="sub">Malay text to speech, fully on your device. No API key, no server.</p>
+        <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. No API key, no server.</p>
       </div>
     </header>
 
     <div class="topbar">
-      <h2>Get started</h2>
+      <h2 data-i18n="getStarted">Get started</h2>
       <div class="topbar-row">
         <div class="source-links">
           <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener" title="npm package" aria-label="npm package">
@@ -171,15 +196,15 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
     </div>
 
     <details id="tryDetails" class="card">
-      <summary>Try It</summary>
+      <summary data-i18n="tryIt">Try It</summary>
       <div class="details-body">
       <div class="text-wrap">
-        <label>Text
+        <label><span data-i18n="text">Text</span>
           <textarea id="text" disabled>Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
         </label>
         <div id="loadOverlay" class="overlay" hidden>
           <div class="overlay-card">
-            <img src="./chick_animation.gif" alt="Animated Kecil chick" />
+            <img src="./chick_running.gif" alt="Running Kecil chick loading the model" />
             <h2>Load the model</h2>
             <p>Text unlocks when ready · first download ~8.5 MB</p>
             <button id="overlayLoad" class="primary">Load model</button>
@@ -189,7 +214,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div class="row">
-        <label>Speaker
+        <label><span data-i18n="speaker">Speaker</span>
           <select id="voice" disabled>
             <option value="yati">Yati — female · default</option>
             <option value="michael">Michael — male</option>
@@ -197,14 +222,14 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
             <option value="nicole">Nicole — female</option>
           </select>
         </label>
-        <label>Version <select id="version" disabled></select></label>
-        <label>Speed: <span id="speedValue">1.0</span>
+        <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
+        <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
           <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
         </label>
       </div>
 
       <details id="fxDetails">
-        <summary>Effects <span class="tag">same knobs as the HF Space</span></summary>
+        <summary><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></summary>
         <div class="details-body">
           <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
           <label>Preset
@@ -215,8 +240,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </details>
 
       <div class="generate-row">
-        <label class="check"><input id="useStream" type="checkbox" checked /> Stream (recommended)</label>
-        <button id="generate" class="primary" disabled>Generate audio</button>
+        <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
+        <button id="generate" class="primary" disabled data-i18n="generate">Generate audio</button>
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
@@ -230,21 +255,21 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <div class="live-code">
         <div class="snippet-head">
-          <h3>Sample code for your settings</h3>
-          <button id="copyLive" class="copy">Copy</button>
+          <h3 data-i18n="liveCodeTitle">Sample code for your settings</h3>
+          <button id="copyLive" class="copy" data-i18n="copy">Copy</button>
         </div>
         <pre><code id="liveCode"></code></pre>
       </div>
 
       <details id="logDetails">
-        <summary>Log</summary>
+        <summary data-i18n="log">Log</summary>
         <pre id="log">Ready - load the model to begin.</pre>
       </details>
       </div>
     </details>
 
     <details id="voiceDetails" class="card">
-      <summary>Available voices &amp; versions</summary>
+      <summary data-i18n="voices">Available voices &amp; versions</summary>
       <div class="details-body">
         <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
         <div id="voiceList"></div>
@@ -254,13 +279,13 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
     <section class="card brand">
       <img src="./suarify-logo.png" alt="Suarify logo" />
       <div>
-        <h2 style="margin:0 0 4px">Built by Suarify</h2>
+        <h2 style="margin:0 0 4px" data-i18n="builtBy">Built by Suarify</h2>
         <p class="note" style="margin:0">Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> · <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a></p>
       </div>
     </section>
 
     <details id="codeDetails">
-      <summary>Sample code — click to expand <span class="tag">copy &amp; try</span></summary>
+      <summary><span data-i18n="sampleCode">Sample code — click to expand</span> <span class="tag">copy &amp; try</span></summary>
       <div class="details-body">
         <p class="note">Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above.</p>
 
@@ -393,7 +418,7 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
   </div>
 
   <footer>
-    <img class="footer-cat" src="./cat_running.gif" alt="Running Kucing cat" />
+    <img class="footer-cat" src="./chick_running.gif" alt="Running Kecil chick" />
     <div class="footer-brand">Built by Suarify</div>
     <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a>
     <div style="margin-top:8px">
@@ -431,10 +456,41 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     document.documentElement.dataset.theme = 'light';
     $('themeToggle').addEventListener('click', () => {
       const isDark = document.documentElement.dataset.theme === 'dark';
-      document.documentElement.dataset.theme = isDark ? 'light' : 'dark';
-      $('themeToggle').textContent = isDark ? '🌙' : '☀️';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      $('iconMoon').style.display = next === 'dark' ? 'none' : 'grid';
+      $('iconSun').style.display = next === 'dark' ? 'grid' : 'none';
       if (lastAudio) drawWave(lastAudio);
     });
+
+    // ---- Bahasa Melayu / English UI ----
+    const I18N = {
+      ms: {
+        heroSub: 'Teks-ke-pertuturan Melayu, semuanya pada peranti anda. Tanpa API key, tanpa server.',
+        getStarted: 'Mulakan', tryIt: 'Cuba', text: 'Teks', speaker: 'Suara', version: 'Versi',
+        speed: 'Kelajuan:', effects: 'Kesan', stream: 'Strim (disyorkan)', generate: 'Jana audio',
+        liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
+        voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
+        sampleCode: 'Kod sampel — klik untuk kembang',
+      },
+      en: {
+        heroSub: 'Malay text to speech, fully on your device. No API key, no server.',
+        getStarted: 'Get started', tryIt: 'Try It', text: 'Text', speaker: 'Speaker', version: 'Version',
+        speed: 'Speed:', effects: 'Effects', stream: 'Stream (recommended)', generate: 'Generate audio',
+        liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
+        voices: 'Available voices & versions', builtBy: 'Built by Suarify',
+        sampleCode: 'Sample code — click to expand',
+      },
+    };
+    let uiLang = 'ms';
+    const tr = (key) => I18N[uiLang][key] || key;
+    function applyLang(lang) {
+      uiLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+      $('langToggle').textContent = lang === 'ms' ? 'EN' : 'BM';
+    }
+    $('langToggle').addEventListener('click', () => applyLang(uiLang === 'ms' ? 'en' : 'ms'));
 
     // ---- Voice catalogue ----
     const voices = listVoices();
@@ -815,7 +871,7 @@ ${body}
       try {
         await navigator.clipboard.writeText($('quickCode').dataset.raw);
         $('copyQuick').textContent = 'Copied';
-        setTimeout(() => { $('copyQuick').textContent = 'Copy'; }, 1200);
+        setTimeout(() => { $('copyQuick').textContent = tr('copy'); }, 1200);
       } catch { $('copyQuick').textContent = 'Select manually'; }
     });
     document.querySelectorAll('.copy').forEach((btn) => {
@@ -823,7 +879,7 @@ ${body}
         try {
           await navigator.clipboard.writeText($(btn.dataset.code).dataset.raw);
           btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1200);
+          setTimeout(() => { btn.textContent = tr('copy'); }, 1200);
         } catch { btn.textContent = 'Select manually'; }
       });
     });
@@ -831,7 +887,7 @@ ${body}
       try {
         await navigator.clipboard.writeText($('liveCode').dataset.raw);
         $('copyLive').textContent = 'Copied';
-        setTimeout(() => { $('copyLive').textContent = 'Copy'; }, 1200);
+        setTimeout(() => { $('copyLive').textContent = tr('copy'); }, 1200);
       } catch { $('copyLive').textContent = 'Select manually'; }
     });
     $('copySkill').addEventListener('click', async () => {
