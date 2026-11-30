@@ -45,6 +45,8 @@
     * { box-sizing: border-box; }
     body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
     .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
+    .benefits { display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 18px; }
+    .benefits span { background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:.82rem; font-weight:600; }
     .topbar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:20px; box-shadow:0 8px 26px #0a2b3a0d; }
     .topbar h2 { margin:0 0 10px; }
     .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -165,6 +167,14 @@
         <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. No API key, no server.</p>
       </div>
     </header>
+
+    <div class="benefits">
+      <span data-i18n="benefitPrivacy">🔒 Privacy — text stays on your device</span>
+      <span data-i18n="benefitOffline">⚡ Offline after first download</span>
+      <span data-i18n="benefitFast">💨 ~8 MB, fast load</span>
+      <span data-i18n="benefitLocal">🇲🇾 Localised Bahasa Melayu Malaysia</span>
+      <span data-i18n="benefitEdge">🖥️ Runs on CPU / edge devices</span>
+    </div>
 
     <div class="topbar">
       <h2 data-i18n="getStarted">Get started</h2>
@@ -472,6 +482,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
         voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
         sampleCode: 'Kod sampel — klik untuk kembang',
+        benefitPrivacy: '🔒 Privasi — teks kekal pada peranti anda',
+        benefitOffline: '⚡ Luar talian selepas muat turun pertama',
+        benefitFast: '💨 ~8 MB, muat laju',
+        benefitLocal: '🇲🇾 Bahasa Melayu Malaysia tempatan',
+        benefitEdge: '🖥️ Berfungsi pada CPU / peranti edge',
       },
       en: {
         heroSub: 'Malay text to speech, fully on your device. No API key, no server.',
@@ -480,6 +495,11 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
         voices: 'Available voices & versions', builtBy: 'Built by Suarify',
         sampleCode: 'Sample code — click to expand',
+        benefitPrivacy: '🔒 Privacy — text stays on your device',
+        benefitOffline: '⚡ Offline after first download',
+        benefitFast: '💨 ~8 MB, fast load',
+        benefitLocal: '🇲🇾 Localised Bahasa Melayu Malaysia',
+        benefitEdge: '🖥️ Runs on CPU / edge devices',
       },
     };
     let uiLang = 'ms';
