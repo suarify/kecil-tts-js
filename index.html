@@ -75,6 +75,7 @@
     .source-links a:hover { background:var(--accent-soft); border-color:var(--accent); }
     .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--ink); color:var(--card); font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5; }
     .source-links a:hover::after { opacity:1; }
+    .skill-btn { margin-left:6px; padding:6px 12px; font-size:.75rem; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--accent); cursor:pointer; }
     .install code { cursor:pointer; user-select:all; }
     .live-code { margin:14px 0 0; }
     .live-code .snippet-head { margin-bottom:8px; }
@@ -153,6 +154,7 @@
           <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space">
             <img src="./icons/huggingface.svg" alt="Hugging Face" />
           </a>
+          <button id="copySkill" class="skill-btn" title="Copy SKILL.md for AI agents">Copy SKILL.md</button>
         </div>
         <div class="install">
           <code id="installCmd" title="Click to copy">npm i @suarify/kecil-tts</code>
@@ -831,6 +833,14 @@ ${body}
         $('copyLive').textContent = 'Copied';
         setTimeout(() => { $('copyLive').textContent = 'Copy'; }, 1200);
       } catch { $('copyLive').textContent = 'Select manually'; }
+    });
+    $('copySkill').addEventListener('click', async () => {
+      try {
+        const text = await (await fetch('./SKILL.md')).text();
+        await navigator.clipboard.writeText(text);
+        $('copySkill').textContent = 'Copied SKILL.md';
+      } catch { $('copySkill').textContent = 'Could not copy'; }
+      setTimeout(() => { $('copySkill').textContent = 'Copy SKILL.md'; }, 1600);
     });
   </script>
 </body>
