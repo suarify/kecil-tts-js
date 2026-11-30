@@ -3,14 +3,43 @@
 [![npm version](https://img.shields.io/npm/v/@suarify/kecil-tts)](https://www.npmjs.com/package/@suarify/kecil-tts)
 [![license](https://img.shields.io/npm/l/@suarify/kecil-tts)](LICENSE)
 
-Malay text-to-speech for **browsers and Node.js**, wrapped as an npm package around the
-[Kecil-TTS web Space](https://huggingface.co/spaces/Suarify/kecil-tts-web).
+## Why Kecil TTS
 
-![Browser test UI with voices, effects widget and code samples](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/screenshot.jpg)
+**Malay speech that stays on the device.** Kecil TTS is a compact Bahasa Melayu text-to-speech engine for browsers and Node.js. Each voice is a single ONNX file about 8 MB, so a page loads fast, works without an internet connection after the first download, and never sends what a user types to a server. No API key, no account, no per-request cost.
 
-**Live demo:** [https://suarify.github.io/kecil-tts-js/](https://suarify.github.io/kecil-tts-js/) (hosted from the [`gh-pages`](https://github.com/suarify/kecil-tts-js/tree/gh-pages) branch).
+- **Small and fast** — an 8 MB voice model loads in a browser tab and starts speaking in well under a second on a normal laptop.
+- **Private by design** — synthesis runs locally with WebGPU or WASM; typed text and audio do not leave the device.
+- **No GPU needed** — one CPU thread is enough, so it works on kiosks, Raspberry Pi, mini PCs and older laptops.
+- **Malay, properly localized** — Bahasa Melayu normalization and G2P are built in, including everyday Malaysian English words and local pronunciation.
+- **Where it fits** — IVR and call-centre prompts, voice bots, kiosks and vending machines, offline Android/iOS helpers, accessible reading for websites, e-learning, and Node.js services that need speech without a cloud dependency.
+- **Voices** — Yati, Michael, Firdaus and Nicole, with several versions each.
+- **Streaming** — playback starts before the whole sentence is rendered.
 
-## Easy start
+## Try it
+
+[![Kecil TTS live demo](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/screenshot.jpg)](https://suarify.github.io/kecil-tts-js/)
+
+Open the [live demo](https://suarify.github.io/kecil-tts-js/) or the [Hugging Face Space](https://huggingface.co/spaces/Suarify/kecil-tts-web) to type Malay text and listen in the browser.
+
+## Get started
+
+```bash
+npm i @suarify/kecil-tts
+```
+
+```js
+import { speak } from '@suarify/kecil-tts';
+
+const { wav, sampleRate } = await speak(
+  'Selamat pagi, boleh saya bantu encik hari ini?',
+  { voice: 'yati' }
+);
+
+// Browser: play it immediately
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();
+// Node.js: import { writeFileSync } from 'node:fs';
+//          writeFileSync('out.wav', Buffer.from(wav));
+```
 
 ```bash
 npm i @suarify/kecil-tts
