@@ -131,6 +131,55 @@ Common options include `voice`, `version`, `model`, `speed`, `effects`, `device`
 
 Node inference uses the native `onnxruntime-node` binding, Node 20+. Call `checkOnnxRuntime()` at startup. Browsers use WASM or WebGPU and need no native runtime.
 
+## Technical specifications
+
+Numbers below come from the published model cards. They are measured on the released ONNX weights, not on a different training checkpoint.
+
+| Spec | Value |
+| --- | --- |
+| Inference parameters | 7.9 M per voice |
+| ONNX file | 8.47 MB, int8 weights, 0 float64 ops, WebGPU patched |
+| Output | 24 kHz mono |
+| CPU speed | about 19x to 21x real time on one ONNX Runtime thread, measured on Michael v0.3.x |
+| Runtime | WebGPU or WASM in the browser, ONNX Runtime in Node.js |
+| Voices | 4 speakers across 14 released versions |
+| Cost | one file, fully offline, no server or API cost |
+
+### Naturalness by voice
+
+UTMOS22-strong at 16 kHz on a fixed 80 sentence set, 40 general, 20 code switch and 20 numbers. Shown as mean / 10th percentile. Higher is better.
+
+| Model | UTMOS mean | UTMOS p10 |
+| --- | ---: | ---: |
+| Chatterbox teacher clips (ceiling) | 3.553 | 3.162 |
+| Yati v0.5 | 2.275 | 1.793 |
+| Yati v0.4.1 | 2.158 | 1.738 |
+| Nicole v0.2 | 1.939 | 1.514 |
+| Firdaus v0.1 | 1.843 | 1.465 |
+| Michael v0.3.1 | 1.813 | 1.445 |
+
+```mermaid
+xychart-beta
+    title "UTMOS22-strong mean (higher is better, 80-sentence set)"
+    x-axis ["Teacher", "Yati v0.5", "Yati v0.4.1", "Nicole v0.2", "Firdaus v0.1", "Michael v0.3.1"]
+    y-axis "UTMOS mean" 0 --> 4
+    bar [3.553, 2.275, 2.158, 1.939, 1.843, 1.813]
+```
+
+```mermaid
+xychart-beta
+    title "Share of test sentences at or below 8% CER (higher is better)"
+    x-axis ["Yati v0.4", "Michael C4", "Michael v0.2"]
+    y-axis "Share (%)" 0 --> 100
+    bar [68, 55, 49]
+```
+
+Read the two families of numbers separately. UTMOS predicts how a voice sounds, while CER tells whether the words arrive. Yati v0.5 is the clearest and most natural of the set, but its gain over v0.4.1 is only +0.12 UTMOS and was not clearly perceptible in a blind loudness matched test. The teacher ceiling is about 1.28 UTMOS above it. Nicole v0.2 fixes loudness rather than naturalness, and Firdaus v0.1 is published at the owner request despite a robotic sound. No published CER exists for Nicole or Firdaus. Recognition CER is in the limitations section below.
+
+### Signal path
+
+Malay text is normalized and converted to phonemes by the bundled G2P. The ONNX model predicts timing and acoustics, then a neural decoder renders a 24 kHz waveform. Michael uses 128 harmonics, breath noise between partials, a 22 ms consonant hangover and a mild air shelf. The same weights run in a browser tab or on one CPU thread.
+
 ## Known limitations and measured error rates
 
 Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
