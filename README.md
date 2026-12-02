@@ -180,6 +180,42 @@ Read the two families of numbers separately. UTMOS predicts how a voice sounds, 
 
 Malay text is normalized and converted to phonemes by the bundled G2P. The ONNX model predicts timing and acoustics, then a neural decoder renders a 24 kHz waveform. Michael uses 128 harmonics, breath noise between partials, a 22 ms consonant hangover and a mild air shelf. The same weights run in a browser tab or on one CPU thread.
 
+## How it compares to other small TTS models
+
+Small open TTS models are plentiful, but published Malay voices are rare. Most tiny systems are English only. The multilingual ones usually cover Bahasa Indonesia, which is related to Bahasa Melayu but not interchangeable, and their G2P and training data target different vowels and rhythm.
+
+| System | Inference parameters | Download size | Languages | Bahasa Melayu | License |
+| --- | ---: | --- | --- | --- | --- |
+| sanoTTS heart-nano | 0.294 M | 337 KB int8 | 16 | No | GPL-3.0 project, MIT runtime |
+| sanoTTS amy | 1.46 M | 2.8 MB fp16 | 16 | No | GPL-3.0 project, MIT runtime |
+| TinyTTS | 1.62 M | 3.4 MB fp16 | English only | No | Apache-2.0 |
+| Kucing TTS | 3.65 M | 8.06 MB int8 | Bahasa Melayu | Yes | Apache-2.0 |
+| Inflect Nano v1 | 4.63 M | about 18 MB ONNX | English only | No | Apache-2.0 |
+| Kitten TTS 2 pico | 7.2 M | 8 MB int8 | 8 | No | Apache-2.0 |
+| Kecil TTS | 7.9 M | 8.47 MB int8 | Bahasa Melayu | Yes | CC BY 4.0 |
+| Kitten TTS nano 0.8 | 15 M | 25 MB int8 | English only | No | Apache-2.0 |
+| Piper | about 63 M | about 60 MB per voice | many locales | No | engine GPL-3.0, voices vary |
+| Kokoro 82M | 82 M | about 330 MB fp32 | 8 | No | Apache-2.0 |
+
+Figures come from each project's own README or model card. We did not rerun their benchmarks. Parameter counts are inference-time totals where published.
+
+```mermaid
+xychart-beta
+    title "Inference parameters under 10 M (millions)"
+    x-axis ["sano nano", "sano amy", "TinyTTS", "Kucing", "Inflect", "Kitten pico", "Kecil"]
+    y-axis "Parameters (M)" 0 --> 10
+    bar [0.294, 1.46, 1.62, 3.65, 4.632, 7.2, 7.9]
+```
+
+Piper and Kokoro are off this chart at about 63 M and 82 M. They are far larger and still have no Malay voice.
+
+What this means in practice:
+
+- None of the systems above ships a Bahasa Melayu voice. sanoTTS lists Indonesian (Bahasa) among its 16 languages, not Malay. Kitten TTS 2 pico and nano cover eight languages, none of them Malay. Kokoro v1.0 has eight languages, also no Malay. Piper has Indonesian voices but no Malay in its official voice list. A [sherpa-onnx feature request from January 2026](https://github.com/k2-fsa/sherpa-onnx/issues/3028) explicitly lists Malay as missing.
+- An Indonesian model is not a drop-in replacement. Malay vowels, word stress and daily English loanwords differ, and the G2P is trained for the other language.
+- Do not rank quality numbers across projects. sanoTTS reports SCOREQ 4.13 and UTMOS 4.10 on its own 24 English sentences, while Kecil Yati reports 2.275 UTMOS on 80 Malay sentences. Different languages, sets and harnesses.
+- If Malay on a plain CPU or in a browser is the requirement, Kecil TTS is among very few options that ship it as a finished npm API.
+
 ## Known limitations and measured error rates
 
 Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
