@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kecil TTS — Malay text-to-speech in your browser | Suarify</title>
-  <meta name="description" content="Kecil TTS — lightweight Malay (Bahasa Melayu) text-to-speech, 8 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
-  <meta name="keywords" content="kecil tts, malay tts, bahasa melayu text to speech, suarify, kokoro malay, onnx tts, browser tts, webgpu, malaysian voice" />
+  <title>Kecil TTS, Malay text-to-speech in your browser | Suarify</title>
+  <meta name="description" content="Kecil TTS, , 8 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
+  <meta name="keywords" content="kecil tts, malay tts, bahasa melayu text to speech, suarify, kokoro malay, onnx tts, browser tts, webgpu, malaysian voice, laot" />
   <meta name="author" content="Suarify" />
   <meta name="theme-color" content="#123f4d" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://suarify.github.io/kecil-tts-js/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kecil TTS by Suarify" />
-  <meta property="og:title" content="Kecil TTS — lightweight Malay text-to-speech" />
+  <meta property="og:title" content="Kecil TTS - lightweight Malay text-to-speech" />
   <meta property="og:description" content="Compact Malay voices in your browser. No GPU, no API key, nothing leaves your device." />
   <meta property="og:url" content="https://suarify.github.io/kecil-tts-js/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Kecil TTS — Malay text-to-speech" />
+  <meta name="twitter:title" content="Kecil TTS, Malay text-to-speech" />
   <meta name="twitter:description" content="8 MB Malay voices that run in a browser or on one CPU thread." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" />
   <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png" />
@@ -136,7 +136,7 @@
     /* syntax colors */
     .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
     .tok-comment { color:#7d94a3; font-style:italic; } .tok-fn { color:#82aaff; }
-    /* loading overlay — floats over only the text section */
+    /* loading overlay - floats over only the text section */
     .text-wrap { position:relative; }
     .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28c9; backdrop-filter:blur(2px); border-radius:12px; z-index:5; padding:12px; }
     .overlay[hidden] { display:none; }
@@ -623,6 +623,57 @@ footer .footer-brand{font:700 15px 'Silkscreen',monospace;color:#7c2d12;margin-b
   background:linear-gradient(180deg,#fffdf5,#fde68a);color:#451a03;font-size:18px;box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b}
 </style>
 
+<style id="gh-mega">
+/* hide background loading modal (req2) */
+#loadOverlay,.overlay{display:none!important}
+/* effects: no border, reference clay-switch */
+.fx-head{border:none!important;box-shadow:none!important;background:transparent!important}
+.effects-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 4px}
+.effects-left{display:flex;flex-direction:column;gap:2px;color:#451a03}
+.effects-left strong{font-size:14px}
+.clay-switch{width:50px;height:26px;border-radius:999px;background:#e5c36c;box-shadow:inset 0 3px 6px rgba(120,53,15,.28),inset 0 -1px 2px #fff;position:relative;cursor:pointer;transition:background .2s ease;border:none;flex:none}
+.clay-switch.active{background:#f59e0b}
+.clay-switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:linear-gradient(145deg,#fff,#fef3c7);box-shadow:0 2px 5px rgba(120,53,15,.3);transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.clay-switch.active::after{transform:translateX(24px)}
+/* log: icon + modal */
+.log-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:12px 16px;background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:18px;box-shadow:0 4px 10px rgba(146,64,14,.08),inset 0 2px 4px #fff,inset 0 -3px 6px rgba(217,119,6,.18);color:#451a03}
+.log-icon{width:40px;height:40px;border-radius:12px;border:1px solid #f3d078;cursor:pointer;background:linear-gradient(180deg,#fffdf5,#fde68a);color:#451a03;font-size:18px;line-height:1;box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b}
+.log-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(255,251,235,.55);backdrop-filter:blur(4px)}
+.log-modal[hidden]{display:none}
+.log-modal .modal-card{max-width:760px;width:100%;max-height:86vh;overflow:auto;position:relative;margin:0;padding:24px 26px;background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:24px;color:#451a03;box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px rgba(255,255,255,.96),inset 0 -5px 9px rgba(217,119,6,.22)}
+.log-modal pre{white-space:pre-wrap;word-break:break-word;max-height:60vh;overflow:auto}
+/* reference-style combined audio player, single wave line */
+.waveform-card{margin-top:12px;border-radius:18px;padding:16px;background:linear-gradient(175deg,#f59e0b 0%,#b45309 62%,#78350f 100%);box-shadow:0 10px 20px rgba(146,64,14,.22),inset 0 3px 6px rgba(254,249,195,.65),inset 0 -4px 8px rgba(69,26,3,.5);position:relative;overflow:hidden}
+.waveform-bars{height:68px;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:0 6px;position:relative}
+.wave-bar{flex:1;background:rgba(254,240,138,.82);border-radius:3px;min-height:4px;transition:height .12s ease,background .15s ease;box-shadow:0 0 6px rgba(253,224,71,.4)}
+.wave-bar.active{background:#fff;box-shadow:0 0 12px #fef08a}
+.wave-meta{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-family:'Silkscreen',monospace;font-size:10px;color:#fef3c7}
+.player-bar{margin-top:10px;background:rgba(41,33,24,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border-radius:999px;padding:7px 14px;display:flex;align-items:center;gap:12px;color:#fef3c7;font-family:monospace;font-size:11.5px;box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.play-btn,.dl-btn{background:none;border:none;color:#fde047;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;transition:transform .1s ease,background .15s ease;white-space:nowrap}
+.play-btn:hover,.dl-btn:hover{background:rgba(253,224,71,.18);transform:scale(1.08)}
+.progress-track{flex:1;height:6px;background:rgba(254,243,199,.25);border-radius:999px;overflow:hidden;cursor:pointer}
+.progress-fill{height:100%;width:0;background:#fde047;border-radius:999px;transition:width .1s linear}
+/* sample-for-settings padding 5% */
+.live-code{padding:5%!important}
+/* footer: center text + margin/padding */
+footer{text-align:center!important}
+footer .footer-brand,footer a,footer p,footer>div{margin-left:auto!important;margin-right:auto!important}
+footer img.footer-cat{margin-left:auto!important;margin-right:auto!important}
+/* card title for non-collapsible Try It */
+#tryDetails.card>.card-title{margin:0 0 12px;font-size:18px;color:#451a03}
+</style>
+
+<style id="gh-extra2">
+/* sample code: flat, no boxes inside */
+#codeDetails .details-body{padding:0!important;border:none!important;box-shadow:none!important;background:transparent!important}
+#codeDetails .snippet{border:none!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:16px 0!important}
+#codeDetails .snippet pre,#codeDetails pre{border:none!important;box-shadow:none!important;background:rgba(146,64,14,.06)!important;padding:12px!important;border-radius:10px!important}
+#codeDetails .snippet-head{margin-bottom:6px!important}
+/* effects modal: fullscreen */
+#fxModal{padding:0!important}
+#fxModal .modal-card{position:fixed!important;inset:0!important;max-width:none!important;width:100vw!important;height:100vh!important;max-height:100vh!important;border-radius:0!important;margin:0!important;overflow:auto!important;padding:5%!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -664,7 +715,7 @@ footer .footer-brand{font:700 15px 'Silkscreen',monospace;color:#7c2d12;margin-b
     </header>
 
     <div class="benefits">
-      <span data-i18n="benefitPrivacy">🔒 Privacy — text stays on your device</span>
+      <span data-i18n="benefitPrivacy">🔒 Privacy - text stays on your device</span>
       <span data-i18n="benefitOffline">⚡ Offline after first download</span>
       <span data-i18n="benefitFast">💨 ~8 MB, fast load</span>
       <span data-i18n="benefitLocal">🇲🇾 Localised Bahasa Melayu Malaysia</span>
@@ -700,12 +751,12 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
     </div>
 
-    <details id="tryDetails" class="card">
-      <summary data-i18n="tryIt">Try It</summary>
+    <section id="tryDetails" class="card">
+      <h2 class="card-title" data-i18n="tryIt">Try It</h2>
       <div class="details-body">
       <div class="text-wrap">
         <label><span data-i18n="text">Text</span>
-          <textarea id="text" disabled>Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
+          <textarea id="text">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
         </label>
         <div id="loadOverlay" class="overlay" hidden>
           <div class="overlay-card">
@@ -720,22 +771,22 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <h2 class="spk-title" data-i18n="speaker">1 &middot; Choose a speaker</h2>
       <div class="spk" id="spk"></div>
-      <select id="voice" hidden aria-hidden="true" disabled>
+      <select id="voice" hidden aria-hidden="true">
         <option value="yati">Yati - female</option>
         <option value="michael">Michael - male</option>
         <option value="firdaus">Firdaus - male</option>
         <option value="nicole">Nicole - female</option>
       </select>
       <div class="row">
-        <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
+        <label><span data-i18n="version">Version</span> <select id="version"></select></label>
         <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
-          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
+          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
         </label>
       </div>
 
-      <div id="fxDetails" class="fx-head">
-        <h3><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></h3>
-        <button type="button" class="fx-gear" id="fxGear" title="Effects settings" aria-label="Effects settings">&#9881;</button>
+      <div id="fxDetails" class="fx-head effects-row">
+        <span class="effects-left"><strong data-i18n="effects">Effects</strong> <span class="tag">same knobs as the HF Space</span></span>
+        <button type="button" id="effectsToggle" class="clay-switch" aria-label="Toggle audio effects"></button>
       </div>
 
       <div id="fxModal" class="fx-modal modal-wrap" hidden>
@@ -752,20 +803,22 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <div class="generate-row">
         <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
-        <button id="generate" class="primary" disabled data-i18n="generate">Generate audio</button>
+        <button id="generate" class="primary" data-i18n="generate">Generate audio</button>
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
         <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
-    
-<div class="waveform-card"><div class="waveform-bars" id="waveformBars"></div>
-        <canvas id="wave" width="800" height="74"></canvas>
-        <div class="wave-playhead" id="wavePlayhead"></div></div>
-        <div class="audio-meta">
-          <span id="duration" class="muted"></span>
-          <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
+        <div class="waveform-card">
+          <div class="waveform-bars" id="waveformBars"><div class="wave-playhead" id="wavePlayhead"></div></div>
+          <div class="wave-meta"><span id="duration" class="muted"></span><span>1 WAV</span></div>
+          <div class="player-bar">
+            <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play or pause">&#9658;</button>
+            <span id="timeLabel">0:00 / 0:00</span>
+            <div class="progress-track" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+            <button id="downloadIcon" class="dl-btn icon-btn" title="Download WAV" aria-label="Download WAV">&#11015; WAV</button>
+          </div>
         </div>
-        <audio id="player" controls></audio>
+        <audio id="player" hidden></audio>
       </div>
 
       <div class="live-code">
@@ -776,29 +829,36 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <pre><code id="liveCode"></code></pre>
       </div>
 
-      <details id="logDetails">
-        <summary data-i18n="log">Log</summary>
-        <pre id="log">Ready - load the model to begin.</pre>
-      </details>
+      <div id="logDetails" class="log-head">
+        <span data-i18n="log">Log</span>
+        <button type="button" class="log-icon" id="logIcon" title="Open log" aria-label="Open log">&#128196;</button>
       </div>
-    </details>
+      <div id="logModal" class="log-modal modal-wrap" hidden>
+        <section class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+          <button type="button" class="modal-close log-close" id="logClose" aria-label="Close">&#215;</button>
+          <h2 id="logModalTitle" data-i18n="log">Log</h2>
+          <pre id="log">Ready - load the model to begin.</pre>
+        </section>
+      </div>
+      </div>
+    </section>
 
     <details id="voiceDetails" class="card">
       <summary data-i18n="voices">Available voices &amp; versions</summary>
       <div class="details-body">
-        <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
+        <p class="note">From <code>listVoices()</code> - the same speakers and versions as the Hugging Face Space.</p>
         <div id="voiceList"></div>
       </div>
     </details>
 
     <details id="codeDetails">
-      <summary><span data-i18n="sampleCode">Sample code — click to expand</span> <span class="tag">copy &amp; try</span></summary>
+      <summary><span data-i18n="sampleCode">Sample code - click to expand</span> <span class="tag">copy &amp; try</span></summary>
       <div class="details-body">
         <p class="note">Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above.</p>
 
         <div class="snippet">
-          <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
-          <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
+          <div class="snippet-head"><h3>Basic start - load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
+          <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result - the most common integration.</p>
           <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kecil-tts';
 
 const chunks = [];
@@ -890,7 +950,7 @@ const ids = g2p.tokens(phonemes);</code></pre>
         </div>
 
         <div class="snippet">
-          <div class="snippet-head"><h3>KecilTTS — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
+          <div class="snippet-head"><h3>KecilTTS - lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
           <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
           <pre><code id="code-class">import { KecilTTS } from '@suarify/kecil-tts';
 
@@ -909,8 +969,8 @@ writeFileSync('out.wav', Buffer.from(wav));</code></pre>
         </div>
 
         <div class="snippet">
-          <div class="snippet-head"><h3>applyEffects() — with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
-          <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
+          <div class="snippet-head"><h3>applyEffects() - with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
+          <p class="purpose">Applies the HF Space effect chain - tone, exciter, doubling/chorus, echo, room and limiter - to audio.</p>
           <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kecil-tts';
 
 const { audio, sampleRate } = await speak('Selamat malam.', {
@@ -978,8 +1038,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         speed: 'Kelajuan:', effects: 'Kesan', stream: 'Strim (disyorkan)', generate: 'Jana audio',
         liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
         voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
-        sampleCode: 'Kod sampel — klik untuk kembang',
-        benefitPrivacy: '🔒 Privasi — teks kekal pada peranti anda',
+        sampleCode: 'Kod sampel - klik untuk kembang',
+        benefitPrivacy: '🔒 Privasi - teks kekal pada peranti anda',
         benefitOffline: '⚡ Luar talian selepas muat turun pertama',
         benefitFast: '💨 ~8 MB, muat laju',
         benefitLocal: '🇲🇾 Bahasa Melayu Malaysia tempatan',
@@ -991,8 +1051,8 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
         speed: 'Speed:', effects: 'Effects', stream: 'Stream (recommended)', generate: 'Generate audio',
         liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
         voices: 'Available voices & versions', builtBy: 'Built by Suarify',
-        sampleCode: 'Sample code — click to expand',
-        benefitPrivacy: '🔒 Privacy — text stays on your device',
+        sampleCode: 'Sample code - click to expand',
+        benefitPrivacy: '🔒 Privacy - text stays on your device',
         benefitOffline: '⚡ Offline after first download',
         benefitFast: '💨 ~8 MB, fast load',
         benefitLocal: '🇲🇾 Localised Bahasa Melayu Malaysia',
@@ -1098,7 +1158,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       updateLiveCode();
     });
 
+    function effectsOn(){ return document.body.classList.contains('fx-on'); }
     function currentEffects() {
+      if (!effectsOn()) return 'No effects';
       const values = {};
       for (const p of fxParams.flatMap((g) => g.params)) values[p.key] = Number(inputs[p.key].input.value);
       return $('fxPreset').value === 'No effects' ? 'No effects' : values;
@@ -1164,9 +1226,6 @@ ${body}
       if (modelReady || loadingModel) return;
       loadingModel = true;
       window.__chickShow && window.__chickShow();
-      $('loadOverlay').hidden = !$('tryDetails').open;
-      $('overlayLoad').disabled = true;
-      $('overlayLoad').textContent = 'Loading…';
       const model = resolveModel($('voice').value, { version: $('version').value });
       overlayLog(`Loading ${model}...`);
       try {
@@ -1187,34 +1246,24 @@ ${body}
         $('version').disabled = false;
         $('speed').disabled = false;
         $('generate').disabled = false;
-        $('loadOverlay').hidden = true;
         log(`Model ready: ${model}`);
       } catch (e) {
         overlayLog(`ERROR: ${e.message}`);
         window.__chickHide && window.__chickHide();
-        $('overlayLoad').disabled = false;
-        $('overlayLoad').textContent = 'Retry';
+        modelReady = false;
       } finally {
         loadingModel = false;
       }
     }
-    function requireLoad(reason = 'Model changed — load again to continue.') {
+    function requireLoad(reason = 'Model changed - load again to continue.') {
       modelReady = false;
-      $('text').disabled = true;
-      $('voice').disabled = true;
-      $('version').disabled = true;
-      $('speed').disabled = true;
-      $('generate').disabled = true;
-      $('loadOverlay').hidden = !$('tryDetails').open;
-      $('overlayLoad').disabled = false;
-      $('overlayLoad').textContent = 'Load model';
+      $('text').disabled = false;
+      $('voice').disabled = false;
+      $('version').disabled = false;
+      $('speed').disabled = false;
+      $('generate').disabled = false;
       overlayLog(reason);
-      if ($('tryDetails').open) performLoad();
     }
-    $('tryDetails').addEventListener('toggle', () => {
-      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
-      else if (!modelReady) performLoad();
-    });
     $('overlayLoad').addEventListener('click', performLoad);
 
     // ---- Generate ----
@@ -1225,48 +1274,29 @@ ${body}
       lastAudio = audio;
       currentWav = encodeWav(audio, sampleRate);
       $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
-      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
+      $('player').play().catch(() => log('Autoplay was blocked - press play in the audio control.'));
       $('audioOut').hidden = false;
       $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
       drawWave(audio);
     }
     function drawWave(audio) {
-      const canvas = $('wave');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width = canvas.clientWidth || 800;
-      const h = canvas.height = 74;
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = '#b45309';
-      ctx.fillRect(0, 0, w, h);
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, '#fff9c4'); grad.addColorStop(.5, '#fde047'); grad.addColorStop(1, '#ea580c');
-      ctx.fillStyle = grad;
-      ctx.shadowColor = 'rgba(253,224,71,.8)'; ctx.shadowBlur = 5;
-      const bw = 3, gap = 2, per = Math.max(1, Math.floor(audio.length / w));
-      for (let x = 0; x < w; x += bw + gap) {
-        let peak = 0;
-        const start = x * per;
-        for (let i = 0; i < per && start + i < audio.length; i++) peak = Math.max(peak, Math.abs(audio[start + i]));
-        const bar = Math.max(3, peak * (h - 10));
-        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, (h - bar) / 2, bw, bar, bw / 2); ctx.fill(); }
-        else ctx.fillRect(x, (h - bar) / 2, bw, bar);
-      }
-      ctx.shadowBlur = 0;
       var wb = document.getElementById('waveformBars');
-      if (wb){
-        if (!wb.children.length){
-          for (var bi=0; bi<56; bi++){ var b=document.createElement('i'); b.className='wave-bar'; b.style.height='4px'; wb.appendChild(b); }
-          if (wb.parentElement) wb.parentElement.classList.add('has-audio');
-        }
-        var bs = wb.children, perBar = Math.max(1, Math.floor(audio.length / bs.length));
-        for (var i=0; i<bs.length; i++){
-          var peak = 0, st = i*perBar;
-          for (var k=0; k<perBar && st+k<audio.length; k++) peak = Math.max(peak, Math.abs(audio[st+k]));
-          bs[i].style.height = Math.max(4, peak*60).toFixed(1)+'px';
-        }
+      if (!wb) return;
+      var ph = document.getElementById('wavePlayhead');
+      wb.querySelectorAll('.wave-bar').forEach(function(b){ b.remove(); });
+      var N = 56;
+      for (var bi=0; bi<N; bi++){ var b=document.createElement('i'); b.className='wave-bar'; b.style.height='4px'; wb.appendChild(b); }
+      if (wb.parentElement) wb.parentElement.classList.add('has-audio');
+      var bs = wb.querySelectorAll('.wave-bar'), perBar = Math.max(1, Math.floor(audio.length / bs.length));
+      for (var i=0; i<bs.length; i++){
+        var peak = 0, st = i*perBar;
+        for (var k=0; k<perBar && st+k<audio.length; k++) peak = Math.max(peak, Math.abs(audio[st+k]));
+        bs[i].style.height = Math.max(4, peak*60).toFixed(1)+'px';
       }
+      if (ph) wb.appendChild(ph);
     }
     $('generate').addEventListener('click', async () => {
+      if (!modelReady) { await performLoad(); }
       if (!modelReady) return;
       $('generate').disabled = true;
       try {
@@ -1448,9 +1478,11 @@ ${body}
       } catch { $('copySkill').textContent = 'Could not copy'; }
       setTimeout(() => { $('copySkill').textContent = 'Copy SKILL.md'; }, 1600);
     });
-  </script>
+  
+document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e){} });
+</script>
 
-<div id="chickLoader" class="chick-loader" aria-live="polite">
+<div id="chickLoader" class="chick-loader hidden" aria-live="polite">
   <div class="clay-loader-card">
     <div class="chick-sprite row2 runner"></div>
     <div class="loader-title">Loading the little chick</div>
@@ -1464,8 +1496,6 @@ ${body}
   var el=document.getElementById('chickLoader');
   window.__chickShow=function(){if(el)el.classList.remove('hidden')};
   window.__chickHide=function(){if(el)el.classList.add('hidden')};
-  window.__chickShow();
-  setTimeout(function(){window.__chickHide()},20000);
 })();
 </script>
 
@@ -1574,15 +1604,49 @@ ${body}
 })();
 </script>
 
+
 <script>
 (function(){
-  var g=document.getElementById('fxGear'), m=document.getElementById('fxModal'), c=document.getElementById('fxClose');
-  function open(){ if(m){ m.hidden=false; } }
-  function close(){ if(m){ m.hidden=true; if(g) g.focus(); } }
-  if(g) g.addEventListener('click', open);
+  var t=document.getElementById('effectsToggle'), m=document.getElementById('fxModal'), c=document.getElementById('fxClose');
+  function setEffects(on){
+    document.body.classList.toggle('fx-on',on);
+    if(t) t.classList.toggle('active',on);
+    if(m) m.hidden=!on;
+    document.dispatchEvent(new CustomEvent('fxchange',{detail:on}));
+  }
+  if(t) t.addEventListener('click', function(){ setEffects(!t.classList.contains('active')); });
+  if(c) c.addEventListener('click', function(){ setEffects(false); });
+  if(m) m.addEventListener('click', function(e){ if(e.target===m) setEffects(false); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m && !m.hidden) setEffects(false); });
+})();
+</script>
+
+<script>
+(function(){
+  var i=document.getElementById('logIcon'), m=document.getElementById('logModal'), c=document.getElementById('logClose');
+  function open(){ if(m) m.hidden=false; }
+  function close(){ if(m) m.hidden=true; }
+  if(i) i.addEventListener('click', open);
   if(c) c.addEventListener('click', close);
   if(m) m.addEventListener('click', function(e){ if(e.target===m) close(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m && !m.hidden) close(); });
+})();
+</script>
+
+<script>
+(function(){
+ var p=document.getElementById('player'), btn=document.getElementById('playPauseBtn'), track=document.getElementById('progressTrack'), fill=document.getElementById('progressFill'), tl=document.getElementById('timeLabel');
+ if(!p||!btn) return;
+ function fmt(t){ t=t||0; var m=Math.floor(t/60), s=Math.floor(t%60); return m+':'+(s<10?'0':'')+s; }
+ function upd(){ var d=p.duration||0, c=p.currentTime||0; if(tl) tl.textContent=fmt(c)+' / '+fmt(d); if(fill) fill.style.width=(d>0?(c/d*100):0)+'%'; }
+ btn.addEventListener('click', function(){ if(p.paused){ p.play().catch(function(){}); } else p.pause(); });
+ p.addEventListener('play', function(){ btn.textContent='\u23F8'; });
+ p.addEventListener('pause', function(){ btn.textContent='\u25B6'; });
+ p.addEventListener('ended', function(){ btn.textContent='\u25B6'; });
+ p.addEventListener('timeupdate', upd);
+ p.addEventListener('loadedmetadata', upd);
+ p.addEventListener('emptied', function(){ if(tl)tl.textContent='0:00 / 0:00'; if(fill)fill.style.width='0%'; btn.textContent='\u25B6'; });
+ if(track) track.addEventListener('click', function(e){ var d=p.duration||0; if(!d) return; var r=track.getBoundingClientRect(); var x=(e.clientX-r.left)/r.width; p.currentTime=Math.max(0,Math.min(d,x*d)); });
 })();
 </script>
 
