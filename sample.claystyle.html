@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kecil-TTS browser test — Suarify (Yellow Chick & Sunshine Clay)</title>
+  <!-- Google Fonts for clean geometric UI, retro pixel accents, and crisp monospace code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Consistent Sunshine & Yellow Chick Palette */
+      --bg-top: #fffbeb;
+      --bg-bottom: #fde68a;
+
+      /* Warm Buttery Cream & Sunlit Clay Surfaces */
+      --clay-cream: #fffdf5;
+      --clay-sun: #fef3c7;
+      --clay-hi: #ffffff;
+      --clay-lo: #f3d078;
+      --clay-well: #faecc3;
+
+      /* Warm Roasted Espresso / Cocoa Wells */
+      --cocoa-dark: #292118;
+      --cocoa-hi: #3f3326;
+      --cocoa-lo: #17120d;
+
+      /* Chick Gold, Marigold & Rooster Coral Accents */
+      --chick-yellow: #fde047;
+      --marigold-top: #fbbf24;
+      --marigold-bot: #d97706;
+      --coral-red: #ea580c;
+      --comb-red: #ef4444;
+
+      /* Warm Espresso Ink */
+      --ink-espresso: #451a03;
+      --ink-muted: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-espresso);
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 10%, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding: 28px 16px 68px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle tactile clay grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.25;
+      z-index: 50;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='clayNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23clayNoise)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==================== 3D SUNSHINE CLAY SURFACES ==================== */
+    .clay-card-cream {
+      background: linear-gradient(165deg, var(--clay-cream) 0%, var(--clay-sun) 100%);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow:
+        0 14px 28px rgba(146, 64, 14, 0.14),
+        0 4px 10px rgba(146, 64, 14, 0.08),
+        inset 0 3px 6px rgba(255, 255, 255, 0.96),
+        inset 0 -5px 9px rgba(217, 119, 6, 0.22);
+      position: relative;
+    }
+
+    .clay-card-sun {
+      background: linear-gradient(165deg, #fef9c3 0%, #fde68a 100%);
+      border-radius: 20px;
+      padding: 16px 22px;
+      box-shadow:
+        0 10px 20px rgba(146, 64, 14, 0.13),
+        inset 0 2px 4px rgba(255, 255, 255, 0.92),
+        inset 0 -4px 7px rgba(217, 119, 6, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .clay-card-sun:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Recessed / Pressed-in Warm Clay Wells */
+    .clay-inset-warm {
+      background: #faecc3;
+      border-radius: 15px;
+      box-shadow:
+        inset 0 4px 8px rgba(146, 64, 14, 0.18),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.92);
+    }
+
+    /* Roasted Espresso / Cocoa Wells for Code & Log */
+    .clay-inset-cocoa {
+      background: var(--cocoa-dark);
+      border-radius: 15px;
+      box-shadow:
+        inset 0 5px 10px rgba(15, 10, 5, 0.65),
+        inset 0 -2px 3px rgba(253, 224, 71, 0.12);
+    }
+
+    /* Squishy Tactile Marigold / Chick-Gold Buttons */
+    .clay-btn-sun {
+      background: linear-gradient(180deg, var(--marigold-top) 0%, var(--marigold-bot) 100%);
+      color: #fffdf5;
+      text-shadow: 0 1px 2px rgba(120, 53, 15, 0.45);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 6px 14px rgba(180, 83, 9, 0.32),
+        inset 0 2px 3px rgba(254, 249, 195, 0.85),
+        inset 0 -3px 5px rgba(146, 64, 14, 0.45);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .clay-btn-sun:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    .clay-btn-sun:active {
+      transform: translateY(2px) scale(0.98);
+      box-shadow:
+        0 2px 5px rgba(180, 83, 9, 0.28),
+        inset 0 3px 6px rgba(120, 53, 15, 0.5);
+    }
+
+    .clay-pill-mini {
+      background: linear-gradient(180deg, #fffdf5 0%, #fde68a 100%);
+      color: var(--ink-espresso);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow:
+        0 3px 6px rgba(146, 64, 14, 0.18),
+        inset 0 1px 2px #ffffff,
+        inset 0 -2px 3px #f59e0b;
+      transition: transform 0.1s ease;
+    }
+
+    .clay-pill-mini:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* ==================== HEADER ==================== */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mascot-tile {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffbeb 0%, #fde047 100%);
+      box-shadow:
+        0 10px 18px rgba(146, 64, 14, 0.18),
+        inset 0 3px 5px #ffffff,
+        inset 0 -4px 7px #eab308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-tile:hover {
+      transform: rotate(-5deg) scale(1.06);
+    }
+
+    .mascot-tile.speaking {
+      animation: chickenBob 0.26s infinite alternate ease-in-out;
+    }
+
+    @keyframes chickenBob {
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .brand-tag {
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--coral-red);
+      margin-bottom: 2px;
+    }
+
+    .brand-title {
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-espresso);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .offline-badge {
+      background: linear-gradient(145deg, #fef9c3 0%, #fde047 100%);
+      color: var(--ink-espresso);
+      font-family: 'Silkscreen', monospace;
+      font-size: 10.5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow:
+        0 6px 14px rgba(146, 64, 14, 0.15),
+        inset 0 2px 3px #ffffff,
+        inset 0 -3px 5px #eab308;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--comb-red);
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+
+    /* ==================== GET STARTED CARD ==================== */
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink-espresso);
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-sun {
+      font-size: 11.5px;
+      padding: 5px 12px;
+      text-decoration: none;
+    }
+
+    .npm-cmd {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--ink-espresso);
+      background: rgba(253, 224, 71, 0.45);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: inset 0 1px 2px rgba(146, 64, 14, 0.15);
+    }
+
+    .code-box {
+      padding: 15px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #fef3c7;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .code-box .copy-float {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    /* Golden Amber & Warm Honey Syntax Highlighting */
+    .tok-kw { color: #fbbf24; font-weight: 500; }
+    .tok-fn { color: #fde047; }
+    .tok-str { color: #fdba74; }
+    .tok-prop { color: #fca5a5; }
+
+    /* ==================== TRY IT PLAYGROUND ==================== */
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .clay-textarea {
+      width: 100%;
+      min-height: 90px;
+      border: none;
+      outline: none;
+      resize: vertical;
+      padding: 14px 16px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-espresso);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .clay-textarea:focus {
+      box-shadow:
+        inset 0 4px 10px rgba(146, 64, 14, 0.24),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.95),
+        0 0 0 2px rgba(245, 158, 11, 0.45);
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      align-items: end;
+    }
+
+    @media (max-width: 640px) {
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .clay-select {
+      width: 100%;
+      appearance: none;
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+      border: none;
+      border-radius: 13px;
+      padding: 10px 34px 10px 13px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-espresso);
+      cursor: pointer;
+      box-shadow:
+        0 4px 8px rgba(146, 64, 14, 0.14),
+        inset 0 2px 3px #ffffff,
+        inset 0 -3px 4px #eab308;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23451a03' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+    }
+
+    /* Clay Range Slider */
+    .slider-wrap {
+      padding-bottom: 6px;
+    }
+
+    input[type="range"].clay-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #f3d078;
+      box-shadow:
+        inset 0 2px 4px rgba(146, 64, 14, 0.25),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.85);
+      outline: none;
+    }
+
+    input[type="range"].clay-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--marigold-top), var(--marigold-bot));
+      cursor: pointer;
+      box-shadow:
+        0 4px 8px rgba(146, 64, 14, 0.35),
+        inset 0 2px 3px rgba(254, 249, 195, 0.85),
+        inset 0 -2px 3px rgba(120, 53, 15, 0.5);
+      transition: transform 0.1s ease;
+    }
+
+    input[type="range"].clay-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* ==================== PIXEL + CLAY EFFECTS STRIP ==================== */
+    .effects-row {
+      margin-top: 18px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(254, 243, 199, 0.65);
+      box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .effects-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Clay Toggle Switch */
+    .clay-switch {
+      width: 50px;
+      height: 26px;
+      border-radius: 999px;
+      background: #e5c36c;
+      box-shadow: inset 0 3px 6px rgba(120, 53, 15, 0.28), inset 0 -1px 2px #fff;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      border: none;
+    }
+
+    .clay-switch.active {
+      background: #f59e0b;
+    }
+
+    .clay-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #fef3c7);
+      box-shadow: 0 2px 5px rgba(120, 53, 15, 0.3);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .clay-switch.active::after {
+      transform: translateX(24px);
+    }
+
+    .hf-hint {
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: var(--ink-muted);
+      background: #fde68a;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Pixel-Art 3D Clay Rotary Knobs */
+    .pixel-knobs {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pixel-knob-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pixel-knob {
+      width: 40px;
+      height: 40px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(145deg, #fde047, #eab308);
+      clip-path: polygon(
+        25% 0%, 75% 0%,
+        100% 25%, 100% 75%,
+        75% 100%, 25% 100%,
+        0% 75%, 0% 25%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 3px 3px rgba(255, 255, 255, 0.7), inset 0 -4px 4px rgba(146, 64, 14, 0.35);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .pixel-knob:active {
+      transform: scale(0.92);
+    }
+
+    .pixel-knob-core {
+      width: 18px;
+      height: 18px;
+      background: #fef9c3;
+      clip-path: polygon(25% 0%, 75% 0%, 100% 25%, 100% 75%, 75% 100%, 25% 100%, 0% 75%, 0% 25%);
+      position: relative;
+    }
+
+    /* Rooster Coral-Red Rotary Pointer Dot */
+    .pixel-knob-dot {
+      position: absolute;
+      top: 4px;
+      width: 5px;
+      height: 5px;
+      background: var(--comb-red);
+      box-shadow: 0 0 4px rgba(239, 68, 68, 0.7);
+    }
+
+    .knob-label {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      color: var(--ink-muted);
+    }
+
+    /* ==================== ACTION ROW ==================== */
+    .action-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .stream-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-espresso);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stream-check input {
+      accent-color: var(--marigold-bot);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .btn-generate {
+      padding: 12px 24px;
+      font-size: 14.5px;
+    }
+
+    /* ==================== SUNSHINE AMBER GLASS WAVEFORM BOX ==================== */
+    .waveform-card {
+      margin-top: 18px;
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(175deg, #f59e0b 0%, #b45309 62%, #78350f 100%);
+      box-shadow:
+        0 10px 20px rgba(146, 64, 14, 0.22),
+        inset 0 3px 6px rgba(254, 249, 195, 0.65),
+        inset 0 -4px 8px rgba(69, 26, 3, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .waveform-bars {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      padding: 0 6px;
+    }
+
+    .wave-bar {
+      flex: 1;
+      background: rgba(254, 240, 138, 0.82);
+      border-radius: 3px;
+      min-height: 4px;
+      transition: height 0.12s ease, background 0.15s ease;
+      box-shadow: 0 0 6px rgba(253, 224, 71, 0.4);
+    }
+
+    .wave-bar.active {
+      background: #ffffff;
+      box-shadow: 0 0 12px #fef08a;
+    }
+
+    .wave-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: #fef3c7;
+    }
+
+    .player-bar {
+      margin-top: 10px;
+      background: rgba(41, 33, 24, 0.65);
+      backdrop-filter: blur(4px);
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fef3c7;
+      font-family: 'Fira Code', monospace;
+      font-size: 11.5px;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .play-btn, .dl-btn {
+      background: none;
+      border: none;
+      color: #fde047;
+      cursor: pointer;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 999px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .play-btn:hover, .dl-btn:hover {
+      background: rgba(253, 224, 71, 0.18);
+      transform: scale(1.08);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(254, 243, 199, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #fde047, #fb923c);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    /* ==================== LOG CONSOLE + PERCHED YELLOW CHICK ==================== */
+    .log-section {
+      margin-top: 22px;
+      position: relative;
+    }
+
+    .chicken-perched {
+      position: absolute;
+      right: 18px;
+      top: -10px;
+      width: 38px;
+      height: 38px;
+      filter: drop-shadow(0 4px 5px rgba(69, 26, 3, 0.35));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .chicken-perched:hover {
+      transform: translateY(-3px) scale(1.08);
+    }
+
+    .chicken-perched.chirp {
+      animation: chickJump 0.25s infinite alternate ease-in-out;
+    }
+
+    @keyframes chickJump {
+      0% { transform: translateY(0) rotate(-4deg); }
+      100% { transform: translateY(-7px) rotate(5deg); }
+    }
+
+    .log-box {
+      padding: 15px 16px;
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #fbbf24;
+      min-height: 92px;
+    }
+
+    .log-line.muted {
+      color: #fde68a;
+      opacity: 0.78;
+    }
+
+    /* ==================== ACCORDION FOOTER CARDS ==================== */
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink-espresso);
+    }
+
+    .accordion-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(146, 64, 14, 0.16);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    .accordion-body.open {
+      display: block;
+    }
+
+    .suarify-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .suarify-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fffbeb, #fde047);
+      box-shadow:
+        0 4px 8px rgba(146, 64, 14, 0.15),
+        inset 0 2px 3px #ffffff,
+        inset 0 -2px 4px #eab308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--coral-red);
+      font-size: 19px;
+    }
+
+    .link-amber {
+      color: var(--coral-red);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .link-amber:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast Notification (No alert() used) */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--cocoa-dark);
+      color: #fde047;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow:
+        0 10px 22px rgba(69, 26, 3, 0.35),
+        inset 0 1px 2px rgba(254, 243, 199, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- ==================== HEADER ==================== -->
+    <header class="header-bar">
+      <div class="brand-left">
+        <!-- Pixel-Art 3D Yellow Chick Mascot Tile -->
+        <div class="mascot-tile" id="headerMascot" title="Click me! Chirp!">
+          <svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-label="Suarify Pixel Yellow Chick Mascot">
+            <!-- Rooster Coral-Red Comb -->
+            <rect x="6" y="1" width="2" height="2" fill="#ef4444" />
+            <rect x="8" y="2" width="2" height="1" fill="#dc2626" />
+            <!-- Bright Yellow Chick Body -->
+            <rect x="5" y="3" width="5" height="3" fill="#fef08a" />
+            <rect x="4" y="6" width="8" height="5" fill="#fde047" />
+            <rect x="3" y="7" width="1" height="3" fill="#facc15" />
+            <rect x="5" y="11" width="6" height="2" fill="#eab308" />
+            <!-- Eye -->
+            <rect x="8" y="4" width="1" height="1" fill="#451a03" />
+            <!-- Orange Beak -->
+            <rect x="10" y="5" width="2" height="1" fill="#f97316" />
+            <rect x="10" y="6" width="1" height="1" fill="#ea580c" />
+            <!-- Little Red Wattle -->
+            <rect x="9" y="7" width="1" height="1" fill="#ef4444" />
+            <!-- Tiny Wing -->
+            <rect x="6" y="7" width="3" height="2" fill="#f59e0b" />
+            <!-- Feet -->
+            <rect x="6" y="13" width="1" height="2" fill="#ea580c" />
+            <rect x="9" y="13" width="1" height="2" fill="#ea580c" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="brand-tag">@SUARIFY/KECIL-TTS</div>
+          <h1 class="brand-title">Kecil-TTS browser test</h1>
+          <p class="brand-sub">Malay text to speech, fully on your device. No API key, no server.</p>
+        </div>
+      </div>
+
+      <div class="offline-badge" title="Model runs locally in WebAssembly">
+        <span class="pulse-dot"></span>
+        <span>8.0 MB • OFFLINE READY</span>
+      </div>
+    </header>
+
+    <!-- ==================== GET STARTED CARD ==================== -->
+    <section class="clay-card-cream">
+      <div class="card-top-row">
+        <div class="pill-group">
+          <h2 class="card-heading">Get started</h2>
+          <a href="#npm" class="clay-btn-sun tag-sun" onclick="copyText('npm i @suarify/kecil-tts', 'Copied npm command!'); return false;">npm latest ↗</a>
+          <a href="#hf" class="clay-btn-sun tag-sun" onclick="showToast('Hugging Face Space demo linked'); return false;">HF Space ↗</a>
+        </div>
+
+        <div class="pill-group">
+          <code class="npm-cmd" onclick="copyText('npm i @suarify/kecil-tts', 'Copied install command!')">npm i @suarify/kecil-tts</code>
+          <button type="button" class="clay-pill-mini" onclick="copyText('npm i @suarify/kecil-tts', 'Copied install command!')">Copy</button>
+        </div>
+      </div>
+
+      <div class="clay-inset-cocoa code-box">
+        <button type="button" class="clay-pill-mini copy-float" id="copyCodeBtn">Copy</button>
+        <pre id="snippetCode"><span class="tok-kw">import</span> { speak } <span class="tok-kw">from</span> <span class="tok-str">'@suarify/kecil-tts'</span>;
+
+<span class="tok-kw">const</span> { wav } = <span class="tok-kw">await</span> <span class="tok-fn">speak</span>(<span class="tok-str">'Assalamualaikum, selamat pagi.'</span>, { <span class="tok-prop">voice</span>: <span class="tok-str">'yati'</span> });
+<span class="tok-kw">new</span> <span class="tok-fn">Audio</span>(URL.<span class="tok-fn">createObjectURL</span>(<span class="tok-kw">new</span> <span class="tok-fn">Blob</span>([wav], { <span class="tok-prop">type</span>: <span class="tok-str">'audio/wav'</span> }))).<span class="tok-fn">play</span>();</pre>
+      </div>
+    </section>
+
+    <!-- ==================== TRY IT PLAYGROUND ==================== -->
+    <section class="clay-card-cream">
+      <div class="card-top-row">
+        <h2 class="card-heading">Try It</h2>
+        <span style="font-family: 'Silkscreen', monospace; font-size: 10px; color: var(--ink-muted);">WASM ENGINE READY</span>
+      </div>
+
+      <label class="field-label" for="ttsInput">Text</label>
+      <textarea id="ttsInput" class="clay-inset-warm clay-textarea">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
+
+      <!-- Speaker, Version, Speed -->
+      <div class="controls-grid">
+        <div>
+          <label class="field-label" for="speakerSelect">Speaker</label>
+          <select id="speakerSelect" class="clay-select">
+            <option value="yati">Yati — female · default</option>
+            <option value="amir">Amir — male</option>
+            <option value="siti">Siti — warm</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="versionSelect">Version</label>
+          <select id="versionSelect" class="clay-select">
+            <option value="v0.5.0">v0.5 (latest)</option>
+            <option value="v0.4">v0.4</option>
+          </select>
+        </div>
+
+        <div class="slider-wrap">
+          <label class="field-label" for="speedSlider">Speed: <span id="speedVal">1.0</span>x</label>
+          <input id="speedSlider" class="clay-slider" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+        </div>
+      </div>
+
+      <!-- Effects Toggle + Rotating Pixel-Art 3D Clay Knobs -->
+      <div class="effects-row">
+        <div class="effects-left">
+          <strong style="font-size: 14px; color: var(--ink-espresso);">Effects</strong>
+          <button type="button" id="effectsToggle" class="clay-switch active" aria-label="Toggle audio effects"></button>
+          <span class="hf-hint">same knobs as the HF Space</span>
+        </div>
+
+        <div class="pixel-knobs">
+          <div class="pixel-knob-unit">
+            <button type="button" class="pixel-knob" data-knob="PITCH" data-step="0" aria-label="Pitch rotary knob">
+              <span class="pixel-knob-core"></span>
+              <span class="pixel-knob-dot"></span>
+            </button>
+            <span class="knob-label">PITCH</span>
+          </div>
+          <div class="pixel-knob-unit">
+            <button type="button" class="pixel-knob" data-knob="WARMTH" data-step="1" style="transform: rotate(45deg);" aria-label="Warmth rotary knob">
+              <span class="pixel-knob-core"></span>
+              <span class="pixel-knob-dot"></span>
+            </button>
+            <span class="knob-label">WARMTH</span>
+          </div>
+          <div class="pixel-knob-unit">
+            <button type="button" class="pixel-knob" data-knob="CLARITY" data-step="7" style="transform: rotate(-45deg);" aria-label="Clarity rotary knob">
+              <span class="pixel-knob-core"></span>
+              <span class="pixel-knob-dot"></span>
+            </button>
+            <span class="knob-label">CLARITY</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stream Checkbox & Generate Button -->
+      <div class="action-row">
+        <label class="stream-check">
+          <input type="checkbox" id="streamCheckbox" checked />
+          <span>Stream (recommended)</span>
+        </label>
+
+        <button type="button" id="generateBtn" class="clay-btn-sun btn-generate">
+          <span>Generate audio</span>
+        </button>
+      </div>
+
+      <!-- Sunshine Amber Glass/Clay Waveform Display -->
+      <div class="waveform-card">
+        <div class="waveform-bars" id="waveformBars"></div>
+
+        <div class="wave-meta">
+          <span id="sampleStats">13.31 s · 319,440 samples · 24000 Hz</span>
+          <span>1 WAV</span>
+        </div>
+
+        <div class="player-bar">
+          <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play or pause">▶</button>
+          <span id="timeLabel">0:00 / 0:13</span>
+          <div class="progress-track" id="progressTrack">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <button type="button" class="dl-btn" id="downloadWavBtn" title="Download WAV file" aria-label="Download WAV">⬇ WAV</button>
+        </div>
+      </div>
+
+      <!-- Roasted Cocoa Log Box with Perched Yellow Chick -->
+      <div class="log-section">
+        <label class="field-label">Log</label>
+
+        <!-- Perched Pixel Yellow Chick Mascot -->
+        <svg class="chicken-perched" id="perchedChicken" viewBox="0 0 16 16" shape-rendering="crispEdges" title="Chirp! Click me!" aria-label="Perched pixel chick mascot">
+          <rect x="6" y="1" width="2" height="2" fill="#ef4444" />
+          <rect x="8" y="2" width="2" height="1" fill="#dc2626" />
+          <rect x="5" y="3" width="5" height="3" fill="#fef08a" />
+          <rect x="4" y="6" width="8" height="5" fill="#fde047" />
+          <rect x="5" y="11" width="6" height="2" fill="#eab308" />
+          <rect x="8" y="4" width="1" height="1" fill="#451a03" />
+          <rect x="10" y="5" width="2" height="1" fill="#f97316" />
+          <rect x="9" y="7" width="1" height="1" fill="#ef4444" />
+          <rect x="6" y="7" width="3" height="2" fill="#f59e0b" />
+          <rect x="6" y="13" width="1" height="2" fill="#ea580c" />
+          <rect x="9" y="13" width="1" height="2" fill="#ea580c" />
+        </svg>
+
+        <div class="clay-inset-cocoa log-box" id="logConsole">
+          <div class="log-line muted">Ready — load the model to begin.</div>
+          <div class="log-line">Model ready: Suarify/kecil-tts-yati-v0.5.0</div>
+          <div class="log-line">Streamed 7 chunks in 3.0s</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACCORDION FOOTER SECTIONS ==================== -->
+    <section class="clay-card-sun">
+      <div class="accordion-header" onclick="toggleAccordion('voicesBody', this)">
+        <span>Available voices &amp; versions</span>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="accordion-body" id="voicesBody">
+        <p><strong>Yati (female · default)</strong> — Natural conversational Bahasa Melayu voice tuned for clarity and low latency (8.0 MB quantized ONNX/WASM).</p>
+        <p style="margin-top: 6px;"><strong>Amir (male)</strong> — Crisp, balanced Malaysian Malay voice suited for announcements and narration (8.2 MB).</p>
+        <p style="margin-top: 6px;"><strong>Siti (warm)</strong> — Expressive, gentle storytelling timbre for audiobooks and assistants (8.1 MB).</p>
+      </div>
+    </section>
+
+    <section class="clay-card-sun">
+      <div class="suarify-row">
+        <div class="suarify-emblem">S</div>
+        <div>
+          <div style="font-weight: 800; font-size: 15px; color: var(--ink-espresso);">Built by Suarify</div>
+          <div style="font-size: 13px; color: var(--ink-muted); margin-top: 2px;">
+            Original demo: <a href="#space" class="link-amber" onclick="showToast('Opening Kecil-TTS HF Space'); return false;">Kecil-TTS web Space ↗</a> ·
+            <a href="#site" class="link-amber" onclick="showToast('suarify.my'); return false;">suarify.my ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clay-card-sun">
+      <div class="accordion-header" onclick="toggleAccordion('sampleCodeBody', this)">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span>Sample code — click to expand</span>
+          <span class="hf-hint">copy &amp; try</span>
+        </div>
+        <span class="acc-icon">+</span>
+      </div>
+      <div class="accordion-body" id="sampleCodeBody">
+        <div class="clay-inset-cocoa code-box" style="margin-top: 4px;">
+          <button type="button" class="clay-pill-mini copy-float" onclick="copyText(document.getElementById('streamSample').innerText, 'Copied streaming sample!')">Copy</button>
+          <pre id="streamSample"><span class="tok-kw">import</span> { streamSpeak } <span class="tok-kw">from</span> <span class="tok-str">'@suarify/kecil-tts'</span>;
+
+<span class="tok-kw">for await</span> (<span class="tok-kw">const</span> chunk <span class="tok-kw">of</span> <span class="tok-fn">streamSpeak</span>(<span class="tok-str">'Selamat datang ke Suarify!'</span>, {
+  <span class="tok-prop">voice</span>: <span class="tok-str">'yati'</span>,
+  <span class="tok-prop">speed</span>: <span class="tok-prop">1.0</span>
+})) {
+  player.<span class="tok-fn">enqueue</span>(chunk.pcm);
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toastBox">Copied!</div>
+
+  <script>
+    // ==================== INITIALIZE WAVEFORM BARS ====================
+    const waveformContainer = document.getElementById('waveformBars');
+    const barHeights = [
+      12, 28, 45, 22, 10, 14, 38, 52, 30, 14, 18, 44, 60, 48, 34, 55, 42, 24,
+      16, 36, 50, 40, 28, 46, 58, 32, 18, 12, 10, 22, 48, 54, 46, 30, 16, 12,
+      26, 44, 38, 52, 34, 20, 14, 10, 18, 36, 56, 62, 48, 40, 52, 34, 18, 12
+    ];
+
+    barHeights.forEach((h) => {
+      const bar = document.createElement('div');
+      bar.className = 'wave-bar';
+      bar.style.height = `${h}px`;
+      waveformContainer.appendChild(bar);
+    });
+
+    const waveBars = Array.from(document.querySelectorAll('.wave-bar'));
+
+    // ==================== TOAST & CLIPBOARD HELPERS ====================
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2100);
+    }
+
+    function copyText(text, label = 'Copied to clipboard!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label);
+      } catch (e) {
+        showToast('Could not copy text');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      copyText(document.getElementById('snippetCode').innerText, 'Copied JS snippet!');
+    });
+
+    // ==================== ACCORDIONS ====================
+    function toggleAccordion(bodyId, headerEl) {
+      const body = document.getElementById(bodyId);
+      const icon = headerEl.querySelector('.acc-icon');
+      const isOpen = body.classList.toggle('open');
+      icon.textContent = isOpen ? '−' : '+';
+    }
+
+    // ==================== CONTROLS & ROTARY PIXEL KNOBS ====================
+    const speedSlider = document.getElementById('speedSlider');
+    const speedVal = document.getElementById('speedVal');
+    speedSlider.addEventListener('input', () => {
+      speedVal.textContent = parseFloat(speedSlider.value).toFixed(1);
+    });
+
+    const effectsToggle = document.getElementById('effectsToggle');
+    effectsToggle.addEventListener('click', () => {
+      effectsToggle.classList.toggle('active');
+      const active = effectsToggle.classList.contains('active');
+      showToast(active ? 'Effects ON' : 'Effects bypassed');
+    });
+
+    // Rotary knobs step in 45-degree increments around the dial
+    const knobLabels = ['0%', '+25%', '+50%', '+75%', 'MAX', '-75%', '-50%', '-25%'];
+    document.querySelectorAll('.pixel-knob').forEach((knob) => {
+      knob.addEventListener('click', () => {
+        let step = (parseInt(knob.getAttribute('data-step') || '0', 10) + 1) % 8;
+        knob.setAttribute('data-step', String(step));
+        knob.style.transform = `rotate(${step * 45}deg)`;
+        const name = knob.getAttribute('data-knob');
+        showToast(`${name}: ${knobLabels[step]}`);
+      });
+    });
+
+    // ==================== WEB AUDIO CHICK CHIRP + MASCOT ANIMATION ====================
+    let audioCtx = null;
+    function playChickChirp(pitchMultiplier = 1.0) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        // Cheerful 3-note sunshine marimba + chick chirp
+        const notes = [587.33, 739.99, 880.0]; // D5, F#5, A5 bright major triad
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq * pitchMultiplier, now + idx * 0.075);
+          osc.frequency.exponentialRampToValueAtTime(freq * pitchMultiplier * 1.06, now + idx * 0.075 + 0.06);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.13, now + idx * 0.075 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.075 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.075);
+          osc.stop(now + idx * 0.075 + 0.27);
+        });
+      } catch (e) {
+        // Silently ignore if browser blocks autoplay audio
+      }
+    }
+
+    const headerMascot = document.getElementById('headerMascot');
+    const perchedChicken = document.getElementById('perchedChicken');
+
+    function animateMascots(durationMs = 1800) {
+      headerMascot.classList.add('speaking');
+      perchedChicken.classList.add('chirp');
+      setTimeout(() => {
+        headerMascot.classList.remove('speaking');
+        perchedChicken.classList.remove('chirp');
+      }, durationMs);
+    }
+
+    [headerMascot, perchedChicken].forEach((chickEl) => {
+      chickEl.addEventListener('click', () => {
+        playChickChirp(1.12);
+        animateMascots(900);
+        showToast('Chirp! 8MB Local Ready!');
+      });
+    });
+
+    // ==================== SIMULATED STREAM, PLAYBACK & WAV DOWNLOAD ====================
+    const generateBtn = document.getElementById('generateBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const downloadWavBtn = document.getElementById('downloadWavBtn');
+    const progressFill = document.getElementById('progressFill');
+    const timeLabel = document.getElementById('timeLabel');
+    const logConsole = document.getElementById('logConsole');
+    const sampleStats = document.getElementById('sampleStats');
+
+    let playbackInterval = null;
+    let isPlaying = false;
+    let progress = 0;
+
+    function stopPlayback() {
+      isPlaying = false;
+      playPauseBtn.textContent = '▶';
+      clearInterval(playbackInterval);
+      waveBars.forEach((b) => b.classList.remove('active'));
+    }
+
+    function startPlayback(durationSec = 6) {
+      stopPlayback();
+      isPlaying = true;
+      playPauseBtn.textContent = '❚❚';
+      progress = 0;
+      animateMascots(durationSec * 1000);
+
+      const stepMs = 80;
+      const totalSteps = (durationSec * 1000) / stepMs;
+      let step = 0;
+
+      playbackInterval = setInterval(() => {
+        step++;
+        progress = Math.min(100, (step / totalSteps) * 100);
+        progressFill.style.width = `${progress}%`;
+
+        const currentSec = Math.floor((progress / 100) * durationSec);
+        const totalFormatted = `0:${String(Math.round(durationSec)).padStart(2, '0')}`;
+        const curFormatted = `0:${String(currentSec).padStart(2, '0')}`;
+        timeLabel.textContent = `${curFormatted} / ${totalFormatted}`;
+
+        const activeIndex = Math.floor((progress / 100) * waveBars.length);
+        waveBars.forEach((bar, i) => {
+          if (i <= activeIndex) {
+            bar.classList.add('active');
+          } else {
+            bar.classList.remove('active');
+          }
+          if (Math.abs(i - activeIndex) <= 2) {
+            const jitter = Math.max(8, barHeights[i] + (Math.random() * 18 - 9));
+            bar.style.height = `${jitter}px`;
+          } else {
+            bar.style.height = `${barHeights[i]}px`;
+          }
+        });
+
+        if (progress >= 100) {
+          stopPlayback();
+        }
+      }, stepMs);
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        stopPlayback();
+      } else {
+        playChickChirp(1.0);
+        startPlayback(6);
+      }
+    });
+
+    // Generate a tiny valid silent/chime 24kHz WAV Blob so the WAV download button works offline
+    downloadWavBtn.addEventListener('click', () => {
+      const sampleRate = 24000;
+      const numSamples = sampleRate * 1; // 1-second chime sample
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      const writeStr = (offset, str) => {
+        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+      };
+      writeStr(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeStr(8, 'WAVE');
+      writeStr(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const env = Math.exp(-t * 4);
+        const sample = Math.sin(2 * Math.PI * 587.33 * t) * env * 0.35;
+        view.setInt16(44 + i * 2, sample * 32767, true);
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const speaker = document.getElementById('speakerSelect').value;
+      a.href = url;
+      a.download = `kecil-tts-${speaker}.wav`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded kecil-tts-${speaker}.wav!`);
+    });
+
+    generateBtn.addEventListener('click', () => {
+      const text = document.getElementById('ttsInput').value.trim();
+      const speaker = document.getElementById('speakerSelect').value;
+      const version = document.getElementById('versionSelect').value;
+      const speed = parseFloat(speedSlider.value);
+      const streamed = document.getElementById('streamCheckbox').checked;
+
+      if (!text) {
+        showToast('Please enter some Malay text first!');
+        return;
+      }
+
+      const estSec = Math.max(3, Math.min(18, Math.round((text.length / 12) / speed)));
+      const samples = (estSec * 24000).toLocaleString();
+      const chunks = Math.max(2, Math.ceil(estSec / 1.8));
+      const elapsed = (0.4 + chunks * 0.22).toFixed(1);
+
+      sampleStats.textContent = `${estSec.toFixed(2)} s · ${samples} samples · 24000 Hz`;
+
+      logConsole.innerHTML = `
+        <div class="log-line muted">Synthesizing (${text.length} chars) @ ${speed.toFixed(1)}x...</div>
+        <div class="log-line">Model ready: Suarify/kecil-tts-${speaker}-${version}</div>
+        <div class="log-line">${streamed ? `Streamed ${chunks} chunks` : 'Generated full buffer'} in ${elapsed}s (local WASM)</div>
+      `;
+
+      const pitchMap = { yati: 1.08, amir: 0.85, siti: 1.15 };
+      playChickChirp(pitchMap[speaker] || 1.0);
+      startPlayback(Math.min(7, estSec));
+      showToast('Audio synthesized offline!');
+    });
+  </script>
+</body>
+</html>
