@@ -536,6 +536,18 @@ img[src*="kecil-logo.png"]{display:none!important}
 .float-logo{display:none!important}
 </style>
 
+<style id="gh-spk-clay">
+.spk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:6px 0 12px}
+.spk button{text-align:left;border:2px solid #f3d078!important;background:linear-gradient(180deg,#fffdf5 0%,#fde68a 100%)!important;border-radius:16px!important;padding:12px 14px;cursor:pointer;font:inherit;color:#451a03!important;transition:.15s;display:flex;align-items:center;gap:8px;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b!important}
+.spk button b{display:block;font:500 18px Outfit,'Outfit',sans-serif;color:#451a03!important}
+.spk button span{color:#78350f!important;font-size:13px;font-family:'Silkscreen',monospace!important}
+.spk button.on{border-color:#d97706!important;background:linear-gradient(180deg,#fde047 0%,#f59e0b 100%)!important}
+.spk button.on b{color:#7c2d12!important}
+.spk-title{margin:4px 0 8px;font-size:17px;font-weight:800;color:#451a03!important}
+.voice-avatar{width:44px;height:44px;flex:none}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -631,16 +643,15 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         </div>
       </div>
 
+      <h2 class="spk-title" data-i18n="speaker">1 &middot; Choose a speaker</h2>
+      <div class="spk" id="spk"></div>
+      <select id="voice" hidden aria-hidden="true" disabled>
+        <option value="yati">Yati - female</option>
+        <option value="michael">Michael - male</option>
+        <option value="firdaus">Firdaus - male</option>
+        <option value="nicole">Nicole - female</option>
+      </select>
       <div class="row">
-        <label><span data-i18n="speaker">Speaker</span>
-          <select id="voice" disabled>
-            <option value="yati">Yati - female</option>
-            <option value="michael">Michael - male</option>
-            <option value="firdaus">Firdaus - male</option>
-            <option value="nicole">Nicole - female</option>
-          </select>
-            <div class="chick-sprite row5 c3 voice-avatar" id="voiceAvatar" aria-hidden="true"></div>
-        </label>
         <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
         <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
           <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
@@ -1457,6 +1468,26 @@ ${body}
     p.addEventListener('pause',function(){ if(h) h.classList.remove('on'); });
     p.addEventListener('ended',function(){ if(h) h.classList.remove('on'); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var speakers=[['yati','Yati','female','c3'],['michael','Michael','male','c1'],['firdaus','Firdaus','male','c2'],['nicole','Nicole','female','c4']];
+  var spk=document.getElementById('spk'), sel=document.getElementById('voice');
+  function render(){
+    if(!spk||!sel) return;
+    spk.innerHTML='';
+    for(var i=0;i<speakers.length;i++){
+      var k=speakers[i][0], name=speakers[i][1], g=speakers[i][2], cell=speakers[i][3];
+      var b=document.createElement('button');
+      b.className = k===sel.value ? 'on' : '';
+      b.innerHTML = '<div class="chick-sprite row5 '+cell+' voice-avatar"></div><span class="vtxt"><b>'+name+'</b><span>'+g+'</span></span>';
+      (function(k){ b.onclick=function(){ sel.value=k; sel.dispatchEvent(new Event('change',{bubbles:true})); render(); }; })(k);
+      spk.appendChild(b);
+    }
+  }
+  if(spk&&sel){ sel.addEventListener('change',render); render(); }
 })();
 </script>
 
