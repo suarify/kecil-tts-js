@@ -25,6 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <style>
@@ -324,6 +325,68 @@ button.go,button.primary,button.sec,.chips button{
 @keyframes cloudDrift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
 @keyframes butterflyFly{0%{transform:translate(120px,120px)}50%{transform:translate(620px,60px)}100%{transform:translate(1060px,150px)}}
 @keyframes wingFlap{to{transform:scaleX(.35)}}
+</style>
+
+<style id="clay-3">
+/* blue-ish teal sky, no dark mode */
+html,html[data-theme]{color-scheme:light!important}
+.theme-toggle{display:none!important}
+body{
+  background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 45%,#fffbeb 100%)!important;
+}
+.sky-decor{background:linear-gradient(180deg,rgba(125,211,252,.32),transparent)}
+/* reference fonts and retro labels */
+code,pre,#log,#info,#stats,.npm-cmd,.install code{font-family:'Fira Code',monospace!important}
+.micro,.lbl,.by,.eyebrow,.field-label,.wave-meta,.offline-badge,.brand-tag,
+.chips button,.stat .lbl,footer .footer-brand{font-family:'Silkscreen',monospace!important;letter-spacing:.02em!important}
+.micro,.lbl,.by,.eyebrow,.field-label{color:#78350f!important}
+.brand-tag{color:#ea580c!important;font-size:11px!important}
+/* clay dropdown from the reference */
+select{
+  appearance:none!important;-webkit-appearance:none!important;border:0!important;
+  border-radius:13px!important;padding:10px 34px 10px 13px!important;
+  font-family:'Outfit',sans-serif!important;font-size:13.5px!important;font-weight:700!important;
+  color:#451a03!important;
+  background-image:linear-gradient(180deg,#fffbeb 0%,#fde68a 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23451a03' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;
+  background-size:100% 100%,14px 14px!important;
+  background-position:center,right 12px center!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 4px 8px rgba(146,64,14,.14),inset 0 2px 3px #fff,inset 0 -3px 4px #eab308!important;
+  cursor:pointer!important;
+}
+/* retro offline badge */
+.offline-badge,.by,.brand-tag{
+  background:linear-gradient(145deg,#fef9c3 0%,#fde047 100%);
+  border-radius:999px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 6px 14px rgba(146,64,14,.15),inset 0 2px 3px #fff,inset 0 -3px 5px #eab308;
+}
+/* waveform + player, reference style */
+.wave,#wave{border-radius:18px!important}
+.waveform-card{position:relative}
+#player,audio{
+  background:rgba(41,33,24,.65)!important;color:#fef3c7!important;
+  font-family:'Fira Code',monospace!important;font-size:11.5px!important;
+  border-radius:999px!important;padding:7px 14px!important;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.4)!important;
+}
+.wave-chick{position:relative}
+.wave-chick.talking{filter:drop-shadow(0 4px 5px rgba(69,26,3,.35))}
+/* perched chick on the waveform box */
+.wave-chick.talking::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}
+/* tiny retro tags */
+.tag-sun{font-family:'Silkscreen',monospace;font-size:11.5px;padding:5px 12px;text-decoration:none}
+</style>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  var t=document.querySelector('.theme-toggle'); if(t)t.remove();
+})();
+</script>
+
+<style id="clay-4">
+.chick-sprite{animation:none!important}
+#theme,.theme-toggle{display:none!important}
 </style>
 
 </head>
@@ -1165,6 +1228,31 @@ ${body}
     p.addEventListener('pause',function(){if(c)c.classList.remove('talking')});
     p.addEventListener('ended',function(){if(c)c.classList.remove('talking')});
   }
+})();
+</script>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  document.documentElement.removeAttribute('data-theme');
+  var t=document.querySelector('.theme-toggle'); if(t)t.remove();
+})();
+</script>
+
+<script>
+(function(){
+  var frames=['0%','25%','50%','75%','100%'];
+  var speeds={row1:150,row2:110,row3:170,row4:100};
+  function animate(el){
+    el.style.animation='none';
+    var row=Object.keys(speeds).filter(function(r){return el.classList.contains(r)})[0];
+    var speed=speeds[row]||140, i=0;
+    setInterval(function(){ i=(i+1)%5; el.style.backgroundPositionX=frames[i]; }, speed);
+  }
+  document.querySelectorAll('.chick-sprite').forEach(function(el){
+    if(!el.classList.contains('row5')) animate(el);
+  });
+  var th=document.getElementById('theme'); if(th) th.remove();
 })();
 </script>
 
