@@ -514,6 +514,17 @@ h2[data-i18n="h2s"]{padding-right:56px!important}
 .fx-grid input[type=range]{accent-color:#ea580c!important}
 </style>
 
+<style id="gh-clay-audio">
+.hero-chick{width:76px;height:76px;flex:none;border-radius:18px;padding:6px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px #0a2b3a18}
+.benefits span{font-family:'Silkscreen',monospace!important;font-size:10px!important;letter-spacing:.01em!important;
+  background:linear-gradient(180deg,#fffdf5 0%,#fde68a 100%)!important;color:#451a03!important;
+  border:1px solid #f3d078!important;border-radius:999px!important;
+  box-shadow:0 4px 8px rgba(146,64,14,.16),inset 0 2px 3px #fff,inset 0 -2px 3px #f59e0b!important}
+.wave-playhead{position:absolute;top:10px;bottom:10px;left:0;width:3px;border-radius:999px;
+  background:#fff;box-shadow:0 0 12px #fef08a,0 0 4px #fff;opacity:0;z-index:4;pointer-events:none}
+.wave-playhead.on{opacity:1}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -551,7 +562,7 @@ h2[data-i18n="h2s"]{padding-right:56px!important}
 
   <div class="wrap">
     <header class="hero">
-      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
+      <div class="chick-sprite row4 hero-chick" aria-label="Animated Kecil chick logo"></div>
       <div>
         <p class="eyebrow">@suarify/kecil-tts</p>
         <h1>Kecil-TTS browser test</h1>
@@ -650,7 +661,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
     
 <div class="waveform-card"><div class="waveform-bars" id="waveformBars"></div>
-        <canvas id="wave" width="800" height="74"></canvas></div>
+        <canvas id="wave" width="800" height="74"></canvas>
+        <div class="wave-playhead" id="wavePlayhead"></div></div>
         <div class="audio-meta">
           <span id="duration" class="muted"></span>
           <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
@@ -1416,6 +1428,29 @@ ${body}
       bar.style.width=Math.max(2,Math.min(100,pct))+'%';
     }
   };
+})();
+</script>
+
+<script>
+(function(){
+  var p=document.getElementById('player'), h=document.getElementById('wavePlayhead');
+  function update(){
+    if(!p||!h) return;
+    var d=p.duration||0, t=p.currentTime||0;
+    if(d>0){
+      var pr=Math.max(0,Math.min(1,t/d));
+      h.style.left=(pr*100)+'%'; h.classList.add('on');
+      var bars=document.querySelectorAll('.wave-bar');
+      for(var i=0;i<bars.length;i++) bars[i].classList.toggle('active', (i/bars.length)<=pr);
+    }
+  }
+  function tick(){ update(); if(p && !p.paused && !p.ended) requestAnimationFrame(tick); }
+  if(p){
+    p.addEventListener('play',tick);
+    p.addEventListener('timeupdate',update);
+    p.addEventListener('pause',function(){ if(h) h.classList.remove('on'); });
+    p.addEventListener('ended',function(){ if(h) h.classList.remove('on'); });
+  }
 })();
 </script>
 
