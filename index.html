@@ -1156,10 +1156,10 @@ ${body}
           for (var bi=0; bi<56; bi++){ var b=document.createElement('i'); b.className='wave-bar'; b.style.height='4px'; wb.appendChild(b); }
           if (wb.parentElement) wb.parentElement.classList.add('has-audio');
         }
-        var bs = wb.children, per = Math.max(1, Math.floor(audio.length / bs.length));
+        var bs = wb.children, perBar = Math.max(1, Math.floor(audio.length / bs.length));
         for (var i=0; i<bs.length; i++){
-          var peak = 0, st = i*per;
-          for (var k=0; k<per && st+k<audio.length; k++) peak = Math.max(peak, Math.abs(audio[st+k]));
+          var peak = 0, st = i*perBar;
+          for (var k=0; k<perBar && st+k<audio.length; k++) peak = Math.max(peak, Math.abs(audio[st+k]));
           bs[i].style.height = Math.max(4, peak*60).toFixed(1)+'px';
         }
       }
