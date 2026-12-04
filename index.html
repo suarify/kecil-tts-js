@@ -276,6 +276,14 @@ footer{text-align:center;margin-top:20px}
 .info,.note,.muted{color:var(--ink-muted)!important}
 </style>
 
+<style id="clay-avatar">
+.voice-avatar{width:44px;height:44px;flex:none;display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+.spk button{display:flex;align-items:center;gap:8px}
+.spk button .voice-avatar{margin:0}
+label:has(#voice){display:flex;align-items:center;gap:8px}
+label:has(#voice) .voice-avatar{margin:0}
+</style>
+
 </head>
 <body>
   <button id="langToggle" class="lang-toggle" title="Bahasa Melayu / English" aria-label="Bahasa Melayu / English">EN</button>
@@ -357,6 +365,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
             <option value="firdaus">Firdaus — male · early release</option>
             <option value="nicole">Nicole — female</option>
           </select>
+            <div class="chick-sprite row5 c3 voice-avatar" id="voiceAvatar" aria-hidden="true"></div>
         </label>
         <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
         <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
@@ -1064,6 +1073,16 @@ ${body}
   window.__chickHide=function(){if(el)el.classList.add('hidden')};
   window.__chickShow();
   setTimeout(function(){window.__chickHide()},20000);
+})();
+</script>
+
+<script>
+(function(){
+  var map={yati:'c3',michael:'c1',firdaus:'c2',nicole:'c4'};
+  var sel=document.getElementById('voice'), av=document.getElementById('voiceAvatar');
+  function upd(){ if(sel&&av) av.className='chick-sprite row5 '+(map[sel.value]||'c3')+' voice-avatar'; }
+  if(sel) sel.addEventListener('change',upd);
+  upd();
 })();
 </script>
 
