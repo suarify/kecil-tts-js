@@ -380,7 +380,7 @@ select{
 <script>
 (function(){
   document.documentElement.setAttribute('data-theme','light');
-  var t=document.querySelector('.theme-toggle'); if(t)t.remove();
+  var t=document.querySelector('.theme-toggle'); void t;
 })();
 </script>
 
@@ -1252,7 +1252,7 @@ ${body}
 (function(){
   document.documentElement.setAttribute('data-theme','light');
   document.documentElement.removeAttribute('data-theme');
-  var t=document.querySelector('.theme-toggle'); if(t)t.remove();
+  var t=document.querySelector('.theme-toggle'); void t;
 })();
 </script>
 
@@ -1269,7 +1269,7 @@ ${body}
   document.querySelectorAll('.chick-sprite').forEach(function(el){
     if(!el.classList.contains('row5')) animate(el);
   });
-  var th=document.getElementById('theme'); if(th) th.remove();
+  var th=document.getElementById('theme'); void th;
 })();
 </script>
 
