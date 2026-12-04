@@ -550,7 +550,7 @@ img[src*="kecil-logo.png"]{display:none!important}
 
 <style id="fx-padding">
 #fxDetails .details-body{padding:3%!important}
-#fxDetails .fx-grid{padding:3%!important;margin-top:3%!important}
+#fxDetails .fx-grid,#fxModal .fx-grid{padding:3%!important;margin-top:3%!important}
 </style>
 
 <style id="clay-unify">
@@ -604,6 +604,25 @@ footer .footer-brand{font:700 15px 'Silkscreen',monospace;color:#7c2d12;margin-b
 </style>
 
 <style id="gh-links-white">.source-links a{background:#fff!important}.try{display:none!important}</style>
+<style id="fx-gear-modal">
+.fx-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px 18px;
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:20px;
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)}
+.fx-head h3{margin:0;color:#451a03;font:500 15px 'Outfit',sans-serif}
+.fx-gear{width:44px;height:44px;border-radius:14px;border:1px solid #f3d078;cursor:pointer;font-size:20px;line-height:1;
+  background:linear-gradient(180deg,#fffdf5 0%,#fde68a 100%);color:#451a03;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b;transition:transform .12s ease}
+.fx-gear:hover{transform:rotate(20deg)}.fx-gear:active{transform:rotate(45deg) scale(.96)}
+.fx-modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;
+  background:rgba(255,251,235,.55);backdrop-filter:blur(4px)}
+.fx-modal[hidden]{display:none}
+.fx-modal .modal-card{max-width:760px;width:100%;max-height:86vh;overflow:auto;position:relative;margin:0;padding:24px 26px;
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:24px;color:#451a03;
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px rgba(255,255,255,.96),inset 0 -5px 9px rgba(217,119,6,.22)}
+.fx-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:12px;border:1px solid #f3d078;cursor:pointer;
+  background:linear-gradient(180deg,#fffdf5,#fde68a);color:#451a03;font-size:18px;box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -714,16 +733,22 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         </label>
       </div>
 
-      <details id="fxDetails">
-        <summary><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></summary>
-        <div class="details-body">
+      <div id="fxDetails" class="fx-head">
+        <h3><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></h3>
+        <button type="button" class="fx-gear" id="fxGear" title="Effects settings" aria-label="Effects settings">&#9881;</button>
+      </div>
+
+      <div id="fxModal" class="fx-modal modal-wrap" hidden>
+        <section class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="fxModalTitle">
+          <button type="button" class="modal-close fx-close" id="fxClose" aria-label="Close">&#215;</button>
+          <h2 id="fxModalTitle"><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></h2>
           <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
           <label>Preset
             <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
           </label>
           <div id="fxWidget" class="fx-grid"></div>
-        </div>
-      </details>
+        </section>
+      </div>
 
       <div class="generate-row">
         <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
@@ -1546,6 +1571,18 @@ ${body}
     }
   }
   if(spk&&sel){ sel.addEventListener('change',render); render(); }
+})();
+</script>
+
+<script>
+(function(){
+  var g=document.getElementById('fxGear'), m=document.getElementById('fxModal'), c=document.getElementById('fxClose');
+  function open(){ if(m){ m.hidden=false; } }
+  function close(){ if(m){ m.hidden=true; if(g) g.focus(); } }
+  if(g) g.addEventListener('click', open);
+  if(c) c.addEventListener('click', close);
+  if(m) m.addEventListener('click', function(e){ if(e.target===m) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && m && !m.hidden) close(); });
 })();
 </script>
 
