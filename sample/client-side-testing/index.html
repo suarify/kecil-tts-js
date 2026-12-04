@@ -553,6 +553,19 @@ img[src*="kecil-logo.png"]{display:none!important}
 #fxDetails .fx-grid{padding:3%!important;margin-top:3%!important}
 </style>
 
+<style id="clay-unify">
+.card,.topbar,.snippet,.quickstart,.details-body,.audio-out,.live-code,.fx-grid fieldset,#tryDetails,#codeDetails,
+.topbar,.panel{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;
+  border:1px solid #f3d078!important;border-radius:20px!important;
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)!important;
+  color:#451a03!important;
+}
+/* footer keeps the same standout clay feel */
+footer{background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;border:1px solid #f3d078!important;border-radius:24px!important;margin-top:20px;padding:22px 20px!important;box-shadow:0 14px 28px rgba(146,64,14,.14),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)!important}
+footer .footer-brand{font:700 15px 'Silkscreen',monospace;color:#7c2d12;margin-bottom:8px}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -588,7 +601,7 @@ img[src*="kecil-logo.png"]{display:none!important}
       <div class="chick-sprite row4 hero-chick" aria-label="Animated Kecil chick logo"></div>
       <div>
         <p class="eyebrow">@suarify/kecil-tts</p>
-        <h1>Kecil-TTS browser test</h1>
+        <h1>kecil tts 8m</h1>
         <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. No API key, no server.</p>
       </div>
     </header>
@@ -714,14 +727,6 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         <div id="voiceList"></div>
       </div>
     </details>
-
-    <section class="card brand">
-      <img src="./suarify-logo.png" alt="Suarify logo" />
-      <div>
-        <h2 style="margin:0 0 4px" data-i18n="builtBy">Built by Suarify</h2>
-        <p class="note" style="margin:0">Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> · <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a></p>
-      </div>
-    </section>
 
     <details id="codeDetails">
       <summary><span data-i18n="sampleCode">Sample code — click to expand</span> <span class="tag">copy &amp; try</span></summary>
