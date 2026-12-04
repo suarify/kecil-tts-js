@@ -1,0 +1,1277 @@
+<!doctype html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kecil TTS — Malay text-to-speech in your browser | Suarify</title>
+  <meta name="description" content="Kecil TTS — lightweight Malay (Bahasa Melayu) text-to-speech, 8 MB ONNX voices, runs in your browser with WebGPU or on one CPU thread. No API key, no server." />
+  <meta name="keywords" content="kecil tts, malay tts, bahasa melayu text to speech, suarify, kokoro malay, onnx tts, browser tts, webgpu, malaysian voice" />
+  <meta name="author" content="Suarify" />
+  <meta name="theme-color" content="#123f4d" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://suarify.github.io/kecil-tts-js/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kecil TTS by Suarify" />
+  <meta property="og:title" content="Kecil TTS — lightweight Malay text-to-speech" />
+  <meta property="og:description" content="Compact Malay voices in your browser. No GPU, no API key, nothing leaves your device." />
+  <meta property="og:url" content="https://suarify.github.io/kecil-tts-js/" />
+  <meta property="og:image" content="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kecil TTS — Malay text-to-speech" />
+  <meta name="twitter:description" content="8 MB Malay voices that run in a browser or on one CPU thread." />
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="256x256" href="./favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root, :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f5f8fa; --card: #fff; --ink: #173042; --muted: #5c7484;
+      --line: #d9e5ec; --accent: #0f9b9b; --accent-soft: #e4f6f5;
+      --code-bg: #10232f; --code-ink: #d9ecf2;
+      font-family: 'Outfit', system-ui, sans-serif;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#0d1b26; --card:#142735; --ink:#e6f1f6; --muted:#9db1bf; --line:#274055; --accent:#45d6cf; --accent-soft:#173d42; --code-bg:#08151e;
+    }
+    .theme-toggle, .lang-toggle { position:fixed; top:12px; z-index:70; width:40px; height:40px; padding:0; border-radius:50%; box-shadow:0 4px 16px #0002; display:grid; place-items:center; background:#eaf7f5; border:1px solid var(--line); color:var(--accent); font:600 13px 'Outfit',sans-serif; }
+    .theme-toggle { right:12px; }
+    .lang-toggle { right:60px; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:radial-gradient(1200px 600px at 10% -10%, var(--accent-soft), transparent 60%), var(--bg); color:var(--ink); line-height:1.55; min-height:100vh; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 20px 72px; }
+    .benefits { display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 18px; }
+    .benefits span { background:var(--accent-soft); color:var(--accent); border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:.82rem; font-weight:600; }
+    .topbar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 20px; margin-bottom:20px; box-shadow:0 8px 26px #0a2b3a0d; }
+    .topbar h2 { margin:0 0 10px; }
+    .topbar-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .topbar a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .topbar a:hover { text-decoration:underline; }
+    .install { display:flex; align-items:center; gap:8px; }
+    .install code { background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font-family:'JetBrains Mono',monospace; font-size:.8rem; }
+    .install button { padding:6px 10px; font-size:.78rem; }
+    .quickstart { margin-top:12px; position:relative; }
+    .quickstart > button { position:absolute; right:10px; top:10px; font-size:.74rem; padding:5px 9px; }
+    .quickstart pre { padding-right:76px; }
+    .brand { display:flex; align-items:center; gap:16px; }
+    .brand img { width:54px; height:54px; flex:none; border-radius:14px; border:1px solid var(--line); }
+    .brand a { color:var(--accent); font-weight:600; text-decoration:none; }
+    .brand a:hover { text-decoration:underline; }
+    .hero { display:flex; align-items:center; gap:18px; margin-bottom:26px; }
+    .hero img { width:76px; height:76px; flex:none; border-radius:18px; padding:6px; background:var(--card); border:1px solid var(--line); box-shadow:0 10px 30px #0a2b3a18; }
+    .eyebrow { margin:0; color:var(--accent); font-weight:600; font-size:.82rem; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-family:'Sora',sans-serif; font-size:1.75rem; margin:2px 0; letter-spacing:-.02em; }
+    h2 { font-family:'Sora',sans-serif; font-size:1rem; margin:0 0 12px; }
+    h3 { font-size:.92rem; margin:0; font-weight:600; }
+    .sub, .note, .muted { color:var(--muted); font-size:.88rem; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    label { display:block; font-weight:500; font-size:.9rem; color:var(--muted); }
+    textarea, select, input[type=range] { width:100%; font:inherit; margin-top:6px; }
+    textarea, select { padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-family:'Outfit',sans-serif; }
+    textarea { min-height:104px; resize:vertical; }
+    textarea:disabled, select:disabled, input:disabled { opacity:.55; cursor:not-allowed; }
+    .row { display:grid; grid-template-columns:1fr 1fr .8fr; gap:14px; margin:14px 0; }
+    button { font:600 .9rem 'Outfit',sans-serif; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; transition:transform .12s, border-color .12s; }
+    button:hover:not(:disabled) { transform:translateY(-1px); border-color:var(--accent); }
+    button:disabled { opacity:.5; cursor:not-allowed; }
+    button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .generate-row { display:flex; align-items:center; justify-content:flex-end; gap:14px; flex-wrap:wrap; margin-top:14px; }
+    .check { display:flex; align-items:center; gap:7px; font-size:.88rem; color:var(--muted); }
+    .check input { width:auto; margin:0; accent-color:var(--accent); }
+    .audio-out { margin-top:16px; padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+    #wave { width:100%; height:74px; display:block; border-radius:8px; background:var(--card); }
+    .audio-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0; }
+    .icon-btn { width:38px; height:38px; padding:0; font-size:1.1rem; border-radius:10px; flex:none; }
+    audio { width:100%; }
+    pre { background:var(--code-bg); color:var(--code-ink); border-radius:12px; padding:14px 16px; overflow:auto; font-family:'JetBrains Mono',monospace; font-size:.82rem; line-height:1.65; margin:0; font-variant-ligatures:none; }
+    #log { height:150px; white-space:pre-wrap; font-size:.57rem; line-height:1.5; }
+    .copied-label { font-size:.72rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 8px; }
+    .source-links { display:flex; gap:8px; align-items:center; }
+    .source-links a { position:relative; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--bg); }
+    .source-links img { width:20px; height:20px; display:block; }
+    :root[data-theme="dark"] .source-links img[alt="GitHub"] { filter:invert(1); }
+    .source-links a:hover { background:var(--accent-soft); border-color:var(--accent); }
+    .source-links a::after { content:attr(title); position:absolute; top:40px; left:50%; transform:translateX(-50%); white-space:nowrap; background:var(--ink); color:var(--card); font-size:.7rem; border-radius:6px; padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .15s; z-index:5; }
+    .source-links a:hover::after { opacity:1; }
+    .skill-btn { margin-left:6px; padding:6px 12px; font-size:.75rem; border-radius:99px; border:1px solid var(--line); background:var(--bg); color:var(--accent); cursor:pointer; }
+    .install code { cursor:pointer; user-select:all; }
+    .live-code { margin:14px 0 0; }
+    .live-code .snippet-head { margin-bottom:8px; }
+    #logDetails { border:0; box-shadow:none; margin:12px 0 0; background:transparent; }
+    #logDetails > summary { padding:8px 0; font-size:.9rem; }
+    footer { background:linear-gradient(180deg,var(--accent-soft),transparent); border-radius:0 0 16px 16px; padding:22px 16px 40px; margin-top:20px; text-align:center; color:var(--muted); font-size:13px; }
+    footer .footer-cat { width:64px; height:64px; object-fit:contain; display:block; margin:0 auto 8px; }
+    footer .footer-brand { font:700 15px 'Sora',sans-serif; color:var(--accent); margin-bottom:6px; }
+    footer a { color:var(--accent); }
+    details { border:1px solid var(--line); border-radius:16px; background:var(--card); padding:0; margin-bottom:18px; box-shadow:0 8px 26px #0a2b3a0d; }
+    details > summary { list-style:none; cursor:pointer; padding:16px 20px; font-family:'Sora',sans-serif; font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    details > summary::-webkit-details-marker { display:none; }
+    details > summary::after { content:'+'; font-size:1.2rem; color:var(--accent); }
+    details[open] > summary::after { content:'−'; }
+    .details-body { padding:0 20px 20px; }
+    .tag { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; color:var(--accent); background:var(--accent-soft); border-radius:999px; padding:2px 9px; margin-left:8px; }
+    .snippet { margin-bottom:18px; }
+    .snippet-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+    .head-actions { display:flex; gap:6px; flex:none; }
+    .copy, .try { font-size:.78rem; padding:5px 11px; }
+    .try { border-color:var(--accent); color:var(--accent); }
+    .try:hover { background:var(--accent-soft); }
+    .purpose { margin:0 0 8px; color:var(--muted); font-size:.82rem; }
+    .fx-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:12px; }
+    .fx-grid fieldset { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin:0; }
+    .fx-grid legend { font-weight:600; font-size:.82rem; padding:0 6px; }
+    .fx-row { margin:8px 0; }
+    .fx-row .lbl { display:flex; justify-content:space-between; font-size:.76rem; }
+    .fx-row input { width:100%; accent-color:var(--accent); }
+    .fx-preview { width:100%; margin-top:10px; }
+    .voice-table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    .voice-table td { border-top:1px solid var(--line); padding:9px 6px; vertical-align:top; }
+    .chip { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.72rem; background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:2px 8px; margin:2px 3px 0 0; }
+    /* syntax colors */
+    .tok-keyword { color:#c792ea; } .tok-string { color:#c3e88d; } .tok-number { color:#f78c6c; }
+    .tok-comment { color:#7d94a3; font-style:italic; } .tok-fn { color:#82aaff; }
+    /* loading overlay — floats over only the text section */
+    .text-wrap { position:relative; }
+    .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#0a1d28c9; backdrop-filter:blur(2px); border-radius:12px; z-index:5; padding:12px; }
+    .overlay[hidden] { display:none; }
+    .overlay-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 18px; width:min(360px,100%); text-align:center; box-shadow:0 12px 32px #0004; }
+    .overlay-card img { width:62px; height:62px; object-fit:contain; }
+    .overlay-card h2 { font-size:1rem; margin:4px 0; }
+    .overlay-card p { color:var(--muted); font-size:.8rem; margin:4px 0 10px; }
+    .overlay-card pre { text-align:left; max-height:74px; overflow:auto; font-size:.68rem; margin-top:10px; }
+    @media (max-width:700px) { .row { grid-template-columns:1fr; } }
+  </style>
+
+  <script type="importmap">
+    { "imports": { "@huggingface/transformers": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/+esm" } }
+  </script>
+
+<style id="clay-skin">
+:root{
+  --clay-cream:#fffdf5; --clay-sun:#fef3c7; --clay-hi:#ffffff; --clay-lo:#f3d078;
+  --clay-well:#faecc3; --cocoa-dark:#292118; --marigold-top:#fbbf24; --marigold-bot:#d97706;
+  --coral-red:#ea580c; --ink-espresso:#451a03; --ink-muted:#78350f; --chick-yellow:#fde047;
+}
+body{
+  color:var(--ink-espresso)!important;
+  background:radial-gradient(circle at 50% 10%,#fffbeb 0%,#fde68a 100%)!important;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;z-index:90;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+header{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;color:var(--ink-espresso)!important;
+  border-bottom:1px solid #f3d078;
+}
+h1,
+.brand-title,
+.card h2,
+h2,
+.eyebrow{
+  color:var(--ink-espresso)!important;
+}
+.lead,
+.sub,
+.muted,
+.by,
+.info{
+  color:var(--ink-muted)!important;
+}
+.card,
+.topbar,
+.panel,
+.cta,
+.audio-out,
+footer{
+  background:linear-gradient(165deg,var(--clay-cream) 0%,var(--clay-sun) 100%)!important;
+  border:1px solid #f3d078!important;border-radius:24px!important;
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)!important;
+  color:var(--ink-espresso)!important;
+}
+.spk button,
+button.sec,
+.chips button,
+.clay-pill-mini{
+  background:linear-gradient(180deg,#fffdf5 0%,#fde68a 100%)!important;color:var(--ink-espresso)!important;
+  border:1px solid #f3d078!important;border-radius:999px!important;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b!important;
+}
+.spk button.on,
+button.go,
+button.primary,
+.cta a.btn{
+  background:linear-gradient(180deg,var(--marigold-top) 0%,var(--marigold-bot) 100%)!important;
+  color:#fffdf5!important;border:0!important;border-radius:999px!important;
+  text-shadow:0 1px 2px rgba(120,53,15,.45);
+  box-shadow:0 6px 14px rgba(180,83,9,.32),inset 0 2px 3px rgba(254,249,195,.85),inset 0 -3px 5px rgba(146,64,14,.45)!important;
+}
+button.go:active,
+button.primary:active{transform:translateY(2px) scale(.98)}
+textarea,
+select,
+.install code{
+  background:var(--clay-well)!important;color:var(--ink-espresso)!important;
+  border:1px solid #e8b84b!important;border-radius:15px!important;
+  box-shadow:inset 0 4px 8px rgba(146,64,14,.18),inset 0 -2px 4px #fff!important;
+}
+pre,
+#log{
+  background:var(--cocoa-dark)!important;color:#fde68a!important;
+  border-radius:15px!important;
+  box-shadow:inset 0 5px 10px rgba(15,10,5,.65),inset 0 -2px 3px rgba(253,224,71,.12)!important;
+}
+.source-links a{
+  background:var(--clay-well)!important;border-color:#e8b84b!important;border-radius:50%!important;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff!important;
+}
+footer{text-align:center;margin-top:20px}
+
+/* 5x5 chick sprite sheets: 204.8px cells in a 1024px square */
+.chick-sprite{
+  background-image:url('./chick_sprite_5x5.webp');
+  background-size:500% 500%;background-repeat:no-repeat;
+  width:72px;height:72px;flex:none;
+  image-rendering:auto;
+}
+.chick-sprite.row1{background-position-y:0%;animation:chickTalk .7s steps(5) infinite}
+.chick-sprite.row2{background-position-y:25%;animation:chickRun .55s steps(5) infinite}
+.chick-sprite.row3{background-position-y:50%;animation:chickTalk .8s steps(5) infinite}
+.chick-sprite.row4{background-position-y:75%;animation:chickRun .5s steps(5) infinite}
+.chick-sprite.row5{background-position-y:100%;background-position-x:0%}
+.chick-sprite.row5.c1{background-position-x:0%}.chick-sprite.row5.c2{background-position-x:25%}
+.chick-sprite.row5.c3{background-position-x:50%}.chick-sprite.row5.c4{background-position-x:75%}
+.chick-sprite.row5.c5{background-position-x:100%}
+@keyframes chickTalk{from{background-position-x:0%}to{background-position-x:100%}}
+@keyframes chickRun{from{background-position-x:0%}to{background-position-x:100%}}
+
+.chick-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:rgba(255,251,235,.72);backdrop-filter:blur(5px)}
+.chick-loader.hidden{display:none}
+.clay-loader-card{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:24px;
+  padding:22px 26px;max-width:340px;text-align:center;color:var(--ink-espresso);
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22);
+}
+.clay-loader-card .runner{margin:0 auto 8px;width:96px;height:96px}
+.loader-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.loader-line .chick-sprite{width:48px;height:48px}
+.loader-title{font-weight:700;font-size:15px}
+.loader-note{font-size:12px;color:var(--ink-muted);margin-top:4px}
+</style>
+
+<style id="clay-fix">
+.spk button b,.spk button span,.spk button.on b,.spk button.on span{color:var(--ink-espresso)!important}
+.spk button.on{background:linear-gradient(180deg,#fde047 0%,#f59e0b 100%)!important}
+.cta h2,.cta p,.cta a.btn{color:var(--ink-espresso)!important}
+.cta a.btn{background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%)!important;color:#fffdf5!important}
+.chips button{color:var(--ink-espresso)!important}
+.info,.note,.muted{color:var(--ink-muted)!important}
+</style>
+
+<style id="clay-avatar">
+.voice-avatar{width:44px;height:44px;flex:none;display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+.spk button{display:flex;align-items:center;gap:8px}
+.spk button .voice-avatar{margin:0}
+label:has(#voice){display:flex;align-items:center;gap:8px}
+label:has(#voice) .voice-avatar{margin:0}
+</style>
+
+<style id="clay-2">
+html[data-theme=dark]{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+:root{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+.by,.eyebrow,.brand a,.topbar a,.cta a,.card a,#card,footer a,.info a{color:#b45309!important}
+.spk button.on b,.spk button.on span{color:#7c2d12!important}
+.wrap,.container{position:relative;z-index:2}
+/* plasticine, hand-pressed boxes */
+.card,.cta,.topbar,.panel,.audio-out,.clay-loader-card{
+  border-radius:26px 20px 30px 22px/22px 30px 20px 28px!important;
+  transform:rotate(-.25deg);
+  animation:clayMorph 9s ease-in-out infinite;
+}
+.card:nth-of-type(even){transform:rotate(.35deg);animation-delay:-3s}
+button.go,button.primary,button.sec,.chips button{
+  border-radius:18px 22px 20px 24px/22px 18px 24px 20px!important;
+}
+@keyframes clayMorph{
+  0%,100%{border-radius:26px 20px 30px 22px/22px 30px 20px 28px}
+  50%{border-radius:22px 30px 20px 28px/30px 22px 26px 20px}
+}
+/* amber waveform box */
+.wave,#wave{
+  background:linear-gradient(175deg,#f59e0b 0%,#b45309 62%,#78350f 100%)!important;
+  border:0!important;border-radius:18px!important;padding:8px;
+  box-shadow:0 10px 20px rgba(146,64,14,.22),inset 0 3px 6px rgba(254,249,195,.65),inset 0 -4px 8px rgba(69,26,3,.5)!important;
+}
+.wave-chick{display:none;width:56px;height:56px;margin:0 auto 8px}
+.wave-chick.talking{display:block}
+/* animated sky */
+.sky-decor{position:absolute;top:0;left:0;right:0;height:230px;overflow:hidden;pointer-events:none;z-index:0}
+.sky-decor svg{width:100%;height:230px;display:block}
+.sky-sun{transform-origin:1060px 58px;animation:sunSpin 30s linear infinite}
+.sky-cloud-a{animation:cloudDrift 28s linear infinite}
+.sky-cloud-b{animation:cloudDrift 38s linear infinite reverse}
+.sky-butterfly{animation:butterflyFly 19s ease-in-out infinite}
+.sky-butterfly .wing{transform-box:fill-box;transform-origin:center;animation:wingFlap .4s ease-in-out infinite alternate}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes cloudDrift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+@keyframes butterflyFly{0%{transform:translate(120px,120px)}50%{transform:translate(620px,60px)}100%{transform:translate(1060px,150px)}}
+@keyframes wingFlap{to{transform:scaleX(.35)}}
+</style>
+
+<style id="clay-3">
+/* blue-ish teal sky, no dark mode */
+html,html[data-theme]{color-scheme:light!important}
+.theme-toggle{display:none!important}
+body{
+  background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 45%,#fffbeb 100%)!important;
+}
+.sky-decor{background:linear-gradient(180deg,rgba(125,211,252,.32),transparent)}
+/* reference fonts and retro labels */
+code,pre,#log,#info,#stats,.npm-cmd,.install code{font-family:'Fira Code',monospace!important}
+.micro,.lbl,.by,.eyebrow,.field-label,.wave-meta,.offline-badge,.brand-tag,
+.chips button,.stat .lbl,footer .footer-brand{font-family:'Silkscreen',monospace!important;letter-spacing:.02em!important}
+.micro,.lbl,.by,.eyebrow,.field-label{color:#78350f!important}
+.brand-tag{color:#ea580c!important;font-size:11px!important}
+/* clay dropdown from the reference */
+select{
+  appearance:none!important;-webkit-appearance:none!important;border:0!important;
+  border-radius:13px!important;padding:10px 34px 10px 13px!important;
+  font-family:'Outfit',sans-serif!important;font-size:13.5px!important;font-weight:700!important;
+  color:#451a03!important;
+  background-image:linear-gradient(180deg,#fffbeb 0%,#fde68a 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23451a03' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;
+  background-size:100% 100%,14px 14px!important;
+  background-position:center,right 12px center!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 4px 8px rgba(146,64,14,.14),inset 0 2px 3px #fff,inset 0 -3px 4px #eab308!important;
+  cursor:pointer!important;
+}
+/* retro offline badge */
+.offline-badge,.by,.brand-tag{
+  background:linear-gradient(145deg,#fef9c3 0%,#fde047 100%);
+  border-radius:999px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 6px 14px rgba(146,64,14,.15),inset 0 2px 3px #fff,inset 0 -3px 5px #eab308;
+}
+/* waveform + player, reference style */
+.wave,#wave{border-radius:18px!important}
+.waveform-card{position:relative}
+#player,audio{
+  background:rgba(41,33,24,.65)!important;color:#fef3c7!important;
+  font-family:'Fira Code',monospace!important;font-size:11.5px!important;
+  border-radius:999px!important;padding:7px 14px!important;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.4)!important;
+}
+.wave-chick{position:relative}
+.wave-chick.talking{filter:drop-shadow(0 4px 5px rgba(69,26,3,.35))}
+/* perched chick on the waveform box */
+.wave-chick.talking::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}
+/* tiny retro tags */
+.tag-sun{font-family:'Silkscreen',monospace;font-size:11.5px;padding:5px 12px;text-decoration:none}
+</style>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  var t=document.querySelector('.theme-toggle'); void t;
+})();
+</script>
+
+<style id="clay-4">
+.chick-sprite{animation:none!important}
+#theme,.theme-toggle{display:none!important}
+</style>
+
+<style id="clay-5">
+/* sky behind the whole page, not just the header */
+header{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+.sky-decor{position:fixed!important;inset:0!important;height:100vh!important;bottom:0!important}
+.sky-decor svg{height:230px!important}
+body{background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 38%,#fffbeb 100%)!important;background-attachment:fixed!important}
+.wrap,.container{position:relative;z-index:2}
+/* 3D clay waveform */
+.wave,#wave{box-shadow:0 12px 24px rgba(120,53,15,.28),inset 0 3px 6px rgba(254,249,195,.7),inset 0 -5px 10px rgba(69,26,3,.55)!important}
+.wave-chick{filter:drop-shadow(0 5px 7px rgba(69,26,3,.4))}
+</style>
+
+</head>
+<div class="sky-decor" aria-hidden="true">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
+  <g class="sky-sun">
+    <circle cx="1060" cy="58" r="30" fill="#fde047" opacity=".85"/>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <line x1="1060" y1="8" x2="1060" y2="20"/><line x1="1060" y1="96" x2="1060" y2="108"/>
+      <line x1="1010" y1="58" x2="1022" y2="58"/><line x1="1098" y1="58" x2="1110" y2="58"/>
+      <line x1="1025" y1="23" x2="1034" y2="32"/><line x1="1086" y1="84" x2="1095" y2="93"/>
+      <line x1="1025" y1="93" x2="1034" y2="84"/><line x1="1086" y1="32" x2="1095" y2="23"/>
+    </g>
+  </g>
+  <g class="sky-cloud-a" fill="#fffdf5" opacity=".7">
+    <ellipse cx="120" cy="52" rx="34" ry="14"/><ellipse cx="152" cy="48" rx="26" ry="17"/><ellipse cx="184" cy="54" rx="30" ry="12"/>
+  </g>
+  <g class="sky-cloud-b" fill="#fef3c7" opacity=".8">
+    <ellipse cx="520" cy="30" rx="26" ry="11"/><ellipse cx="548" cy="26" rx="20" ry="14"/><ellipse cx="572" cy="32" rx="24" ry="10"/>
+  </g>
+  <g class="sky-butterfly">
+    <ellipse class="wing" cx="0" cy="-7" rx="9" ry="6" fill="#ea580c" opacity=".85"/>
+    <ellipse class="wing" cx="0" cy="7" rx="9" ry="6" fill="#f59e0b" opacity=".85"/>
+    <rect x="-1.5" y="-9" width="3" height="18" rx="1.5" fill="#451a03"/>
+  </g>
+</svg></div>
+
+<body>
+  <button id="langToggle" class="lang-toggle" title="Bahasa Melayu / English" aria-label="Bahasa Melayu / English">EN</button>
+  <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
+    <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+
+  <div class="wrap">
+    <header class="hero">
+      <img src="./chick_animation.gif" alt="Animated Kecil chick logo" />
+      <div>
+        <p class="eyebrow">@suarify/kecil-tts</p>
+        <h1>Kecil-TTS browser test</h1>
+        <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. No API key, no server.</p>
+      </div>
+    </header>
+
+    <div class="benefits">
+      <span data-i18n="benefitPrivacy">🔒 Privacy — text stays on your device</span>
+      <span data-i18n="benefitOffline">⚡ Offline after first download</span>
+      <span data-i18n="benefitFast">💨 ~8 MB, fast load</span>
+      <span data-i18n="benefitLocal">🇲🇾 Localised Bahasa Melayu Malaysia</span>
+      <span data-i18n="benefitEdge">🖥️ Runs on CPU / edge devices</span>
+    </div>
+
+    <div class="topbar">
+      <h2 data-i18n="getStarted">Get started</h2>
+      <div class="topbar-row">
+        <div class="source-links">
+          <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener" title="npm package" aria-label="npm package">
+            <img src="./icons/npm.svg" alt="npm" />
+          </a>
+          <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener" title="GitHub repository" aria-label="GitHub repository">
+            <img src="./icons/github.svg" alt="GitHub" />
+          </a>
+          <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space">
+            <img src="./icons/huggingface.svg" alt="Hugging Face" />
+          </a>
+          <button id="copySkill" class="skill-btn" title="Copy SKILL.md for AI agents">Copy SKILL.md</button>
+        </div>
+        <div class="install">
+          <code id="installCmd" title="Click to copy">npm i @suarify/kecil-tts</code>
+          <span id="installCopied" class="copied-label" hidden>Copied</span>
+        </div>
+      </div>
+      <div class="quickstart">
+        <pre><code id="quickCode">import { speak } from '@suarify/kecil-tts';
+
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+        <button id="copyQuick">Copy</button>
+      </div>
+    </div>
+
+    <details id="tryDetails" class="card">
+      <summary data-i18n="tryIt">Try It</summary>
+      <div class="details-body">
+      <div class="text-wrap">
+        <label><span data-i18n="text">Text</span>
+          <textarea id="text" disabled>Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
+        </label>
+        <div id="loadOverlay" class="overlay" hidden>
+          <div class="overlay-card">
+            <img src="./chick_running.gif" alt="Running Kecil chick loading the model" />
+            <h2>Load the model</h2>
+            <p>Text unlocks when ready · first download ~8.5 MB</p>
+            <button id="overlayLoad" class="primary">Load model</button>
+            <pre id="overlayLog">Waiting…</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label><span data-i18n="speaker">Speaker</span>
+          <select id="voice" disabled>
+            <option value="yati">Yati - female</option>
+            <option value="michael">Michael - male</option>
+            <option value="firdaus">Firdaus - male</option>
+            <option value="nicole">Nicole - female</option>
+          </select>
+            <div class="chick-sprite row5 c3 voice-avatar" id="voiceAvatar" aria-hidden="true"></div>
+        </label>
+        <label><span data-i18n="version">Version</span> <select id="version" disabled></select></label>
+        <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
+          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" disabled />
+        </label>
+      </div>
+
+      <details id="fxDetails">
+        <summary><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></summary>
+        <div class="details-body">
+          <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
+          <label>Preset
+            <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
+          </label>
+          <div id="fxWidget" class="fx-grid"></div>
+        </div>
+      </details>
+
+      <div class="generate-row">
+        <label class="check"><input id="useStream" type="checkbox" checked /> <span data-i18n="stream">Stream (recommended)</span></label>
+        <button id="generate" class="primary" disabled data-i18n="generate">Generate audio</button>
+      </div>
+
+      <div id="audioOut" class="audio-out" hidden>
+        <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
+    
+<canvas id="wave" width="800" height="74"></canvas>
+        <div class="audio-meta">
+          <span id="duration" class="muted"></span>
+          <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
+        </div>
+        <audio id="player" controls></audio>
+      </div>
+
+      <div class="live-code">
+        <div class="snippet-head">
+          <h3 data-i18n="liveCodeTitle">Sample code for your settings</h3>
+          <button id="copyLive" class="copy" data-i18n="copy">Copy</button>
+        </div>
+        <pre><code id="liveCode"></code></pre>
+      </div>
+
+      <details id="logDetails">
+        <summary data-i18n="log">Log</summary>
+        <pre id="log">Ready - load the model to begin.</pre>
+      </details>
+      </div>
+    </details>
+
+    <details id="voiceDetails" class="card">
+      <summary data-i18n="voices">Available voices &amp; versions</summary>
+      <div class="details-body">
+        <p class="note">From <code>listVoices()</code> — the same speakers and versions as the Hugging Face Space.</p>
+        <div id="voiceList"></div>
+      </div>
+    </details>
+
+    <section class="card brand">
+      <img src="./suarify-logo.png" alt="Suarify logo" />
+      <div>
+        <h2 style="margin:0 0 4px" data-i18n="builtBy">Built by Suarify</h2>
+        <p class="note" style="margin:0">Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> · <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a></p>
+      </div>
+    </section>
+
+    <details id="codeDetails">
+      <summary><span data-i18n="sampleCode">Sample code — click to expand</span> <span class="tag">copy &amp; try</span></summary>
+      <div class="details-body">
+        <p class="note">Every snippet has a <b>Try it</b> button that runs it and prints the result in the log above.</p>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>Basic start — load + play with stream</h3><div class="head-actions"><button class="try" data-run="code-basic">Try it</button><button class="copy" data-code="code-basic">Copy</button></div></div>
+          <p class="purpose">Loads the default model on first use, streams Malay text, joins the PCM chunks and plays the result — the most common integration.</p>
+          <pre><code id="code-basic">import { stream, concatFloat32, encodeWav, SAMPLE_RATE } from '@suarify/kecil-tts';
+
+const chunks = [];
+for await (const pcm of stream('Selamat pagi, boleh saya bantu?', { voice: 'yati' })) {
+  chunks.push(pcm);
+}
+const audio = concatFloat32(chunks);
+const wav = encodeWav(audio, SAMPLE_RATE);
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>listVoices() / listVersions()</h3><div class="head-actions"><button class="try" data-run="code-list">Try it</button><button class="copy" data-code="code-list">Copy</button></div></div>
+          <p class="purpose">Returns every speaker and published version so you can build voice/version selectors.</p>
+          <pre><code id="code-list">import { listVoices, listVersions } from '@suarify/kecil-tts';
+
+const speakers = listVoices();
+const yatiVersions = listVersions('yati');
+const everyVersion = listVersions();</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>downloadWav()</h3><div class="head-actions"><button class="try" data-run="code-download">Try it</button><button class="copy" data-code="code-download">Copy</button></div></div>
+          <p class="purpose">Saves rendered audio as a .wav file from a browser.</p>
+          <pre><code id="code-download">import { speak, downloadWav } from '@suarify/kecil-tts';
+
+const { wav } = await speak('Selamat pagi.');
+downloadWav(wav, { filename: 'selamat-pagi.wav' });</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>loadTTS()</h3><div class="head-actions"><button class="try" data-run="code-load">Try it</button><button class="copy" data-code="code-load">Copy</button></div></div>
+          <p class="purpose">Initializes and caches a model instance for repeated synthesis.</p>
+          <pre><code id="code-load">import { loadTTS, VOICE_VERSIONS } from '@suarify/kecil-tts';
+
+const tts = await loadTTS({
+  voice: 'michael',
+  version: VOICE_VERSIONS.michael[0].id,
+  progressCallback: (p) =&gt; console.log(p.status, p.file),
+});</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>speak()</h3><div class="head-actions"><button class="try" data-run="code-speak">Try it</button><button class="copy" data-code="code-speak">Copy</button></div></div>
+          <p class="purpose">Synthesizes a whole sentence at once and returns Float32 PCM plus a ready WAV.</p>
+          <pre><code id="code-speak">import { speak } from '@suarify/kecil-tts';
+
+const { audio, sampleRate, wav } = await speak('Selamat pagi.', {
+  voice: 'nicole', version: 'v0.2 (latest)', speed: 1,
+});</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>stream()</h3><div class="head-actions"><button class="try" data-run="code-stream">Try it</button><button class="copy" data-code="code-stream">Copy</button></div></div>
+          <p class="purpose">Yields audio piece by piece so playback can start before the whole sentence is rendered.</p>
+          <pre><code id="code-stream">import { stream, SAMPLE_RATE } from '@suarify/kecil-tts';
+
+for await (const pcm of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) {
+  playChunk(pcm, SAMPLE_RATE);
+}</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>speakPCM()</h3><div class="head-actions"><button class="try" data-run="code-pcm">Try it</button><button class="copy" data-code="code-pcm">Copy</button></div></div>
+          <p class="purpose">Collects a stream into raw Float32Array PCM without encoding a WAV.</p>
+          <pre><code id="code-pcm">import { speakPCM } from '@suarify/kecil-tts';
+
+const { audio, sampleRate } = await speakPCM('Harganya RM12.50 ya.');</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>encodeWav() / concatFloat32()</h3><div class="head-actions"><button class="try" data-run="code-wav">Try it</button><button class="copy" data-code="code-wav">Copy</button></div></div>
+          <p class="purpose">Concatenates PCM chunks and encodes them as 16-bit mono WAV.</p>
+          <pre><code id="code-wav">import { encodeWav, concatFloat32, SAMPLE_RATE } from '@suarify/kecil-tts';
+
+const audio = concatFloat32([new Float32Array(24000), new Float32Array(12000)]);
+const wav = encodeWav(audio, SAMPLE_RATE);</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>createG2P() / normalize()</h3><div class="head-actions"><button class="try" data-run="code-g2p">Try it</button><button class="copy" data-code="code-g2p">Copy</button></div></div>
+          <p class="purpose">Normalizes Malay text and converts it to phonemes and token ids (the model front end).</p>
+          <pre><code id="code-g2p">import { normalize, createG2P } from '@suarify/kecil-tts';
+
+const text = normalize('Harga RM12.50, 3 hari lepas.');
+const g2p = createG2P();
+const phonemes = g2p.phonemize(text);
+const ids = g2p.tokens(phonemes);</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>KecilTTS — lower-level class</h3><div class="head-actions"><button class="try" data-run="code-class">Try it</button><button class="copy" data-code="code-class">Copy</button></div></div>
+          <p class="purpose">Lower-level model class for direct control of phonemizing, synthesis and streaming.</p>
+          <pre><code id="code-class">import { KecilTTS } from '@suarify/kecil-tts';
+
+const tts = await KecilTTS.load({ model: 'Suarify/kecil-tts-yati-v0.5.0' });
+const { audio, sampleRate } = await tts.speak('Selamat malam.');</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>Node.js server-side</h3><div class="head-actions"><button class="try" data-run="code-node">Try it</button><button class="copy" data-code="code-node">Copy</button></div></div>
+          <p class="purpose">Server-side Node 20+ usage; writes the WAV with node:fs.</p>
+          <pre><code id="code-node">import { speak } from '@suarify/kecil-tts';
+import { writeFileSync } from 'node:fs';
+
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
+writeFileSync('out.wav', Buffer.from(wav));</code></pre>
+        </div>
+
+        <div class="snippet">
+          <div class="snippet-head"><h3>applyEffects() — with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
+          <p class="purpose">Applies the HF Space effect chain — tone, exciter, doubling/chorus, echo, room and limiter — to audio.</p>
+          <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kecil-tts';
+
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: 'yati', effects: { preset: 'Warm + presence' },
+});
+const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + presence' } });</code></pre>
+          <audio id="fxPreview" class="fx-preview" controls></audio>
+          <p class="note">Press <b>Try it</b> to render the snippet and hear it here.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer>
+    <img class="footer-cat" src="./chick_running.gif" alt="Running Kecil chick" />
+    <div class="footer-brand">Built by Suarify</div>
+    <a href="https://suarify.my" target="_blank" rel="noopener">suarify.my ↗</a>
+    <div style="margin-top:8px">
+      Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> ·
+      companion: <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">@suarify/kecil-tts on GitHub ↗</a> ·
+      package: <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">@suarify/kecil-tts ↗</a>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      loadTTS, speak, stream, speakPCM, KecilTTS,
+      VOICES, VOICE_VERSIONS, resolveModel, SAMPLE_RATE,
+      encodeWav, concatFloat32,
+      listVoices, listVersions,
+      normalize, createG2P,
+      listFxParameters, listFxPresets, applyEffects, downloadWav,
+    } from '../../src/index.js';
+
+    const $ = (id) => document.getElementById(id);
+    const log = (msg) => {
+      $('log').textContent += `\n${msg}`;
+      $('log').scrollTop = $('log').scrollHeight;
+    };
+    const overlayLog = (msg) => {
+      $('overlayLog').textContent += `\n${msg}`;
+      $('overlayLog').scrollTop = $('overlayLog').scrollHeight;
+    };
+
+    let currentWav = null;
+    let lastAudio = null;
+    let modelReady = false;
+
+    // Always start in light mode; the toggle only changes the current session.
+    document.documentElement.dataset.theme = 'light';
+    $('themeToggle').addEventListener('click', () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      $('iconMoon').style.display = next === 'dark' ? 'none' : 'grid';
+      $('iconSun').style.display = next === 'dark' ? 'grid' : 'none';
+      if (lastAudio) drawWave(lastAudio);
+    });
+
+    // ---- Bahasa Melayu / English UI ----
+    const I18N = {
+      ms: {
+        heroSub: 'Teks-ke-pertuturan Melayu, semuanya pada peranti anda. Tanpa API key, tanpa server.',
+        getStarted: 'Mulakan', tryIt: 'Cuba', text: 'Teks', speaker: 'Suara', version: 'Versi',
+        speed: 'Kelajuan:', effects: 'Kesan', stream: 'Strim (disyorkan)', generate: 'Jana audio',
+        liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
+        voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
+        sampleCode: 'Kod sampel — klik untuk kembang',
+        benefitPrivacy: '🔒 Privasi — teks kekal pada peranti anda',
+        benefitOffline: '⚡ Luar talian selepas muat turun pertama',
+        benefitFast: '💨 ~8 MB, muat laju',
+        benefitLocal: '🇲🇾 Bahasa Melayu Malaysia tempatan',
+        benefitEdge: '🖥️ Berfungsi pada CPU / peranti edge',
+      },
+      en: {
+        heroSub: 'Malay text to speech, fully on your device. No API key, no server.',
+        getStarted: 'Get started', tryIt: 'Try It', text: 'Text', speaker: 'Speaker', version: 'Version',
+        speed: 'Speed:', effects: 'Effects', stream: 'Stream (recommended)', generate: 'Generate audio',
+        liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
+        voices: 'Available voices & versions', builtBy: 'Built by Suarify',
+        sampleCode: 'Sample code — click to expand',
+        benefitPrivacy: '🔒 Privacy — text stays on your device',
+        benefitOffline: '⚡ Offline after first download',
+        benefitFast: '💨 ~8 MB, fast load',
+        benefitLocal: '🇲🇾 Localised Bahasa Melayu Malaysia',
+        benefitEdge: '🖥️ Runs on CPU / edge devices',
+      },
+    };
+    let uiLang = 'ms';
+    const tr = (key) => I18N[uiLang][key] || key;
+    function applyLang(lang) {
+      uiLang = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); });
+      $('langToggle').textContent = lang === 'ms' ? 'EN' : 'BM';
+    }
+    $('langToggle').addEventListener('click', () => applyLang(uiLang === 'ms' ? 'en' : 'ms'));
+
+    // ---- Voice catalogue ----
+    const voices = listVoices();
+    const table = document.createElement('table');
+    table.className = 'voice-table';
+    for (const v of voices) {
+      const tr = document.createElement('tr');
+      const name = document.createElement('td');
+      name.innerHTML = `<b>${v.name}</b><br><span class="note">${v.sub}</span>`;
+      const versions = document.createElement('td');
+      for (const ver of v.versions) {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = ver.label;
+        chip.title = ver.id;
+        versions.appendChild(chip);
+      }
+      tr.append(name, versions);
+      table.appendChild(tr);
+    }
+    $('voiceList').appendChild(table);
+
+    function fillVersions() {
+      $('version').innerHTML = '';
+      for (const v of listVersions($('voice').value)) {
+        const o = document.createElement('option');
+        o.value = v.id;
+        o.textContent = v.label;
+        $('version').appendChild(o);
+      }
+    }
+    $('voice').addEventListener('change', () => { fillVersions(); requireLoad(); });
+    $('version').addEventListener('change', requireLoad);
+    fillVersions();
+
+    // ---- Effects widget ----
+    const fxParams = listFxParameters();
+    const presets = listFxPresets();
+    const inputs = {};
+    const defaults = {};
+    for (const group of fxParams) for (const p of group.params) defaults[p.key] = p.default;
+    for (const name of Object.keys(presets)) {
+      if (name === 'No effects') continue;
+      const o = document.createElement('option');
+      o.value = name;
+      o.textContent = name;
+      $('fxPreset').appendChild(o);
+    }
+    for (const group of fxParams) {
+      const fs = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = group.group;
+      fs.appendChild(legend);
+      for (const p of group.params) {
+        const row = document.createElement('div');
+        row.className = 'fx-row';
+        const lbl = document.createElement('div');
+        lbl.className = 'lbl';
+        const value = document.createElement('span');
+        value.textContent = p.default;
+        lbl.append(document.createTextNode(p.label), value);
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.min = p.min;
+        input.max = p.max;
+        input.step = p.step;
+        input.value = p.default;
+        input.addEventListener('input', () => {
+          value.textContent = input.value;
+          $('fxPreset').value = '';
+          updateFxCode();
+          updateLiveCode();
+        });
+        inputs[p.key] = { input, value };
+        row.append(lbl, input);
+        fs.appendChild(row);
+      }
+      $('fxWidget').appendChild(fs);
+    }
+    $('fxPreset').addEventListener('change', () => {
+      const values = presets[$('fxPreset').value] || {};
+      for (const group of fxParams) for (const p of group.params) {
+        const v = values[p.key] ?? p.default;
+        inputs[p.key].input.value = v;
+        inputs[p.key].value.textContent = v;
+      }
+      updateFxCode();
+      updateLiveCode();
+    });
+
+    function currentEffects() {
+      const values = {};
+      for (const p of fxParams.flatMap((g) => g.params)) values[p.key] = Number(inputs[p.key].input.value);
+      return $('fxPreset').value === 'No effects' ? 'No effects' : values;
+    }
+    function effectsLiteral() {
+      if (currentEffects() === 'No effects') return "'No effects'";
+      const preset = $('fxPreset').value;
+      const base = preset && presets[preset] ? presets[preset] : defaults;
+      const lines = [];
+      if (preset) lines.push(`  preset: '${preset}',`);
+      for (const p of fxParams.flatMap((g) => g.params)) {
+        const value = Number(inputs[p.key].input.value);
+        if (value !== (base[p.key] ?? p.default)) lines.push(`  ${p.key}: ${value},`);
+      }
+      if (!lines.length) lines.push('  // defaults');
+      return `{\n${lines.join('\n')}\n}`;
+    }
+    function updateFxCode() {
+      const literal = effectsLiteral();
+      const code = `import { speak, applyEffects } from '@suarify/kecil-tts';
+
+const { audio, sampleRate } = await speak('Selamat malam.', {
+  voice: '${$('voice').value}',
+  speed: ${Number($('speed').value)},
+  effects: ${literal},
+});
+const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
+      const el = $('code-fx');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
+    }
+
+    function updateLiveCode() {
+      const model = $('version').value;
+      const speed = Number($('speed').value);
+      const literal = effectsLiteral();
+      const body = $('useStream').checked
+        ? `const chunks = [];\nfor await (const pcm of stream(text, { model: '${model}', speed: ${speed}, effects: ${literal} })) chunks.push(pcm);\nconst wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);`
+        : `const { wav } = await speak(text, { model: '${model}', speed: ${speed}, effects: ${literal} });`;
+      const code = `import { ${$('useStream').checked ? 'stream, concatFloat32, encodeWav, SAMPLE_RATE' : 'speak'} } from '@suarify/kecil-tts';
+
+const text = ${JSON.stringify($('text').value)};
+${body}
+`;
+      const el = $('liveCode');
+      el.dataset.raw = code;
+      el.innerHTML = highlight(code);
+    }
+
+    $('speed').addEventListener('input', () => {
+      $('speedValue').textContent = $('speed').value;
+      updateFxCode();
+      updateLiveCode();
+    });
+    $('voice').addEventListener('change', () => { updateFxCode(); updateLiveCode(); });
+    $('version').addEventListener('change', updateLiveCode);
+    $('useStream').addEventListener('change', updateLiveCode);
+    $('text').addEventListener('input', updateLiveCode);
+
+    // ---- Load overlay ----
+    let loadingModel = false;
+    async function performLoad() {
+      if (modelReady || loadingModel) return;
+      loadingModel = true;
+      window.__chickShow && window.__chickShow();
+      $('loadOverlay').hidden = !$('tryDetails').open;
+      $('overlayLoad').disabled = true;
+      $('overlayLoad').textContent = 'Loading…';
+      const model = resolveModel($('voice').value, { version: $('version').value });
+      overlayLog(`Loading ${model}...`);
+      try {
+        await loadTTS({
+          voice: $('voice').value,
+          version: $('version').value,
+          progressCallback: (p) => {
+            if (p.status === 'progress' && p.file) overlayLog(`${p.file}: ${(p.progress ?? 0).toFixed(0)}%`);
+            else if (p.status !== 'done') overlayLog(`${p.status}: ${p.file ?? ''}`);
+          },
+        });
+        modelReady = true;
+        window.__chickHide && window.__chickHide();
+        $('text').disabled = false;
+        $('voice').disabled = false;
+        $('version').disabled = false;
+        $('speed').disabled = false;
+        $('generate').disabled = false;
+        $('loadOverlay').hidden = true;
+        log(`Model ready: ${model}`);
+      } catch (e) {
+        overlayLog(`ERROR: ${e.message}`);
+        window.__chickHide && window.__chickHide();
+        $('overlayLoad').disabled = false;
+        $('overlayLoad').textContent = 'Retry';
+      } finally {
+        loadingModel = false;
+      }
+    }
+    function requireLoad(reason = 'Model changed — load again to continue.') {
+      modelReady = false;
+      $('text').disabled = true;
+      $('voice').disabled = true;
+      $('version').disabled = true;
+      $('speed').disabled = true;
+      $('generate').disabled = true;
+      $('loadOverlay').hidden = !$('tryDetails').open;
+      $('overlayLoad').disabled = false;
+      $('overlayLoad').textContent = 'Load model';
+      overlayLog(reason);
+      if ($('tryDetails').open) performLoad();
+    }
+    $('tryDetails').addEventListener('toggle', () => {
+      if (!$('tryDetails').open) $('loadOverlay').hidden = true;
+      else if (!modelReady) performLoad();
+    });
+    $('overlayLoad').addEventListener('click', performLoad);
+
+    // ---- Generate ----
+    function opts() {
+      return { voice: $('voice').value, version: $('version').value, speed: Number($('speed').value) };
+    }
+    function playAndShow(audio, sampleRate) {
+      lastAudio = audio;
+      currentWav = encodeWav(audio, sampleRate);
+      $('player').src = URL.createObjectURL(new Blob([currentWav], { type: 'audio/wav' }));
+      $('player').play().catch(() => log('Autoplay was blocked — press play in the audio control.'));
+      $('audioOut').hidden = false;
+      $('duration').textContent = `${(audio.length / sampleRate).toFixed(2)} s · ${audio.length.toLocaleString()} samples · ${sampleRate} Hz`;
+      drawWave(audio);
+    }
+    function drawWave(audio) {
+      const canvas = $('wave');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.clientWidth || 800;
+      const h = canvas.height = 74;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, 0, w, h);
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#fff9c4'); grad.addColorStop(.5, '#fde047'); grad.addColorStop(1, '#ea580c');
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(253,224,71,.8)'; ctx.shadowBlur = 5;
+      const bw = 3, gap = 2, per = Math.max(1, Math.floor(audio.length / w));
+      for (let x = 0; x < w; x += bw + gap) {
+        let peak = 0;
+        const start = x * per;
+        for (let i = 0; i < per && start + i < audio.length; i++) peak = Math.max(peak, Math.abs(audio[start + i]));
+        const bar = Math.max(3, peak * (h - 10));
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, (h - bar) / 2, bw, bar, bw / 2); ctx.fill(); }
+        else ctx.fillRect(x, (h - bar) / 2, bw, bar);
+      }
+      ctx.shadowBlur = 0;
+    }
+    $('generate').addEventListener('click', async () => {
+      if (!modelReady) return;
+      $('generate').disabled = true;
+      try {
+        const t0 = performance.now();
+        if ($('useStream').checked) {
+          const chunks = [];
+          for await (const chunk of stream($('text').value, opts())) chunks.push(chunk);
+          let audio = concatFloat32(chunks);
+          if (currentEffects() !== 'No effects') {
+            audio = applyEffects(audio, { sampleRate: SAMPLE_RATE, effects: currentEffects() });
+          }
+          playAndShow(audio, SAMPLE_RATE);
+          log(`Streamed ${chunks.length} chunks in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+        } else {
+          const r = await speak($('text').value, { ...opts(), effects: currentEffects() });
+          playAndShow(r.audio, r.sampleRate);
+          log(`Rendered ${r.audio.length} samples in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+        }
+      } catch (e) {
+        log(`ERROR: ${e.message}`);
+        console.error(e);
+      } finally {
+        $('generate').disabled = false;
+      }
+    });
+    $('downloadIcon').addEventListener('click', () => {
+      if (!currentWav) return log('Generate audio first.');
+      downloadWav(currentWav, { filename: 'kecil-tts.wav' });
+      log('Downloaded kecil-tts.wav');
+    });
+
+    // ---- Try-it runners ----
+    const TEST_TEXT = 'Selamat malam, ini ujian.';
+    const playResult = (audio, sampleRate, target = 'player') => {
+      $(target).src = URL.createObjectURL(new Blob([encodeWav(audio, sampleRate)], { type: 'audio/wav' }));
+    };
+    const describe = (r) => {
+      if (r == null) return '';
+      if (typeof r === 'string') return r;
+      if (r.audio) return `${r.audio.length} samples @ ${r.sampleRate} Hz`;
+      return JSON.stringify(r, null, 2);
+    };
+    const runners = {
+      'code-basic': async () => {
+        const chunks = [];
+        for await (const pcm of stream(TEST_TEXT, { voice: 'yati' })) chunks.push(pcm);
+        const audio = concatFloat32(chunks);
+        playResult(audio, SAMPLE_RATE);
+        return { audio, sampleRate: SAMPLE_RATE, chunks: chunks.length };
+      },
+      'code-list': async () => ({ speakers: listVoices().map((x) => `${x.name}: ${x.versions.length}`) }),
+      'code-download': async () => {
+        const r = await speak('Selamat pagi.');
+        downloadWav(r.wav, { filename: 'try-download.wav' });
+        return { message: 'triggered try-download.wav' };
+      },
+      'code-load': async () => {
+        const tts = await loadTTS({ voice: 'michael', version: VOICE_VERSIONS.michael[0].id });
+        return { device: tts.device, model: VOICE_VERSIONS.michael[0].id };
+      },
+      'code-speak': async () => {
+        const r = await speak('Selamat pagi, boleh saya bantu?', { voice: 'nicole', version: 'v0.2 (latest)' });
+        playResult(r.audio, r.sampleRate);
+        return r;
+      },
+      'code-stream': async () => {
+        const chunks = [];
+        for await (const c of stream('Assalamualaikum, ini ujian.', { voice: 'firdaus' })) chunks.push(c);
+        return { chunks: chunks.length, samples: concatFloat32(chunks).length };
+      },
+      'code-pcm': async () => speakPCM('Harganya RM12.50 ya.'),
+      'code-wav': async () => {
+        const audio = new Float32Array(24000);
+        for (let i = 0; i < audio.length; i++) audio[i] = Math.sin(i / 12) * 0.3;
+        return { wavBytes: encodeWav(audio, SAMPLE_RATE).byteLength };
+      },
+      'code-g2p': async () => {
+        const text = normalize('Harga RM12.50, 3 hari lepas.');
+        const g2p = createG2P();
+        return { text, phonemes: g2p.phonemize(text) };
+      },
+      'code-class': async () => {
+        const tts = await KecilTTS.load({ model: 'Suarify/kecil-tts-yati-v0.5.0' });
+        return { samples: (await tts.speak('Selamat malam.')).audio.length };
+      },
+      'code-node': async () => ({ message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs' }),
+      'code-fx': async () => {
+        const r = await speak('Selamat malam, ini ujian efek.', { voice: 'nicole', effects: currentEffects() });
+        playResult(r.audio, r.sampleRate, 'fxPreview');
+        return r;
+      },
+    };
+    document.querySelectorAll('.try').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.run;
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Running…';
+        try { log(`[Try it: ${id}]\n${describe(await runners[id]())}`); }
+        catch (e) { log(`[Try it: ${id}] ERROR: ${e.message}`); console.error(e); }
+        finally { btn.disabled = false; btn.textContent = label; }
+      });
+    });
+
+    // ---- Syntax highlighting + copy ----
+    function escapeHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function highlight(src) {
+      let s = escapeHtml(src);
+      const parts = [];
+      const mark = (cls, text) => {
+        parts.push(`<span class="tok-${cls}">${text}</span>`);
+        return `\u0001${String.fromCharCode(0xe000 + parts.length - 1)}\u0002`;
+      };
+      s = s.replace(/\/\/[^\n]*/g, (m) => mark('comment', m));
+      s = s.replace(/(['"`])(?:\\.|(?!\1)[^\\])*\1/g, (m) => mark('string', m));
+      s = s.replace(/\b\d+(?:\.\d+)?\b/g, (m) => mark('number', m));
+      s = s.replace(/\b(?:import|from|const|let|await|async|for|of|new|return|if|else|throw|export|default|try|catch|yield|function)\b/g,
+        (m) => `<span class="tok-keyword">${m}</span>`);
+      s = s.replace(/\b([A-Za-z_$][\w$]*)(?=\()/g, (m, name) => `<span class="tok-fn">${name}</span>`);
+      return s.replace(/\u0001([\ue000-\uf8ff])\u0002/g, (_, c) => parts[c.charCodeAt(0) - 0xe000]);
+    }
+    document.querySelectorAll('pre code').forEach((code) => {
+      const raw = code.textContent;
+      code.dataset.raw = raw;
+      code.innerHTML = highlight(raw);
+    });
+    updateFxCode();
+    updateLiveCode();
+    $('installCmd').dataset.raw = $('installCmd').textContent;
+    $('installCmd').addEventListener('click', async () => {
+      const el = $('installCmd');
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { await navigator.clipboard.writeText(el.dataset.raw); } catch {}
+      $('installCopied').hidden = false;
+      setTimeout(() => { $('installCopied').hidden = true; sel.removeAllRanges(); }, 1200);
+    });
+    $('copyQuick').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('quickCode').dataset.raw);
+        $('copyQuick').textContent = 'Copied';
+        setTimeout(() => { $('copyQuick').textContent = tr('copy'); }, 1200);
+      } catch { $('copyQuick').textContent = 'Select manually'; }
+    });
+    document.querySelectorAll('.copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText($(btn.dataset.code).dataset.raw);
+          btn.textContent = 'Copied';
+          setTimeout(() => { btn.textContent = tr('copy'); }, 1200);
+        } catch { btn.textContent = 'Select manually'; }
+      });
+    });
+    $('copyLive').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('liveCode').dataset.raw);
+        $('copyLive').textContent = 'Copied';
+        setTimeout(() => { $('copyLive').textContent = tr('copy'); }, 1200);
+      } catch { $('copyLive').textContent = 'Select manually'; }
+    });
+    $('copySkill').addEventListener('click', async () => {
+      try {
+        const text = await (await fetch('./SKILL.md')).text();
+        await navigator.clipboard.writeText(text);
+        $('copySkill').textContent = 'Copied SKILL.md';
+      } catch { $('copySkill').textContent = 'Could not copy'; }
+      setTimeout(() => { $('copySkill').textContent = 'Copy SKILL.md'; }, 1600);
+    });
+  </script>
+
+<div id="chickLoader" class="chick-loader" aria-live="polite">
+  <div class="clay-loader-card">
+    <div class="chick-sprite row2 runner"></div>
+    <div class="loader-title">Loading the little chick</div>
+    <div class="loader-line"><div class="chick-sprite row1"></div><span>Saying hello while the model loads</span></div>
+    <div class="loader-note">Everything runs on your device. No upload.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('chickLoader');
+  window.__chickShow=function(){if(el)el.classList.remove('hidden')};
+  window.__chickHide=function(){if(el)el.classList.add('hidden')};
+  window.__chickShow();
+  setTimeout(function(){window.__chickHide()},20000);
+})();
+</script>
+
+<script>
+(function(){
+  var map={yati:'c3',michael:'c1',firdaus:'c2',nicole:'c4'};
+  var sel=document.getElementById('voice'), av=document.getElementById('voiceAvatar');
+  function upd(){ if(sel&&av) av.className='chick-sprite row5 '+(map[sel.value]||'c3')+' voice-avatar'; }
+  if(sel) sel.addEventListener('change',upd);
+  upd();
+})();
+</script>
+
+<script>
+(function(){
+  var c=document.getElementById('waveChick'), n=0;
+  window.__chickTalkOn=function(){n++; if(c)c.classList.add('talking')};
+  window.__chickTalkOff=function(){n=Math.max(0,n-1); if(!n&&c)c.classList.remove('talking')};
+  var p=document.getElementById('player');
+  if(p){
+    p.addEventListener('play',function(){if(c)c.classList.add('talking')});
+    p.addEventListener('pause',function(){if(c)c.classList.remove('talking')});
+    p.addEventListener('ended',function(){if(c)c.classList.remove('talking')});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  document.documentElement.removeAttribute('data-theme');
+  var t=document.querySelector('.theme-toggle'); void t;
+})();
+</script>
+
+<script>
+(function(){
+  var frames=['0%','25%','50%','75%','100%'];
+  var speeds={row1:150,row2:110,row3:170,row4:100};
+  function animate(el){
+    el.style.animation='none';
+    var row=Object.keys(speeds).filter(function(r){return el.classList.contains(r)})[0];
+    var speed=speeds[row]||140, i=0;
+    setInterval(function(){ i=(i+1)%5; el.style.backgroundPositionX=frames[i]; }, speed);
+  }
+  document.querySelectorAll('.chick-sprite').forEach(function(el){
+    if(!el.classList.contains('row5')) animate(el);
+  });
+  var th=document.getElementById('theme'); void th;
+})();
+</script>
+
+</body>
+</html>
