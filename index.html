@@ -674,6 +674,28 @@ footer img.footer-cat{margin-left:auto!important;margin-right:auto!important}
 #fxModal .modal-card{position:fixed!important;inset:0!important;max-width:none!important;width:100vw!important;height:100vh!important;max-height:100vh!important;border-radius:0!important;margin:0!important;overflow:auto!important;padding:5%!important}
 </style>
 
+<style id="gh-fix3">
+/* 1. sample code: dark bg + contrast */
+#codeDetails pre,#codeDetails .snippet pre{background:#1f1b16!important;border:1px solid #3a2f1f!important;border-radius:10px!important;padding:12px!important;color:#fef3c7!important}
+#codeDetails pre code{background:transparent!important;color:#fef3c7!important}
+/* syntax highlight stays readable on dark */
+#codeDetails .tok-keyword{color:#c792ea!important}
+#codeDetails .tok-string{color:#c3e88d!important}
+#codeDetails .tok-number{color:#f78c6c!important}
+#codeDetails .tok-comment{color:#9aa6b2!important}
+#codeDetails .tok-fn{color:#82aaff!important}
+/* 2. effects fullscreen: no horizontal scroll */
+#fxModal{overflow-x:hidden!important}
+#fxModal .modal-card{width:100%!important;max-width:100%!important;overflow-x:hidden!important;box-sizing:border-box!important}
+#fxModal .fx-grid,#fxModal .details-body{max-width:100%!important;overflow-x:hidden!important;box-sizing:border-box!important}
+#fxModal,#fxModal *{max-width:100%!important;box-sizing:border-box!important}
+/* 3. log icon + no close button */
+.log-icon{display:inline-flex;align-items:center;justify-content:center;padding:0!important}
+.log-icon svg{display:block}
+.log-modal .log-close{display:none!important}
+</style>
+
+<style>.audio-label{font:600 15px 'Outfit',sans-serif;color:#451a03;margin:0 0 8px}</style>
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -755,7 +777,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <h2 class="card-title" data-i18n="tryIt">Try It</h2>
       <div class="details-body">
       <div class="text-wrap">
-        <label><span data-i18n="text">Text</span>
+        <label><span data-i18n="text">1 &middot; Type your Text</span>
           <textarea id="text">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
         </label>
         <div id="loadOverlay" class="overlay" hidden>
@@ -769,7 +791,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         </div>
       </div>
 
-      <h2 class="spk-title" data-i18n="speaker">1 &middot; Choose a speaker</h2>
+      <h2 class="spk-title">2 &middot; Choose Your Speaker</h2>
       <div class="spk" id="spk"></div>
       <select id="voice" hidden aria-hidden="true">
         <option value="yati">Yati - female</option>
@@ -807,6 +829,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
+        <div class="audio-label">3 &middot; Preview Audio</div>
         <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
         <div class="waveform-card">
           <div class="waveform-bars" id="waveformBars"><div class="wave-playhead" id="wavePlayhead"></div></div>
@@ -823,7 +846,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <div class="live-code">
         <div class="snippet-head">
-          <h3 data-i18n="liveCodeTitle">Sample code for your settings</h3>
+          <h3 data-i18n="liveCodeTitle">Code</h3>
           <button id="copyLive" class="copy" data-i18n="copy">Copy</button>
         </div>
         <pre><code id="liveCode"></code></pre>
@@ -831,11 +854,10 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
 
       <div id="logDetails" class="log-head">
         <span data-i18n="log">Log</span>
-        <button type="button" class="log-icon" id="logIcon" title="Open log" aria-label="Open log">&#128196;</button>
+        <button type="button" class="log-icon" id="logIcon" title="Open log" aria-label="Open log"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></button>
       </div>
       <div id="logModal" class="log-modal modal-wrap" hidden>
         <section class="card modal-card" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
-          <button type="button" class="modal-close log-close" id="logClose" aria-label="Close">&#215;</button>
           <h2 id="logModalTitle" data-i18n="log">Log</h2>
           <pre id="log">Ready - load the model to begin.</pre>
         </section>
@@ -1034,9 +1056,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     const I18N = {
       ms: {
         heroSub: 'Teks-ke-pertuturan Melayu, semuanya pada peranti anda. Tanpa API key, tanpa server.',
-        getStarted: 'Mulakan', tryIt: 'Cuba', text: 'Teks', speaker: 'Suara', version: 'Versi',
+        getStarted: 'Mulakan', tryIt: 'Cuba', text: '1 · Type your Text', speaker: '2 · Choose Your Speaker', version: 'Versi',
         speed: 'Kelajuan:', effects: 'Kesan', stream: 'Strim (disyorkan)', generate: 'Jana audio',
-        liveCodeTitle: 'Kod sampel untuk tetapan anda', copy: 'Salin', log: 'Log',
+        liveCodeTitle: 'Code', copy: 'Salin', log: 'Log',
         voices: 'Suara & versi tersedia', builtBy: 'Dibina oleh Suarify',
         sampleCode: 'Kod sampel - klik untuk kembang',
         benefitPrivacy: '🔒 Privasi - teks kekal pada peranti anda',
@@ -1047,9 +1069,9 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
       },
       en: {
         heroSub: 'Malay text to speech, fully on your device. No API key, no server.',
-        getStarted: 'Get started', tryIt: 'Try It', text: 'Text', speaker: 'Speaker', version: 'Version',
+        getStarted: 'Get started', tryIt: 'Try It', text: '1 · Type your Text', speaker: '2 · Choose Your Speaker', version: 'Version',
         speed: 'Speed:', effects: 'Effects', stream: 'Stream (recommended)', generate: 'Generate audio',
-        liveCodeTitle: 'Sample code for your settings', copy: 'Copy', log: 'Log',
+        liveCodeTitle: 'Code', copy: 'Copy', log: 'Log',
         voices: 'Available voices & versions', builtBy: 'Built by Suarify',
         sampleCode: 'Sample code - click to expand',
         benefitPrivacy: '🔒 Privacy - text stays on your device',
