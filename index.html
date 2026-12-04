@@ -284,7 +284,73 @@ label:has(#voice){display:flex;align-items:center;gap:8px}
 label:has(#voice) .voice-avatar{margin:0}
 </style>
 
+<style id="clay-2">
+html[data-theme=dark]{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+:root{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+.by,.eyebrow,.brand a,.topbar a,.cta a,.card a,#card,footer a,.info a{color:#b45309!important}
+.spk button.on b,.spk button.on span{color:#7c2d12!important}
+.wrap,.container{position:relative;z-index:2}
+/* plasticine, hand-pressed boxes */
+.card,.cta,.topbar,.panel,.audio-out,.clay-loader-card{
+  border-radius:26px 20px 30px 22px/22px 30px 20px 28px!important;
+  transform:rotate(-.25deg);
+  animation:clayMorph 9s ease-in-out infinite;
+}
+.card:nth-of-type(even){transform:rotate(.35deg);animation-delay:-3s}
+button.go,button.primary,button.sec,.chips button{
+  border-radius:18px 22px 20px 24px/22px 18px 24px 20px!important;
+}
+@keyframes clayMorph{
+  0%,100%{border-radius:26px 20px 30px 22px/22px 30px 20px 28px}
+  50%{border-radius:22px 30px 20px 28px/30px 22px 26px 20px}
+}
+/* amber waveform box */
+.wave,#wave{
+  background:linear-gradient(175deg,#f59e0b 0%,#b45309 62%,#78350f 100%)!important;
+  border:0!important;border-radius:18px!important;padding:8px;
+  box-shadow:0 10px 20px rgba(146,64,14,.22),inset 0 3px 6px rgba(254,249,195,.65),inset 0 -4px 8px rgba(69,26,3,.5)!important;
+}
+.wave-chick{display:none;width:56px;height:56px;margin:0 auto 8px}
+.wave-chick.talking{display:block}
+/* animated sky */
+.sky-decor{position:absolute;top:0;left:0;right:0;height:230px;overflow:hidden;pointer-events:none;z-index:0}
+.sky-decor svg{width:100%;height:230px;display:block}
+.sky-sun{transform-origin:1060px 58px;animation:sunSpin 30s linear infinite}
+.sky-cloud-a{animation:cloudDrift 28s linear infinite}
+.sky-cloud-b{animation:cloudDrift 38s linear infinite reverse}
+.sky-butterfly{animation:butterflyFly 19s ease-in-out infinite}
+.sky-butterfly .wing{transform-box:fill-box;transform-origin:center;animation:wingFlap .4s ease-in-out infinite alternate}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes cloudDrift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+@keyframes butterflyFly{0%{transform:translate(120px,120px)}50%{transform:translate(620px,60px)}100%{transform:translate(1060px,150px)}}
+@keyframes wingFlap{to{transform:scaleX(.35)}}
+</style>
+
 </head>
+<div class="sky-decor" aria-hidden="true">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
+  <g class="sky-sun">
+    <circle cx="1060" cy="58" r="30" fill="#fde047" opacity=".85"/>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <line x1="1060" y1="8" x2="1060" y2="20"/><line x1="1060" y1="96" x2="1060" y2="108"/>
+      <line x1="1010" y1="58" x2="1022" y2="58"/><line x1="1098" y1="58" x2="1110" y2="58"/>
+      <line x1="1025" y1="23" x2="1034" y2="32"/><line x1="1086" y1="84" x2="1095" y2="93"/>
+      <line x1="1025" y1="93" x2="1034" y2="84"/><line x1="1086" y1="32" x2="1095" y2="23"/>
+    </g>
+  </g>
+  <g class="sky-cloud-a" fill="#fffdf5" opacity=".7">
+    <ellipse cx="120" cy="52" rx="34" ry="14"/><ellipse cx="152" cy="48" rx="26" ry="17"/><ellipse cx="184" cy="54" rx="30" ry="12"/>
+  </g>
+  <g class="sky-cloud-b" fill="#fef3c7" opacity=".8">
+    <ellipse cx="520" cy="30" rx="26" ry="11"/><ellipse cx="548" cy="26" rx="20" ry="14"/><ellipse cx="572" cy="32" rx="24" ry="10"/>
+  </g>
+  <g class="sky-butterfly">
+    <ellipse class="wing" cx="0" cy="-7" rx="9" ry="6" fill="#ea580c" opacity=".85"/>
+    <ellipse class="wing" cx="0" cy="7" rx="9" ry="6" fill="#f59e0b" opacity=".85"/>
+    <rect x="-1.5" y="-9" width="3" height="18" rx="1.5" fill="#451a03"/>
+  </g>
+</svg></div>
+
 <body>
   <button id="langToggle" class="lang-toggle" title="Bahasa Melayu / English" aria-label="Bahasa Melayu / English">EN</button>
   <button id="themeToggle" class="theme-toggle" title="Toggle light / dark mode" aria-label="Toggle light / dark mode">
@@ -360,10 +426,10 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div class="row">
         <label><span data-i18n="speaker">Speaker</span>
           <select id="voice" disabled>
-            <option value="yati">Yati — female · default</option>
-            <option value="michael">Michael — male</option>
-            <option value="firdaus">Firdaus — male · early release</option>
-            <option value="nicole">Nicole — female</option>
+            <option value="yati">Yati - female</option>
+            <option value="michael">Michael - male</option>
+            <option value="firdaus">Firdaus - male</option>
+            <option value="nicole">Nicole - female</option>
           </select>
             <div class="chick-sprite row5 c3 voice-avatar" id="voiceAvatar" aria-hidden="true"></div>
         </label>
@@ -390,7 +456,9 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
-        <canvas id="wave" width="800" height="74"></canvas>
+        <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
+    
+<canvas id="wave" width="800" height="74"></canvas>
         <div class="audio-meta">
           <span id="duration" class="muted"></span>
           <button id="downloadIcon" class="icon-btn" title="Download WAV" aria-label="Download WAV">⬇</button>
@@ -872,9 +940,9 @@ ${body}
       const w = canvas.width = canvas.clientWidth || 800;
       const h = canvas.height = 74;
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--card').trim() || '#fff';
+      ctx.fillStyle = '#b45309';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--accent').trim() || '#0f9b9b';
+      ctx.fillStyle = '#fff3c7';
       const per = Math.max(1, Math.floor(audio.length / w));
       for (let x = 0; x < w; x++) {
         let peak = 0;
@@ -1083,6 +1151,20 @@ ${body}
   function upd(){ if(sel&&av) av.className='chick-sprite row5 '+(map[sel.value]||'c3')+' voice-avatar'; }
   if(sel) sel.addEventListener('change',upd);
   upd();
+})();
+</script>
+
+<script>
+(function(){
+  var c=document.getElementById('waveChick'), n=0;
+  window.__chickTalkOn=function(){n++; if(c)c.classList.add('talking')};
+  window.__chickTalkOff=function(){n=Math.max(0,n-1); if(!n&&c)c.classList.remove('talking')};
+  var p=document.getElementById('player');
+  if(p){
+    p.addEventListener('play',function(){if(c)c.classList.add('talking')});
+    p.addEventListener('pause',function(){if(c)c.classList.remove('talking')});
+    p.addEventListener('ended',function(){if(c)c.classList.remove('talking')});
+  }
 })();
 </script>
 
