@@ -389,6 +389,18 @@ select{
 #theme,.theme-toggle{display:none!important}
 </style>
 
+<style id="clay-5">
+/* sky behind the whole page, not just the header */
+header{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+.sky-decor{position:fixed!important;inset:0!important;height:100vh!important;bottom:0!important}
+.sky-decor svg{height:230px!important}
+body{background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 38%,#fffbeb 100%)!important;background-attachment:fixed!important}
+.wrap,.container{position:relative;z-index:2}
+/* 3D clay waveform */
+.wave,#wave{box-shadow:0 12px 24px rgba(120,53,15,.28),inset 0 3px 6px rgba(254,249,195,.7),inset 0 -5px 10px rgba(69,26,3,.55)!important}
+.wave-chick{filter:drop-shadow(0 5px 7px rgba(69,26,3,.4))}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -1005,15 +1017,20 @@ ${body}
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = '#b45309';
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = '#fff3c7';
-      const per = Math.max(1, Math.floor(audio.length / w));
-      for (let x = 0; x < w; x++) {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, '#fff9c4'); grad.addColorStop(.5, '#fde047'); grad.addColorStop(1, '#ea580c');
+      ctx.fillStyle = grad;
+      ctx.shadowColor = 'rgba(253,224,71,.8)'; ctx.shadowBlur = 5;
+      const bw = 3, gap = 2, per = Math.max(1, Math.floor(audio.length / w));
+      for (let x = 0; x < w; x += bw + gap) {
         let peak = 0;
         const start = x * per;
         for (let i = 0; i < per && start + i < audio.length; i++) peak = Math.max(peak, Math.abs(audio[start + i]));
-        const bar = Math.max(1, peak * (h - 8));
-        ctx.fillRect(x, (h - bar) / 2, 1, bar);
+        const bar = Math.max(3, peak * (h - 10));
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, (h - bar) / 2, bw, bar, bw / 2); ctx.fill(); }
+        else ctx.fillRect(x, (h - bar) / 2, bw, bar);
       }
+      ctx.shadowBlur = 0;
     }
     $('generate').addEventListener('click', async () => {
       if (!modelReady) return;
