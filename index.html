@@ -696,6 +696,13 @@ footer img.footer-cat{margin-left:auto!important;margin-right:auto!important}
 </style>
 
 <style>.audio-label{font:600 15px 'Outfit',sans-serif;color:#451a03;margin:0 0 8px}</style>
+<style id="gh-fix7">
+.spk-title{margin:4px 0 8px!important;font-size:17px!important;font-weight:800!important;color:#451a03!important;font-family:'Outfit','Silkscreen',sans-serif!important}
+h2.spk-title{display:block}
+.audio-label.spk-title{display:block}
+.audio-label{color:#451a03!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
@@ -777,7 +784,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <h2 class="card-title" data-i18n="tryIt">Try It</h2>
       <div class="details-body">
       <div class="text-wrap">
-        <label><span data-i18n="text">1 &middot; Type your Text</span>
+        <h2 class="spk-title" data-i18n="text">1 &middot; Type your Text</h2>
+<label>
           <textarea id="text">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
         </label>
         <div id="loadOverlay" class="overlay" hidden>
@@ -829,7 +837,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
-        <div class="audio-label">3 &middot; Preview Audio</div>
+        <div class="audio-label spk-title">3 &middot; Preview Audio</div>
         <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
         <div class="waveform-card">
           <div class="waveform-bars" id="waveformBars"><div class="wave-playhead" id="wavePlayhead"></div></div>
