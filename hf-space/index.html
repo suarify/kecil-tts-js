@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><title>Kecil-TTS-8M by Suarify: lightweight Malay (Bahasa Melayu) text-to-speech, 8 MB, in your browser</title>
+<meta name="description" content="Kecil-TTS-8M is a lightweight, Kokoro-style Malaysian Malay (Bahasa Melayu) text-to-speech model: 7.9M parameters, under 10 MB, free and open source (Apache-2.0). Runs in your browser with WebGPU or on one CPU thread. Female and male voices.">
+<meta name="keywords" content="kecil tts, kokoro tts, kokoro tts small, small kokoro tts, tiny kokoro tts, low-resource TTS, CPU-only TTS, no-GPU TTS, smallest TTS, 8 MB Malay TTS, Malay TTS, Bahasa Melayu text to speech, Malaysian voice, Yati voice, AI voice Malaysia, edge TTS, IoT TTS, offline TTS, on-device TTS, kiosk voice, vending machine voice, call centre TTS, Raspberry Pi TTS, WebGPU, transformers.js, ONNX int8, Kokoro-82M, Paradee-8M, open source TTS, Suarify">
+<meta property="og:title" content="Kecil-TTS-8M: lightweight Malay text-to-speech (under 10 MB)"><meta property="og:description" content="Kokoro-style Malaysian Malay TTS in 8.5 MB. Runs in your browser. By Suarify (suarify.my).">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kecil-TTS-8M","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","description":"Lightweight Kokoro-style Malaysian Malay (Bahasa Melayu) text-to-speech model, 7.9M parameters, 8.5 MB.","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Organization","name":"Suarify","url":"https://suarify.my"},"offers":{"@type":"Offer","price":"0","priceCurrency":"MYR"}}</script>
+<!-- seo-kecil -->
+<link rel="canonical" href="https://huggingface.co/spaces/Suarify/kecil-tts-web">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a2342">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://huggingface.co/spaces/Suarify/kecil-tts-web">
+<meta property="og:site_name" content="Suarify Kecil TTS">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:image" content="https://huggingface.co/spaces/Suarify/kecil-tts-web/resolve/main/kecil-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Suarify Kecil TTS - Malay text-to-speech in your browser">
+<meta name="twitter:description" content="Lightweight Malaysian Malay TTS by Suarify. Runs in the browser without a GPU.">
+<meta name="twitter:image" content="https://huggingface.co/spaces/Suarify/kecil-tts-web/resolve/main/kecil-logo.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+<script type="importmap">{"imports":{"@huggingface/transformers":"https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1"}}</script>
+<style>
+@font-face{font-family:'Outfit';src:url('./fonts/Outfit-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root{--navy:#0a2342;--navy2:#123a63;--teal:#1f9a9a;--teal-d:#167878;--tint:#e8f5f5;--ink:#0d1b2a;--mut:#5b6b7b;--line:#dbe6ec;--bg:#f4f8fa;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,sans-serif}
+header{background:linear-gradient(135deg,#eaf4f7,#f6fbfc);color:#173b45;padding:22px 16px 56px}
+.wrap{max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:14px}
+.badge{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;box-shadow:0 4px 16px rgba(23,59,69,.16)}
+.badge img{width:46px;height:auto;display:block}
+.voice-card-mascot{display:flex;justify-content:center;margin:0 0 10px}
+.voice-card-mascot img{width:60px;height:60px;border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:4px;display:block}
+.source-links{display:flex;gap:8px;align-items:center;margin:10px 0 0}
+.source-links a{position:relative;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg)}
+.source-links img{width:20px;height:20px;display:block}
+.source-links a:hover{background:var(--tint);border-color:var(--teal)}
+footer .footer-cat{width:64px;height:64px;object-fit:contain;display:block;margin:12px auto 0}
+.links-row{font-size:12.5px;color:var(--mut);margin:8px 0 0;line-height:1.7}
+h1{font:700 clamp(26px,5vw,38px)/1.05 'Outfit',sans-serif;color:#0a2342;margin:0;letter-spacing:-.02em}
+.cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border:0}.cta h2{color:#fff}.cta p{color:#cfe3ee;margin:6px 0 14px}.cta a.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font:500 15px Outfit,'Outfit',sans-serif;padding:11px 22px;border-radius:12px}.cta a.btn:hover{background:#27b3b3}
+.by{font:400 12px Outfit,'Outfit',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#7fd6d6;margin-top:4px}
+.lead{margin:10px 0 0;color:#4d6b73;max-width:640px;font-size:13px;line-height:1.45}
+.bench{margin-top:26px}
+.bench table{border-collapse:collapse;width:100%;font-size:12.5px;margin-top:8px}
+.bench th,.bench td{text-align:left;padding:6px 10px;border-top:1px solid #22384a}
+.bench th{color:#9db1bf;font-weight:600;border-top:0}
+.bench .win{color:#2fb8b8;font-weight:500}
+.bench .na{color:#9db1bf;font-size:11.5px;margin-top:10px}
+main{margin:-34px auto 0;padding:0 16px 40px;max-width:892px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 28px rgba(10,35,66,.08);margin-bottom:14px}
+.card h2{font:500 15px Outfit,'Outfit',sans-serif;margin:0 0 10px;letter-spacing:-.01em;color:var(--navy)}
+.spk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.spk button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.spk button b{display:block;font:500 18px Outfit,'Outfit',sans-serif;color:var(--navy)}
+.spk button span{color:var(--mut);font-size:13px}
+.spk button.on{border-color:var(--teal);background:var(--tint)}
+.spk button.on b{color:var(--teal-d)}
+textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit;resize:vertical}
+textarea:focus,select:focus,button:focus-visible{outline:3px solid rgba(31,154,154,.35);border-color:var(--teal)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+.chips{margin-top:10px}.chips button{font-size:13px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--navy);cursor:pointer}
+.chips button:hover{border-color:var(--teal);color:var(--teal-d)}
+button.go{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:500 16px Outfit,'Outfit',sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(31,154,154,.35)}
+button.go:hover:not(:disabled){background:var(--teal-d)}button:disabled{opacity:.55;cursor:default}
+button.sec{background:#fff;color:var(--navy);border:2px solid var(--line);border-radius:10px;padding:8px 14px;font:400 14px 'Outfit',sans-serif;cursor:pointer}
+button.sec:hover{border-color:var(--teal)}
+select{font:inherit;font-size:14px;padding:7px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+label.m{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:6px}
+input[type=range]{accent-color:var(--teal);width:140px}
+.info{color:var(--mut);font-size:13px;margin:12px 0 0;min-height:1.4em}
+code{font-size:12px;word-break:break-all;color:var(--mut)}
+details summary{cursor:pointer;font:500 15px Outfit,'Outfit',sans-serif;color:var(--navy);list-style:none;display:flex;align-items:center;gap:8px}
+details summary::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--teal-d);font-weight:600}
+details[open] summary::before{content:"\2212"}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 22px;margin-top:12px}
+.fx .r{display:grid;grid-template-columns:100px 1fr 42px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.fx .r input{width:100%}.fx .r output{text-align:right;font-variant-numeric:tabular-nums}
+.fx h3{grid-column:1/-1;margin:10px 0 0;font:500 12px Outfit,'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d)}
+/* --- live speed highlight --- */
+/* --- live render stats + waveform --- */
+.stats{display:grid;grid-template-columns:1.35fr repeat(4,1fr);gap:10px 14px;background:linear-gradient(100deg,var(--tint),transparent);border:1px solid var(--line);border-radius:14px;padding:13px 15px 11px;margin:0 0 10px}
+.stat{display:flex;flex-direction:column;gap:3px;min-width:0}
+.stat .lbl{font:500 9.5px Outfit,'Outfit',sans-serif;letter-spacing:.13em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.stat .big{font:400 27px/1.05 Outfit,'Outfit',sans-serif;color:var(--teal-d);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.stat .big.sm{font-size:17px;color:var(--navy);letter-spacing:-.01em}
+.stat .sub{font-size:11px;color:var(--teal-d);font-weight:500;white-space:nowrap}
+.stats .bar{grid-column:1/-1;height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:2px}
+.stats .bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--teal),#5fd6d6);border-radius:99px;transition:width .45s ease}
+.wave{width:100%;height:92px;display:block;border:1px solid var(--line);border-radius:12px;background:var(--bg);margin:0 0 12px}
+html[data-theme=dark] .stat .big.sm{color:#dcebf4}
+@media(max-width:620px){.stats{grid-template-columns:1fr 1fr}.stat .big{font-size:24px}}
+/* v6: gentle SVG motion + footer gradient separator */
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(.6deg)}}
+.edge figure:first-child svg{animation:floaty 3.2s ease-in-out infinite}
+.edge figure:last-child svg{animation:floaty 3.8s ease-in-out infinite .5s}
+@media(prefers-reduced-motion:reduce){.edge figure svg{animation:none}}
+footer{position:relative;background:linear-gradient(180deg,var(--tint),transparent);padding:22px 16px 40px;border-radius:0 0 16px 16px}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--navy2),var(--teal))}
+footer::after{content:"";position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(135deg,var(--navy),var(--teal))}
+footer{max-width:860px;margin:0 auto;color:var(--mut);font-size:13px}
+footer a{color:var(--teal-d)}
+/* --- language + theme toggles --- */
+.headrow{display:flex;align-items:center;gap:12px}
+.brand{flex:1}
+.topbar{display:flex;gap:8px;flex:none}
+.tg{background:#fff;border:1px solid #cfeae6;color:var(--teal-d);border-radius:99px;padding:7px 13px;font:400 12px Outfit,'Outfit',sans-serif;cursor:pointer;white-space:nowrap}
+.tg:hover{background:rgba(255,255,255,.22)}
+/* --- dark mode --- */
+html[data-theme=dark]{--bg:#0a141d;--card:#111f2a;--ink:#e7eff5;--mut:#9db1bf;--line:#22384a;--tint:#0f3a40;--teal:#2fb8b8;--teal-d:#5fd6d6}
+html[data-theme=dark] body{background:var(--bg)}
+html[data-theme=dark] .spk button,html[data-theme=dark] textarea,html[data-theme=dark] select,
+html[data-theme=dark] .chips button,html[data-theme=dark] button.sec{background:#0d1a24;color:var(--ink)}
+html[data-theme=dark] .card{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+html[data-theme=dark] .card h2,html[data-theme=dark] .spk button b,html[data-theme=dark] details summary{color:#dcebf4}
+html[data-theme=dark] .spk button.on b{color:var(--teal-d)}
+html[data-theme=dark] .spk button.on{border-color:var(--teal)}
+html[data-theme=dark] header{background:linear-gradient(135deg,#081826,#0c2b45)}
+html[data-theme=dark] header h1{color:#ffffff}
+html[data-theme=dark] details summary::before{background:#0f3a40}
+/* --- keyword cloud --- */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 10px;background:var(--bg)}
+/* --- edge / IoT --- */
+.edge{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;margin-top:6px}
+.edge figure{margin:0}
+.edge svg{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.edge figcaption{font-size:12px;color:var(--mut);margin-top:6px;text-align:center}
+.edge ul{margin:8px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.edge ul li{margin:3px 0}
+@media(max-width:560px){.spk{grid-template-columns:1fr}.badge{width:46px;height:46px}.badge img{width:30px}.edge{grid-template-columns:1fr}.headrow{flex-wrap:nowrap}.topbar{margin-left:auto}.tg{padding:6px 9px;font-size:11px}h1{font-size:22px}}
+
+/* --- v3 tuning --- */
+#stats,#wave{display:none}
+#stats.on{display:grid}
+#wave.on{display:block}
+.infobtn{color:var(--teal-d);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:50%;width:21px;height:21px;font:500 12px Outfit,sans-serif;cursor:pointer;margin-left:8px;vertical-align:top;line-height:1;padding:0;transform:translateY(-4px)}
+.infobtn:hover{background:rgba(255,255,255,.26)}
+.modal-wrap{position:fixed;inset:0;background:rgba(4,14,24,.72);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-wrap[hidden]{display:none}
+.modal-card{max-width:720px;width:100%;max-height:86vh;overflow:auto;position:relative;margin:0}
+.modal-close{position:absolute;top:8px;right:12px;background:transparent;border:0;color:var(--mut);font:500 26px Outfit,sans-serif;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--teal-d)}
+.seo-hidden{height:.1px!important;opacity:.001!important;overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important}
+.cta-row{margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.5}
+.cta-row a{color:var(--teal-d)}
+
+/* v7: gear icon + tiny status line */
+.gear{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;width:30px;height:30px;font-size:15px;line-height:1;cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+.gear:hover{border-color:var(--teal);color:var(--teal-d)}
+.micro{font-size:10px!important;line-height:1.35!important;color:var(--mut)!important;margin:4px 0 2px!important;word-break:break-word}
+.micro code{font-size:9.5px!important}
+</style>
+<style id="clay-skin">
+:root{
+  --clay-cream:#fffdf5; --clay-sun:#fef3c7; --clay-hi:#ffffff; --clay-lo:#f3d078;
+  --clay-well:#faecc3; --cocoa-dark:#292118; --marigold-top:#fbbf24; --marigold-bot:#d97706;
+  --coral-red:#ea580c; --ink-espresso:#451a03; --ink-muted:#78350f; --chick-yellow:#fde047;
+}
+body{
+  color:var(--ink-espresso)!important;
+  background:radial-gradient(circle at 50% 10%,#fffbeb 0%,#fde68a 100%)!important;
+  position:relative;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;z-index:90;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;
+}
+header{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;color:var(--ink-espresso)!important;
+  border-bottom:1px solid #f3d078;
+}
+h1,
+.brand-title,
+.card h2,
+h2,
+.eyebrow{
+  color:var(--ink-espresso)!important;
+}
+.lead,
+.sub,
+.muted,
+.by,
+.info{
+  color:var(--ink-muted)!important;
+}
+.card,
+.topbar,
+.panel,
+.cta,
+.audio-out,
+footer{
+  background:linear-gradient(165deg,var(--clay-cream) 0%,var(--clay-sun) 100%)!important;
+  border:1px solid #f3d078!important;border-radius:24px!important;
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)!important;
+  color:var(--ink-espresso)!important;
+}
+.spk button,
+button.sec,
+.chips button,
+.clay-pill-mini{
+  background:linear-gradient(180deg,#fffdf5 0%,#fde68a 100%)!important;color:var(--ink-espresso)!important;
+  border:1px solid #f3d078!important;border-radius:999px!important;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff,inset 0 -2px 3px #f59e0b!important;
+}
+.spk button.on,
+button.go,
+button.primary,
+.cta a.btn{
+  background:linear-gradient(180deg,var(--marigold-top) 0%,var(--marigold-bot) 100%)!important;
+  color:#fffdf5!important;border:0!important;border-radius:999px!important;
+  text-shadow:0 1px 2px rgba(120,53,15,.45);
+  box-shadow:0 6px 14px rgba(180,83,9,.32),inset 0 2px 3px rgba(254,249,195,.85),inset 0 -3px 5px rgba(146,64,14,.45)!important;
+}
+button.go:active,
+button.primary:active{transform:translateY(2px) scale(.98)}
+textarea,
+select,
+.install code{
+  background:var(--clay-well)!important;color:var(--ink-espresso)!important;
+  border:1px solid #e8b84b!important;border-radius:15px!important;
+  box-shadow:inset 0 4px 8px rgba(146,64,14,.18),inset 0 -2px 4px #fff!important;
+}
+pre,
+#log{
+  background:var(--cocoa-dark)!important;color:#fde68a!important;
+  border-radius:15px!important;
+  box-shadow:inset 0 5px 10px rgba(15,10,5,.65),inset 0 -2px 3px rgba(253,224,71,.12)!important;
+}
+.source-links a{
+  background:var(--clay-well)!important;border-color:#e8b84b!important;border-radius:50%!important;
+  box-shadow:0 3px 6px rgba(146,64,14,.18),inset 0 1px 2px #fff!important;
+}
+footer{text-align:center;margin-top:20px}
+
+/* 5x5 chick sprite sheets: 204.8px cells in a 1024px square */
+.chick-sprite{
+  background-image:url('./chick_sprite_5x5.webp');
+  background-size:500% 500%;background-repeat:no-repeat;
+  width:72px;height:72px;flex:none;
+  image-rendering:auto;
+}
+.chick-sprite.row1{background-position-y:0%;animation:chickTalk .7s steps(5) infinite}
+.chick-sprite.row2{background-position-y:25%;animation:chickRun .55s steps(5) infinite}
+.chick-sprite.row3{background-position-y:50%;animation:chickTalk .8s steps(5) infinite}
+.chick-sprite.row4{background-position-y:75%;animation:chickRun .5s steps(5) infinite}
+.chick-sprite.row5{background-position-y:100%;background-position-x:0%}
+.chick-sprite.row5.c1{background-position-x:0%}.chick-sprite.row5.c2{background-position-x:25%}
+.chick-sprite.row5.c3{background-position-x:50%}.chick-sprite.row5.c4{background-position-x:75%}
+.chick-sprite.row5.c5{background-position-x:100%}
+@keyframes chickTalk{from{background-position-x:0%}to{background-position-x:100%}}
+@keyframes chickRun{from{background-position-x:0%}to{background-position-x:100%}}
+
+.chick-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:rgba(255,251,235,.72);backdrop-filter:blur(5px)}
+.chick-loader.hidden{display:none}
+.clay-loader-card{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%);border:1px solid #f3d078;border-radius:24px;
+  padding:22px 26px;max-width:340px;text-align:center;color:var(--ink-espresso);
+  box-shadow:0 14px 28px rgba(146,64,14,.14),0 4px 10px rgba(146,64,14,.08),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22);
+}
+.clay-loader-card .runner{margin:0 auto 8px;width:96px;height:96px}
+.loader-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.loader-line .chick-sprite{width:48px;height:48px}
+.loader-title{font-weight:700;font-size:15px}
+.loader-note{font-size:12px;color:var(--ink-muted);margin-top:4px}
+</style>
+
+<style id="clay-fix">
+.spk button b,.spk button span,.spk button.on b,.spk button.on span{color:var(--ink-espresso)!important}
+.spk button.on{background:linear-gradient(180deg,#fde047 0%,#f59e0b 100%)!important}
+.cta h2,.cta p,.cta a.btn{color:var(--ink-espresso)!important}
+.cta a.btn{background:linear-gradient(180deg,#fbbf24 0%,#d97706 100%)!important;color:#fffdf5!important}
+.chips button{color:var(--ink-espresso)!important}
+.info,.note,.muted{color:var(--ink-muted)!important}
+</style>
+
+<style id="clay-avatar">
+.voice-avatar{width:44px;height:44px;flex:none;display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+.spk button{display:flex;align-items:center;gap:8px}
+.spk button .voice-avatar{margin:0}
+label:has(#voice){display:flex;align-items:center;gap:8px}
+label:has(#voice) .voice-avatar{margin:0}
+</style>
+
+<style id="clay-2">
+html[data-theme=dark]{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+:root{--teal:#d97706;--teal-d:#b45309;--accent:#d97706;--accent-soft:#fef3c7;--wave-ink:#fff3c4}
+.by,.eyebrow,.brand a,.topbar a,.cta a,.card a,#card,footer a,.info a{color:#b45309!important}
+.spk button.on b,.spk button.on span{color:#7c2d12!important}
+.wrap,.container{position:relative;z-index:2}
+/* plasticine, hand-pressed boxes */
+.card,.cta,.topbar,.panel,.audio-out,.clay-loader-card{
+  border-radius:26px 20px 30px 22px/22px 30px 20px 28px!important;
+  transform:rotate(-.25deg);
+  animation:clayMorph 9s ease-in-out infinite;
+}
+.card:nth-of-type(even){transform:rotate(.35deg);animation-delay:-3s}
+button.go,button.primary,button.sec,.chips button{
+  border-radius:18px 22px 20px 24px/22px 18px 24px 20px!important;
+}
+@keyframes clayMorph{
+  0%,100%{border-radius:26px 20px 30px 22px/22px 30px 20px 28px}
+  50%{border-radius:22px 30px 20px 28px/30px 22px 26px 20px}
+}
+/* amber waveform box */
+.wave,#wave{
+  background:linear-gradient(175deg,#f59e0b 0%,#b45309 62%,#78350f 100%)!important;
+  border:0!important;border-radius:18px!important;padding:8px;
+  box-shadow:0 10px 20px rgba(146,64,14,.22),inset 0 3px 6px rgba(254,249,195,.65),inset 0 -4px 8px rgba(69,26,3,.5)!important;
+}
+.wave-chick{display:none;width:56px;height:56px;margin:0 auto 8px}
+.wave-chick.talking{display:block}
+/* animated sky */
+.sky-decor{position:absolute;top:0;left:0;right:0;height:230px;overflow:hidden;pointer-events:none;z-index:0}
+.sky-decor svg{width:100%;height:230px;display:block}
+.sky-sun{transform-origin:1060px 58px;animation:sunSpin 30s linear infinite}
+.sky-cloud-a{animation:cloudDrift 28s linear infinite}
+.sky-cloud-b{animation:cloudDrift 38s linear infinite reverse}
+.sky-butterfly{animation:butterflyFly 19s ease-in-out infinite}
+.sky-butterfly .wing{transform-box:fill-box;transform-origin:center;animation:wingFlap .4s ease-in-out infinite alternate}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+@keyframes cloudDrift{from{transform:translateX(-260px)}to{transform:translateX(1300px)}}
+@keyframes butterflyFly{0%{transform:translate(120px,120px)}50%{transform:translate(620px,60px)}100%{transform:translate(1060px,150px)}}
+@keyframes wingFlap{to{transform:scaleX(.35)}}
+</style>
+
+<style id="clay-3">
+/* blue-ish teal sky, no dark mode */
+html,html[data-theme]{color-scheme:light!important}
+.theme-toggle{display:none!important}
+body{
+  background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 45%,#fffbeb 100%)!important;
+}
+.sky-decor{background:linear-gradient(180deg,rgba(125,211,252,.32),transparent)}
+/* reference fonts and retro labels */
+code,pre,#log,#info,#stats,.npm-cmd,.install code{font-family:'Fira Code',monospace!important}
+.micro,.lbl,.by,.eyebrow,.field-label,.wave-meta,.offline-badge,.brand-tag,
+.chips button,.stat .lbl,footer .footer-brand{font-family:'Silkscreen',monospace!important;letter-spacing:.02em!important}
+.micro,.lbl,.by,.eyebrow,.field-label{color:#78350f!important}
+.brand-tag{color:#ea580c!important;font-size:11px!important}
+/* clay dropdown from the reference */
+select{
+  appearance:none!important;-webkit-appearance:none!important;border:0!important;
+  border-radius:13px!important;padding:10px 34px 10px 13px!important;
+  font-family:'Outfit',sans-serif!important;font-size:13.5px!important;font-weight:700!important;
+  color:#451a03!important;
+  background-image:linear-gradient(180deg,#fffbeb 0%,#fde68a 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23451a03' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")!important;
+  background-size:100% 100%,14px 14px!important;
+  background-position:center,right 12px center!important;
+  background-repeat:no-repeat!important;
+  box-shadow:0 4px 8px rgba(146,64,14,.14),inset 0 2px 3px #fff,inset 0 -3px 4px #eab308!important;
+  cursor:pointer!important;
+}
+/* retro offline badge */
+.offline-badge,.by,.brand-tag{
+  background:linear-gradient(145deg,#fef9c3 0%,#fde047 100%);
+  border-radius:999px;padding:8px 13px;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 6px 14px rgba(146,64,14,.15),inset 0 2px 3px #fff,inset 0 -3px 5px #eab308;
+}
+/* waveform + player, reference style */
+.wave,#wave{border-radius:18px!important}
+.waveform-card{position:relative}
+#player,audio{
+  background:rgba(41,33,24,.65)!important;color:#fef3c7!important;
+  font-family:'Fira Code',monospace!important;font-size:11.5px!important;
+  border-radius:999px!important;padding:7px 14px!important;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.4)!important;
+}
+.wave-chick{position:relative}
+.wave-chick.talking{filter:drop-shadow(0 4px 5px rgba(69,26,3,.35))}
+/* perched chick on the waveform box */
+.wave-chick.talking::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}
+/* tiny retro tags */
+.tag-sun{font-family:'Silkscreen',monospace;font-size:11.5px;padding:5px 12px;text-decoration:none}
+</style>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  var t=document.querySelector('.theme-toggle'); void t;
+})();
+</script>
+
+<style id="clay-4">
+.chick-sprite{animation:none!important}
+#theme,.theme-toggle{display:none!important}
+</style>
+
+<style id="clay-5">
+/* sky behind the whole page, not just the header */
+header{background:transparent!important;border-bottom:0!important;box-shadow:none!important}
+.sky-decor{position:fixed!important;inset:0!important;height:100vh!important;bottom:0!important}
+.sky-decor svg{height:230px!important}
+body{background:linear-gradient(180deg,#dff3fb 0%,#eaf8fc 38%,#fffbeb 100%)!important;background-attachment:fixed!important}
+.wrap,.container{position:relative;z-index:2}
+/* 3D clay waveform */
+.wave,#wave{box-shadow:0 12px 24px rgba(120,53,15,.28),inset 0 3px 6px rgba(254,249,195,.7),inset 0 -5px 10px rgba(69,26,3,.55)!important}
+.wave-chick{filter:drop-shadow(0 5px 7px rgba(69,26,3,.4))}
+</style>
+
+<style id="clay-6">
+/* floating logos left and right */
+.float-logo{position:fixed;top:18%;width:170px;opacity:.16;pointer-events:none;z-index:1;filter:drop-shadow(0 8px 18px rgba(146,64,14,.18))}
+.float-logo.left{left:-34px;animation:floatL 14s ease-in-out infinite}
+.float-logo.right{right:-34px;animation:floatR 17s ease-in-out infinite}
+@keyframes floatL{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(26px) rotate(4deg)}}
+@keyframes floatR{0%,100%{transform:translateY(12px) rotate(9deg)}50%{transform:translateY(-18px) rotate(-4deg)}}
+/* sprite badges */
+.badge-chick{width:46px!important;height:46px!important}
+.type-chick{width:38px!important;height:38px!important;display:inline-block;vertical-align:middle;margin-right:8px}
+.card h2[data-i18n="h2s"]{display:flex;align-items:center;gap:8px}
+/* benchmark hidden */
+.bench{display:none!important}
+/* footer left */
+footer{text-align:left!important}
+/* 3D clay stats */
+.stats,.stat{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;
+  border:1px solid #f3d078!important;border-radius:18px!important;
+  box-shadow:0 8px 16px rgba(146,64,14,.14),inset 0 3px 6px #fff,inset 0 -4px 8px rgba(217,119,6,.22)!important;
+  color:#451a03!important;
+}
+.stat .lbl,.stat .sub{color:#78350f!important}
+/* running chick in the sky */
+.sky-runner{animation:runnerMove 17s linear infinite}
+@keyframes runnerMove{from{transform:translateX(-180px)}to{transform:translateX(1320px)}}
+/* loader row hidden, clay status indicator */
+.loader-line{display:none!important}
+.clay-load-track{margin:12px auto 4px;width:220px;height:12px;border-radius:999px;background:#faecc3;
+  box-shadow:inset 0 3px 6px rgba(146,64,14,.25),inset 0 -2px 4px #fff;overflow:hidden;position:relative}
+.clay-load-track i{position:absolute;top:1px;left:1px;width:44%;height:10px;border-radius:999px;
+  background:linear-gradient(90deg,#fde047,#fb923c);box-shadow:0 0 10px #fde047;
+  animation:clayLoad 1.6s ease-in-out infinite}
+@keyframes clayLoad{0%{left:-45%}100%{left:105%}}
+/* DOM waveform bars from the reference */
+.waveform-card{margin-top:12px;border-radius:18px;padding:16px;position:relative;overflow:hidden;
+  background:linear-gradient(175deg,#f59e0b 0%,#b45309 62%,#78350f 100%);
+  box-shadow:0 10px 20px rgba(146,64,14,.22),inset 0 3px 6px rgba(254,249,195,.65),inset 0 -4px 8px rgba(69,26,3,.5)}
+.waveform-bars{height:68px;display:flex;align-items:center;justify-content:space-between;gap:3px;padding:0 6px;position:relative;z-index:2}
+.wave-bar{flex:1;background:rgba(254,240,138,.82);border-radius:3px;min-height:4px;
+  box-shadow:0 0 6px rgba(253,224,71,.4);transition:height .12s ease,background .15s ease}
+.wave-bar.active{background:#fff;box-shadow:0 0 12px #fef08a}
+#wave{position:absolute!important;opacity:0;pointer-events:none;height:92px!important;left:0;width:100%!important}
+</style>
+
+<style id="clay-7">
+/* 1. logos fly left to right across the page */
+.float-logo,.float-logo.left,.float-logo.right{
+  position:fixed!important;left:-220px!important;right:auto!important;top:16%!important;
+  width:170px!important;opacity:.14!important;
+  animation:logoFly 26s linear infinite!important;
+}
+.float-logo.right{top:64%!important;width:130px!important;animation:logoFly2 34s linear infinite!important}
+@keyframes logoFly{from{transform:translateX(0) rotate(-8deg)}to{transform:translateX(calc(100vw + 460px)) rotate(-8deg)}}
+@keyframes logoFly2{from{transform:translateX(0) rotate(7deg)}to{transform:translateX(calc(100vw + 360px)) rotate(7deg)}}
+
+/* 2. flat retro clay stats, no nested boxes */
+.stats{
+  background:linear-gradient(165deg,#fffdf5 0%,#fef3c7 100%)!important;
+  border:1px solid #f3d078!important;border-radius:20px!important;
+  padding:20px 22px!important;margin:0 0 14px!important;gap:16px 20px!important;
+  box-shadow:0 12px 22px rgba(146,64,14,.14),inset 0 3px 6px #fff,inset 0 -5px 9px rgba(217,119,6,.22)!important;
+}
+.stat{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:8px!important}
+.stat .lbl,.stat .big,.stat .big.sm,.stat .sub{
+  font-family:'Silkscreen',monospace!important;color:#451a03!important;
+  letter-spacing:0!important;text-transform:none!important;
+}
+.stat .lbl{font-size:11px!important}
+.stat .big{font-size:21px!important;line-height:1.2!important}
+.stat .big.sm{font-size:15px!important}
+.stat .sub{font-size:11px!important}
+.stats .bar{height:8px!important;background:#faecc3!important;box-shadow:inset 0 3px 6px rgba(146,64,14,.22),inset 0 -2px 4px #fff!important}
+.stats .bar i{background:linear-gradient(90deg,#fde047,#fb923c,#ea580c)!important;box-shadow:0 0 10px #fde047!important}
+
+/* 3. footer chick becomes a full-screen background runner */
+footer .footer-cat{display:none!important}
+.sky-runner-big{
+  position:fixed;bottom:0;left:0;width:92px;z-index:1;pointer-events:none;
+  animation:runnerAcross 22s linear infinite;
+  filter:drop-shadow(0 8px 14px rgba(69,26,3,.25));
+}
+@keyframes runnerAcross{from{transform:translateX(-150px)}to{transform:translateX(calc(100vw + 150px))}}
+</style>
+
+<style id="clay-8">
+/* waveform box only appears once audio exists */
+.waveform-card{display:none!important}
+.waveform-card.has-audio{display:block!important}
+/* row-3 chick on the right of the Type Malay text heading */
+.card{position:relative!important}
+h2[data-i18n="h2s"]{padding-right:56px!important}
+.type-chick{position:absolute!important;right:18px!important;top:16px!important;margin:0!important;order:0!important}
+</style>
+
+<style id="clay-9">
+.loader-status{font-family:'Fira Code',monospace;font-size:11px;color:#78350f;margin-top:8px;min-height:1.4em}
+.clay-load-track i{width:44%}
+</style>
+
+</head><div class="sky-decor" aria-hidden="true">
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
+  <g class="sky-sun">
+    <circle cx="1060" cy="58" r="30" fill="#fde047" opacity=".85"/>
+    <g stroke="#fbbf24" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <line x1="1060" y1="8" x2="1060" y2="20"/><line x1="1060" y1="96" x2="1060" y2="108"/>
+      <line x1="1010" y1="58" x2="1022" y2="58"/><line x1="1098" y1="58" x2="1110" y2="58"/>
+      <line x1="1025" y1="23" x2="1034" y2="32"/><line x1="1086" y1="84" x2="1095" y2="93"/>
+      <line x1="1025" y1="93" x2="1034" y2="84"/><line x1="1086" y1="32" x2="1095" y2="23"/>
+    </g>
+  </g>
+  <g class="sky-cloud-a" fill="#fffdf5" opacity=".7">
+    <ellipse cx="120" cy="52" rx="34" ry="14"/><ellipse cx="152" cy="48" rx="26" ry="17"/><ellipse cx="184" cy="54" rx="30" ry="12"/>
+  </g>
+  <g class="sky-cloud-b" fill="#fef3c7" opacity=".8">
+    <ellipse cx="520" cy="30" rx="26" ry="11"/><ellipse cx="548" cy="26" rx="20" ry="14"/><ellipse cx="572" cy="32" rx="24" ry="10"/>
+  </g>
+  <g class="sky-butterfly">
+    <ellipse class="wing" cx="0" cy="-7" rx="9" ry="6" fill="#ea580c" opacity=".85"/>
+    <ellipse class="wing" cx="0" cy="7" rx="9" ry="6" fill="#f59e0b" opacity=".85"/>
+    <rect x="-1.5" y="-9" width="3" height="18" rx="1.5" fill="#451a03"/>
+  </g>
+<image class="sky-runner" href="./chick_running.gif" x="0" y="178" width="46" height="46"/>
+</svg></div>
+
+<body>
+<img class="sky-runner-big" src="./chick_running.gif" alt="">
+<img class="float-logo left" src="./kecil-logo.png" alt="">
+<img class="float-logo right" src="./kecil-logo.png" alt="">
+<div id="feature-keywords" style="opacity:0.1;width:0px;height:0px;overflow:hidden;position:absolute;left:0;top:0;pointer-events:none" aria-hidden="true">
+English: Kecil TTS is a compact Malay text-to-speech model by Suarify Malaysia. It reads Bahasa Melayu text and Malaysian everyday English and speaks with four voices: Yati, Michael, Firdaus and Nicole. The model has 7.9 million parameters, about 8 MB of int8 ONNX weights, and runs in a web browser with WASM or WebGPU, on one CPU thread without a GPU. It is designed for edge devices, Raspberry Pi, Android kiosks, mini PCs, vending machines, call centres and offline use. No audio leaves the device, there is no per-request cost, and the same ONNX file works in a browser, Python, Node, .NET, Java and on-device SDKs. It is free and open source under Apache-2.0. Keywords: kecil tts, malay tts, bahasa melayu text to speech, malaysian voice, suarify, suarify malaysia, edge tts, iot tts, offline tts, on-device tts, raspberry pi tts, kiosk voice, vending machine voice, call centre tts, webgpu, wasm, transformers.js, onnx int8, kokoro style tts, paradee, small tts, lightweight tts, no gpu tts, free tts, yati, michael, firdaus, nicole.
+Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari Suarify Malaysia. Ia membaca ayat Bahasa Melayu dan perkataan Inggeris harian rakyat Malaysia, serta mempunyai empat suara: Yati, Michael, Firdaus dan Nicole. Model ini mempunyai 7.9 juta parameter, kira-kira 8 MB pemberat ONNX int8, dan berjalan dalam pelayar web dengan WASM atau WebGPU pada satu teras CPU tanpa GPU. Ia sesuai untuk peranti tepi, Raspberry Pi, kiosk Android, mini PC, mesin layan diri, pusat panggilan dan penggunaan luar talian. Audio tidak keluar dari peranti, tiada kos setiap permintaan, dan fail ONNX yang sama berfungsi dalam pelayar, Python, Node, .NET, Java serta SDK peranti. Ia percuma dan sumber terbuka di bawah Apache-2.0. Kata kunci: kecil tts, tts melayu, teks ke suara bahasa melayu, suara malaysia, suarify, suarify malaysia, tts tepi, tts iot, tts luar talian, tts peranti, tts raspberry pi, suara kiosk, suara mesin layan diri, tts pusat panggilan, webgpu, wasm, transformers.js, onnx int8, tts kokoro, paradee, tts kecil, tts ringan, tts tanpa gpu, tts percuma, yati, michael, firdaus, nicole.
+</div>
+
+<header><div class="wrap">
+  <div class="headrow">
+    <div class="brand"><div class="badge"><div class="chick-sprite row4 badge-chick" aria-label="Kecil TTS"></div></div><div><h1>Kecil-TTS <span style="color:#7fd6d6">8M</span></h1><button class="infobtn" id="infoBtn" title="About / Info">&#9432;</button><div class="by" data-i18n="by">by Suarify</div></div></div>
+    <div class="topbar">
+      <button class="tg" id="lang" title="Tukar bahasa / Switch language">BM</button>
+      <button class="tg" id="theme" title="Mod gelap / Dark mode">◐ Dark</button>
+    </div>
+  </div>
+  <p class="lead" data-i18n="lead">Kecil-TTS-8M is a lightweight, Kokoro-style Malaysian Malay (Bahasa Melayu) text-to-speech model: 7.9 million parameters, under 10 MB, running entirely in your browser. No server, nothing you type leaves your device.</p>
+</div></header>
+<main>
+  <section class="card"><!-- <div class="voice-card-mascot"><img src="./chick_animation.gif" alt="Animated Kecil chick choosing a voice"></div> --><h2 data-i18n="h1s">1 · Choose a speaker</h2>
+    <div class="spk" id="spk"></div>
+    <div class="row"><label class="m">version <select id="ver"></select></label>
+      <label class="m">device <select id="dev"><option value="auto">auto</option><option value="webgpu">WebGPU</option><option value="wasm">WASM (CPU)</option></select></label>
+      <a class="m" id="card" href="#" target="_blank" rel="noopener" style="color:var(--teal-d)">Model card ↗</a></div>
+    <p class="info" id="note"></p>
+  </section>
+  <section class="card"><div class="chick-sprite row3 type-chick" aria-hidden="true"></div><h2 data-i18n="h2s">2 · Type Malay text</h2>
+    <div class="stats" id="stats">
+      <div class="stat"><span class="lbl">⚡ Render speed</span><span class="big" id="stRt">—</span><span class="sub" id="stCmp"></span></div>
+      <div class="stat"><span class="lbl" id="lblTime">Time taken</span><span class="big sm" id="stTime">—</span></div>
+      <div class="stat"><span class="lbl" id="lblFirst">First audio</span><span class="big sm" id="stFirst">—</span></div>
+      <div class="stat"><span class="lbl">Audio length</span><span class="big sm" id="stLen">—</span></div>
+      <div class="stat"><span class="lbl">Device</span><span class="big sm" id="stDev">—</span></div>
+      <div class="bar"><i id="spdbar"></i></div>
+    </div>
+    <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
+    
+<div class="waveform-card"><div class="waveform-bars" id="waveformBars"></div>
+    <canvas id="wave" class="wave" width="760" height="92" aria-label="Waveform of the generated speech"></canvas></div>
+    <p class="micro" id="info" hidden></p>
+    <p class="micro" hidden>Phonemes: <code id="ph"></code></p>
+    <textarea id="t" rows="3">Selamat pagi, boleh saya bantu encik hari ini?</textarea>
+    <div class="chips row" id="chips"></div>
+    <div class="row">
+      <label class="m">speed <input id="sp" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+      <label class="m"><input id="st" type="checkbox" checked> stream</label>
+      <button class="gear" id="fxBtn" title="Effects lab">⚙</button>
+    </div>
+    <div class="row">
+      <button id="go" class="go" disabled>Loading model…</button>
+      <button id="replay" class="sec" disabled>Replay</button>
+    </div>
+  </section>
+  <section class="card bench"><details id="benchd"><summary data-i18n="hbench">Benchmarks</summary>
+    <table>
+      <tr><th></th><th>Michael v0.3.1 (male)</th><th>Yati v0.4.1 (female)</th></tr>
+      <tr><td>Model file</td><td class="win">8.47 MB</td><td>8.46 MB</td></tr>
+      <tr><td>Parameters</td><td>7.9 M</td><td>7.9 M</td></tr>
+      <tr><td>CPU speed (1 onnxruntime thread)</td><td class="win">~19× real time</td><td>~21× real time</td></tr>
+      <tr><td>Browser speed (WebGPU)</td><td class="win">~4.5× real time</td><td>~4–5× real time</td></tr>
+      <tr><td>Inference cost</td><td class="win">RM 0 (no server/API)</td><td>RM 0</td></tr>
+      <tr><td>Works offline</td><td class="win">yes (one file)</td><td>yes</td></tr>
+      <tr><td>Recognition, test set (median / capped CER)</td><td>6.9% / 10.6%</td><td class="win">5.5% / 9.5%</td></tr>
+      <tr><td>Recognition, held-out (median / capped CER)</td><td class="win">2.2% / 8.2%</td><td>4.8% / 8.5%</td></tr>
+      <tr><td>Energy above 4 kHz (brightness)</td><td class="win">9.1%</td><td>2.5%</td></tr>
+      <tr><td>Periodicity (pitch clarity)</td><td>0.662</td><td class="win">0.751</td></tr>
+    </table>
+    <p class="na" data-i18n="nbench">CER measured 2026-11-17 with Whisper large-v3 on 200 test + 60 held-out sentences; the v0.3.0 weights themselves are still being re-scored, the numbers shown are from the checkpoint they continue (same text model scope). Texture/periodicity measured on the same 6 sentences for both voices. No MOS or side-by-side human rating exists for either voice at this date.</p>
+  </details></section>
+  <div class="modal-wrap" id="fxModal" hidden><section class="card modal-card" id="fxCard"><button class="modal-close" id="fxClose" aria-label="Close">&#215;</button><h2 data-i18n="fxh">Effects lab (optional)</h2>
+    <p class="info">Shape the voice after it is made: tone, a delayed second layer (doubling / chorus), an echo tail and a small room. Everything runs in your browser, live while it plays. Pick a preset or move the sliders (double-click a slider to reset it).</p>
+    <div class="row"><select id="pre"></select><button class="sec" id="fxreset">Reset</button><button class="sec" id="dlraw" disabled>Download wav</button><button class="sec" id="dlfx" disabled>Download wav with effects</button></div>
+    <div class="fx" id="fx"></div>
+  </section></div>
+  <div class="modal-wrap" id="edgeModal" hidden><section class="card modal-card" id="edge"><button class="modal-close" id="edgeClose" aria-label="Close">&#215;</button><h2 data-i18n="edgeh">Runs anywhere: edge, IoT, kiosk, vending machine</h2>
+    <div class="edge">
+      <figure>
+        <svg viewBox="0 0 320 240" role="img" aria-label="Kiosk speaking Bahasa Melayu">
+          <rect width="320" height="240" rx="12" fill="#0f2a44"/>
+          <rect x="28" y="26" width="264" height="150" rx="10" fill="#123a63" stroke="#2fb8b8" stroke-width="2"/>
+          <rect x="44" y="42" width="232" height="88" rx="6" fill="#0a2342"/>
+          <text x="60" y="66" fill="#7fd6d6" font-family="'Outfit',sans-serif" font-size="11">Kecil-TTS 8M</text>
+          <rect x="60" y="76" width="170" height="8" rx="4" fill="#1f9a9a" opacity=".85"/>
+          <rect x="60" y="92" width="130" height="8" rx="4" fill="#1f9a9a" opacity=".55"/>
+          <rect x="60" y="108" width="150" height="8" rx="4" fill="#1f9a9a" opacity=".35"/>
+          <rect x="44" y="140" width="150" height="24" rx="6" fill="#167878"/>
+          <text x="56" y="157" fill="#fff" font-family="'Outfit',sans-serif" font-size="11">Sentuh untuk mula</text>
+          <rect x="230" y="140" width="46" height="24" rx="6" fill="#1f9a9a"/>
+          <text x="241" y="157" fill="#0a2342" font-family="'Outfit',sans-serif" font-size="11" font-weight="700">OK</text>
+          <path d="M120 182 v18 h80 v-18" fill="none" stroke="#2fb8b8" stroke-width="3"/>
+          <rect x="96" y="200" width="128" height="10" rx="5" fill="#123a63" stroke="#2fb8b8" stroke-width="2"/>
+          <g>
+            <rect x="196" y="18" width="112" height="40" rx="10" fill="#e8f5f5"/>
+            <path d="M206 58 l8 10 6 -10 z" fill="#e8f5f5"/>
+            <text x="206" y="36" fill="#0a2342" font-family="'Outfit',sans-serif" font-size="10" font-weight="700">Selamat datang!</text>
+            <text x="206" y="49" fill="#167878" font-family="'Outfit',sans-serif" font-size="9">Boleh saya bantu?</text>
+          </g>
+        </svg>
+        <figcaption data-i18n="capkiosk">Kiosk: speaks before the screen finishes loading</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 320 240" role="img" aria-label="Vending machine speaking Bahasa Melayu">
+          <rect width="320" height="240" rx="12" fill="#0f2a44"/>
+          <rect x="86" y="20" width="148" height="196" rx="10" fill="#123a63" stroke="#2fb8b8" stroke-width="2"/>
+          <rect x="100" y="34" width="86" height="126" rx="6" fill="#0a2342"/>
+          <g fill="#1f9a9a">
+            <rect x="108" y="44" width="14" height="20" rx="3" opacity=".85"/><rect x="128" y="44" width="14" height="20" rx="3" opacity=".5"/>
+            <rect x="148" y="44" width="14" height="20" rx="3" opacity=".7"/><rect x="108" y="72" width="14" height="20" rx="3" opacity=".55"/>
+            <rect x="128" y="72" width="14" height="20" rx="3" opacity=".9"/><rect x="148" y="72" width="14" height="20" rx="3" opacity=".45"/>
+            <rect x="108" y="100" width="14" height="20" rx="3" opacity=".7"/><rect x="128" y="100" width="14" height="20" rx="3" opacity=".6"/>
+            <rect x="148" y="100" width="14" height="20" rx="3" opacity=".8"/><rect x="108" y="128" width="14" height="20" rx="3" opacity=".5"/>
+            <rect x="128" y="128" width="14" height="20" rx="3" opacity=".75"/><rect x="148" y="128" width="14" height="20" rx="3" opacity=".65"/>
+          </g>
+          <rect x="196" y="40" width="26" height="52" rx="4" fill="#0a2342" stroke="#2fb8b8"/>
+          <circle cx="209" cy="62" r="6" fill="#2fb8b8"/>
+          <rect x="196" y="100" width="26" height="34" rx="4" fill="#0a2342" stroke="#2fb8b8"/>
+          <rect x="104" y="170" width="112" height="16" rx="4" fill="#167878"/>
+          <text x="112" y="182" fill="#fff" font-family="'Outfit',sans-serif" font-size="9">RM 2.50 · Ais Kopi</text>
+          <rect x="104" y="192" width="112" height="12" rx="3" fill="#0a2342"/>
+          <g>
+            <rect x="10" y="34" width="70" height="40" rx="10" fill="#e8f5f5"/>
+            <path d="M68 74 l10 8 0 -10 z" fill="#e8f5f5"/>
+            <text x="20" y="52" fill="#0a2342" font-family="'Outfit',sans-serif" font-size="10" font-weight="700">Terima kasih!</text>
+            <text x="20" y="65" fill="#167878" font-family="'Outfit',sans-serif" font-size="9">Selamat kembali</text>
+          </g>
+        </svg>
+        <figcaption data-i18n="capvend">Vending machine: a receipt that says its lines out loud</figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li data-i18n="edge1">Under 10 MB of weights: fits a Raspberry Pi, an Android kiosk, a mini-PC or a browser tab.</li>
+      <li data-i18n="edge2">Runs on one CPU thread — no GPU, no internet, no per-request cost, no audio leaving the device.</li>
+      <li data-i18n="edge3">Speaks in Bahasa Melayu Malaysia, including the English words Malaysians actually use.</li>
+      <li data-i18n="edge4">Same ONNX file everywhere: browser (WebGPU/WASM), Python, Node, .NET, Java, or on-device SDKs.</li>
+    </ul>
+  </section></div>
+  <section class="card seo-hidden"><h2 data-i18n="kwh">Keywords</h2>
+    <p>Kecil-TTS-8M is a kokoro tts, smallest TTS, 8 MB TTS, Malay TTS, Bahasa Melayu text to speech, Malaysian voice, Yati voice, AI voice Malaysia, offline TTS, on-device TTS, edge TTS, IoT TTS, kiosk voice, vending machine voice, call centre TTS, WebGPU, transformers.js, ONNX int8, Kokoro-82M, Paradee-8M, open source TTS, Apache-2.0, text-to-speech Melayu, suara Melayu, Suarify, kokoro tts small, small kokoro tts, tiny kokoro tts, kokoro tts 8MB, kokoro voice Malay, smallest AI voice, low-resource TTS, CPU-only TTS, no-GPU TTS, Malaysian AI, suara AI Melayu, TTS Bahasa Malaysia.</p>
+  </section>
+</main>
+<footer>
+<div class="source-links">
+<a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener" title="npm package" aria-label="npm package"><img src="./icons/npm.svg" alt="npm"></a>
+<a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener" title="GitHub repository" aria-label="GitHub repository"><img src="./icons/github.svg" alt="GitHub"></a>
+<a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener" title="Hugging Face Space" aria-label="Hugging Face Space"><img src="./icons/huggingface.svg" alt="Hugging Face"></a>
+</div>
+<div class="npm-link" style="margin:10px 0 0">npm: <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">@suarify/kecil-tts</a> - install the Kecil TTS engine for Node.js &amp; browsers (<code>npm i @suarify/kecil-tts</code>).</div>
+<div class="links-row"><b>GitHub Pages setup:</b> live demo <a href="https://suarify.github.io/kecil-tts-js/" target="_blank" rel="noopener">suarify.github.io/kecil-tts-js</a> · source <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">github.com/suarify/kecil-tts-js</a> · guide <a href="https://github.com/suarify/kecil-tts-js/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a> · full setup article <a href="https://blog.suarify.my/kecil-tts-model-text-to-speech-melayu-8mb/" target="_blank" rel="noopener">blog.suarify.my</a></div>
+<div class="cta-row"><b data-i18n="ctah">Need custom software or an enterprise voice-AI system?</b> <span data-i18n="ctap">Custom voices, on-premise deployment, call-centre agents and integrations for Malaysian businesses. Tell us what you need.</span> Contact Suarify &rarr; <a href="https://suarify.my/contact-form" target="_blank" rel="noopener">suarify.my/contact-form</a></div>
+Kecil-TTS-8M is open source (Apache-2.0): free to use, but please credit <b>Suarify (suarify.my)</b>. Voices: <a href="https://huggingface.co/Suarify/kecil-tts-yati-v0.4.1" target="_blank" rel="noopener">Yati v0.4.1</a> ·
+<a href="https://huggingface.co/Suarify/kecil-tts-michael-v0.3.1" target="_blank" rel="noopener">Michael v0.3.1</a>. Built on Paradee-8M, Kokoro-82M and Chatterbox; see the model cards for credits and limits. It is synthetic speech; please say so when you use it.
+<img class="footer-cat" src="./chick_running.gif" alt="Running Kecil chick">
+</footer>
+<script type="module">
+import { Suaradee } from './kecil.js';
+const $ = (id) => document.getElementById(id);
+let tts, lastAudio;   // declared early: drawSpeakers()/speedStrip()/resize listener use them before load()
+const SPEAKERS = {
+  yati: { name: 'Yati', sub: 'female', card: 'https://huggingface.co/Suarify/kecil-tts-yati-v0.4.1',
+    versions: [['Suarify/kecil-tts-yati-v0.5.0', 'v0.5 (latest)'], ['Suarify/kecil-tts-yati-v0.4.1', 'v0.4.1'], ['Suarify/kecil-tts-yati-v0.4', 'v0.4'], ['Suarify/kecil-tts-yati-v0.3', 'v0.3'], ['Suarify/kecil-tts-yati-v0.2', 'v0.2'], ['Suarify/kecil-tts-yati-v0.1', 'v0.1']] },
+  michael: { name: 'Michael', sub: 'male', card: 'https://huggingface.co/Suarify/kecil-tts-michael-v0.3.1',
+    note: 'Male voice. v0.3.1 fixes the slow timing of v0.3.0 and uses the training-faithful synthesis (same weights, native speed).',
+    versions: [['Suarify/kecil-tts-michael-v0.3.1', 'v0.3.1 (latest)'], ['Suarify/kecil-tts-michael-v0.3.0', 'v0.3.0'], ['Suarify/kecil-tts-michael-v0.2.2', 'v0.2.2'], ['Suarify/kecil-tts-michael-v0.2', 'v0.2'], ['Suarify/kecil-tts-michael-v0.1', 'v0.1']] },
+  firdaus: { name: 'Firdaus', sub: 'male', card: 'https://huggingface.co/Suarify/kecil-tts-firdaus-v0.1',
+    note: 'Male voice built from Yati v0.5. v0.1 sounds robotic - an early release, published for feedback.',
+    versions: [['Suarify/kecil-tts-firdaus-v0.1', 'v0.1']] },
+  nicole: { name: 'Nicole', sub: 'female', card: 'https://huggingface.co/Suarify/kecil-tts-nicole-v0.2',
+    note: 'Female voice rebuilt from Yati v0.5 with fixed loudness and +25% volume (v0.2). v0.1 was an early, soft release.',
+    versions: [['Suarify/kecil-tts-nicole-v0.2', 'v0.2 (latest)'], ['Suarify/kecil-tts-nicole-v0.1', 'v0.1']] }
+};
+const qs = new URLSearchParams(location.search);
+// ---- speed benchmarks (1 CPU thread, 24 kHz audio) used by the live highlight ----
+const SPEED = {
+  'Suarify/kecil-tts-yati-v0.4.1': {rt: 21, label: 'v0.4.1', base: 20, baseLabel: 'v0.4'},
+  'Suarify/kecil-tts-yati-v0.4': {rt: 20, label: 'v0.4', base: 19, baseLabel: 'v0.3'},
+  'Suarify/kecil-tts-michael-v0.3.1': {rt: 19, label: 'v0.3.1', base: 18, baseLabel: 'v0.3.0'},
+  'Suarify/kecil-tts-michael-v0.3.0': {rt: 18, label: 'v0.3.0', base: 17, baseLabel: 'v0.2.2'},
+  'Suarify/kecil-tts-nicole-v0.2': {rt: 19, label: 'Nicole v0.2', base: 21, baseLabel: 'Yati v0.4.1'},
+  'Suarify/kecil-tts-nicole-v0.1': {rt: 19, label: 'nicole v0.1', base: 21, baseLabel: 'Yati v0.4.1'},
+  'Suarify/kecil-tts-firdaus-v0.1': {rt: 19, label: 'Firdaus v0.1', base: 19, baseLabel: 'Michael v0.3.1'},
+  'Suarify/kecil-tts-yati-v0.5.0': {rt: 21, label: 'v0.5 (latest)', base: 21, baseLabel: 'v0.4.1'}
+};
+function speedStrip(measured, render, first, dev, audiolen, streaming){
+  const info = SPEED[$('ver').value] || {rt: 21, label: 'this voice', base: 21, baseLabel: 'v0.4.1'};
+  const rt = measured == null ? info.rt : measured;
+  const pct = Math.round((rt / info.base - 1) * 100);
+  $('stRt').textContent = rt.toFixed(1) + '×';
+  $('stCmp').textContent = (measured == null ? info.label + ' · ' : '') + (pct >= 0 ? '+' : '') + pct + '% vs ' + info.baseLabel;
+  const fmt = (v) => v == null ? '—' : (v < 1 ? (v * 1000).toFixed(0) + ' ms' : v.toFixed(2) + ' s');
+  if (streaming) {
+    $('lblTime').textContent = 'Time to audio'; $('stTime').textContent = fmt(first);
+    $('lblFirst').textContent = 'Total gen';    $('stFirst').textContent = fmt(render);
+  } else {
+    $('lblTime').textContent = 'Time taken';    $('stTime').textContent = fmt(render);
+    $('lblFirst').textContent = 'First audio';  $('stFirst').textContent = fmt(first);
+  }
+  $('stLen').textContent = audiolen == null ? '—' : audiolen.toFixed(1) + ' s';
+  $('stDev').textContent = dev || (typeof tts !== 'undefined' && tts ? tts.device : 'auto');
+  $('spdbar').style.width = Math.min(100, Math.round(rt / 40 * 100)) + '%';
+}
+// --- waveform with a moving playhead ---
+let waveRAF = null, waveStart = 0;
+function drawWave(audio, progress){
+  const c = $('wave'); if (!c) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = c.width = Math.max(1, Math.floor(c.clientWidth * dpr));
+  const H = c.height = Math.floor(92 * dpr);
+  const g = c.getContext('2d'), mid = H / 2;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(120,150,170,.28)'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(0, mid); g.lineTo(W, mid); g.stroke();
+  if (!audio || !audio.length) return;
+  const bw = Math.max(2, Math.round(3 * dpr)), gap = Math.max(1, Math.round(2 * dpr));
+  const step = Math.max(1, Math.floor(audio.length / W));
+  const grad = g.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#fff9c4'); grad.addColorStop(.5, '#fde047'); grad.addColorStop(1, '#ea580c');
+  g.fillStyle = grad; g.shadowColor = 'rgba(253,224,71,.75)'; g.shadowBlur = 5 * dpr;
+  for (let px = 0; px < W; px += bw + gap){
+    let mn = 1, mx = -1;
+    for (let k = px * step; k < (px + bw) * step && k < audio.length; k++){ const v = audio[k]; if (v < mn) mn = v; if (v > mx) mx = v; }
+    if (mn > mx){ mn = 0; mx = 0; }
+    const h = Math.max(3 * dpr, (mx - mn) * mid * 1.7);
+    if (g.roundRect) { g.beginPath(); g.roundRect(px, mid - h / 2, bw, h, bw / 2); g.fill(); }
+    else g.fillRect(px, mid - h / 2, bw, h);
+  }
+  g.shadowBlur = 0;
+  var wb = document.getElementById('waveformBars');
+  if (wb){
+    if (!wb.children.length){ for (var bi=0; bi<56; bi++){ var b=document.createElement('i'); b.className='wave-bar'; b.style.height='4px'; wb.appendChild(b); } if (wb.parentElement) wb.parentElement.classList.add('has-audio'); }
+    var bs = wb.children, per = Math.max(1, Math.floor(audio.length / bs.length));
+    for (var i=0; i<bs.length; i++){
+      var peak = 0, st = i*per;
+      for (var k=0; k<per && st+k<audio.length; k++) peak = Math.max(peak, Math.abs(audio[st+k]));
+      bs[i].style.height = Math.max(4, peak*60).toFixed(1)+'px';
+      bs[i].classList.toggle('active', progress != null && progress >= 0 && (i/bs.length) <= progress);
+    }
+  }
+  if (progress != null && progress >= 0){
+    const x = Math.max(0, Math.min(W, progress * W));
+    g.strokeStyle = '#ff7a59'; g.lineWidth = Math.max(1.5, dpr * 1.2);
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+  }
+}
+function playhead(){
+  if (!lastAudio || !AC){ waveRAF = null; return; }
+  const el = AC.currentTime - waveStart, dur = lastAudio.length / 24000;
+  if (el < -0.2 || el > dur + 0.2){ drawWave(lastAudio, null); waveRAF = null; return; }
+  drawWave(lastAudio, Math.max(0, el / dur));
+  waveRAF = requestAnimationFrame(playhead);
+}
+function startPlayhead(){ if (waveRAF) cancelAnimationFrame(waveRAF); waveRAF = requestAnimationFrame(playhead); }
+window.addEventListener('resize', () => drawWave(lastAudio, null));
+
+let speaker = SPEAKERS[qs.get('speaker')] ? qs.get('speaker') : (qs.get('model') || '').includes('michael') ? 'michael' : (qs.get('model') || '').includes('nicole') ? 'nicole' : (qs.get('model') || '').includes('firdaus') ? 'firdaus' : 'yati';
+function drawSpeakers() {
+  $('spk').innerHTML = '';
+  for (const [k, s] of Object.entries(SPEAKERS)) {
+    const AV = { yati:'c3', michael:'c1', firdaus:'c2', nicole:'c4' };
+    const b = document.createElement('button'); b.className = k === speaker ? 'on' : ''; b.innerHTML = `<div class="chick-sprite row5 ${AV[k] || 'c3'} voice-avatar"></div><span class="vtxt"><b>${s.name}</b><span>${s.sub}</span></span>`;
+    b.onclick = () => { if (k !== speaker) navigate(k, SPEAKERS[k].versions[0][0]); }; $('spk').appendChild(b);
+  }
+  const s = SPEAKERS[speaker]; $('ver').innerHTML = '';
+  for (const [id, lab] of s.versions) { const o = document.createElement('option'); o.value = id; o.textContent = lab; $('ver').appendChild(o); }
+  const qv = qs.get('model'); if (qv && s.versions.some((v) => v[0] === qv)) $('ver').value = qv;
+  $('card').href = s.card; $('note').textContent = s.note;
+  if (typeof speedStrip === 'function') speedStrip();
+}
+function navigate(spk, model) {   // a fresh page, so a failed WebGPU session cannot linger
+  const u = new URL(location.href); u.searchParams.set('speaker', spk); u.searchParams.set('model', model); u.searchParams.set('device', $('dev').value); location.href = u;
+}
+drawSpeakers();
+const EX = ['Selamat pagi, boleh saya bantu encik hari ini?', 'Jumlah bayaran anda ialah RM1,250.50.', 'Boleh tolong confirm appointment saya pada hari Isnin?',
+  'Terima kasih kerana menghubungi kami, sila tunggu sebentar.', 'Kod OTP anda ialah 482913.', 'Temu janji tuan dijadualkan pada hari Khamis, pukul empat petang.'];
+for (const e of EX) { const b = document.createElement('button'); b.textContent = e.slice(0, 28) + '…'; b.title = e; b.onclick = () => { $('t').value = e; if (!$('go').disabled) $('go').click(); }; $('chips').appendChild(b); }
+
+// ---------------------------------------------------------------- effects chain (same maths as the FX lab)
+const FXP = [
+  ['Tone', [['bdG', 'Body dB', -9, 9, .1, 0], ['prG', 'Presence dB', -9, 9, .1, 0], ['aiG', 'Air dB', -9, 9, .1, 0], ['exM', 'Exciter', 0, 1, .01, 0]]],
+  ['Second layer (doubling / chorus)', [['l2G', 'Level', 0, .8, .01, 0], ['l2D', 'Delay ms', 4, 60, .5, 18], ['l2M', 'Wobble ms', 0, 6, .05, 1.5], ['l2R', 'Wobble Hz', .1, 9, .05, .7], ['l2P', 'Pan', -1, 1, .01, .4]]],
+  ['Echo tail', [['ecM', 'Mix', 0, .7, .01, 0], ['ecT', 'Time ms', 40, 500, 1, 120], ['ecF', 'Feedback', 0, .8, .01, .3]]],
+  ['Room', [['rvM', 'Mix', 0, .5, .01, 0], ['rvD', 'Decay s', .2, 2.5, .05, .6]]],
+  ['Output', [['mG', 'Gain dB', -9, 6, .1, 0]]]
+];
+const FXD = {}; FXP.forEach(([, rows]) => rows.forEach((r) => { FXD[r[0]] = r[5]; }));
+const PRESETS = {
+  'No effects': {}, 'Warm + presence': { bdG: 3, prG: 3, aiG: 2, mG: -1 }, 'Brighter': { prG: 4, aiG: 5, exM: .35 },
+  'Haas double': { l2G: .45, l2D: 18, l2M: .8, l2R: .6, l2P: .7 }, 'Chorus thick': { l2G: .5, l2D: 24, l2M: 3.5, l2R: .9, l2P: -.5 },
+  'Drag tail': { ecM: .35, ecT: 140, ecF: .45, l2G: .25, l2D: 35, l2M: 2, l2R: .4 }, 'Small room': { rvM: .22, rvD: .45 },
+  'Smooth the robot (try)': { bdG: 2, prG: 2.5, aiG: 2, exM: .25, l2G: .35, l2D: 12, l2M: 2.2, l2R: 1.4, l2P: .5, rvM: .12, rvD: .35 }
+};
+let fp = { ...FXD };
+const curve = (d) => { const n = 1024, c = new Float32Array(n), k = 1 + d * 40; for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); } return c; };
+function mkIR(ctx, sec, decay) {
+  const n = Math.max(1, Math.floor(ctx.sampleRate * sec)), ir = ctx.createBuffer(2, n, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let lp = 0; for (let i = 0; i < n; i++) { const t = i / n; lp += ((Math.random() * 2 - 1) * Math.pow(1 - t, 3) - lp) * .5; d[i] = lp * Math.exp(-3 * t * (1.2 / Math.max(.1, decay))); } }
+  return ir;
+}
+function buildFx(ctx) {
+  const N = {}, bq = (t) => { const b = ctx.createBiquadFilter(); b.type = t; return b; };
+  N.input = ctx.createGain(); N.bd = bq('peaking'); N.pr = bq('peaking'); N.ai = bq('highshelf');
+  N.bd.frequency.value = 350; N.bd.Q.value = 1; N.pr.frequency.value = 2800; N.pr.Q.value = 1; N.ai.frequency.value = 7000;
+  N.input.connect(N.bd); N.bd.connect(N.pr); N.pr.connect(N.ai);
+  N.exHp = bq('highpass'); N.exHp.frequency.value = 3500; N.exSh = ctx.createWaveShaper(); N.exSh.curve = curve(.4); N.exHp2 = bq('highpass'); N.exHp2.frequency.value = 3500; N.exG = ctx.createGain(); N.exG.gain.value = 0;
+  N.ai.connect(N.exHp); N.exHp.connect(N.exSh); N.exSh.connect(N.exHp2); N.exHp2.connect(N.exG);
+  N.mix = ctx.createGain(); N.ai.connect(N.mix); N.exG.connect(N.mix);
+  N.l2d = ctx.createDelay(.2); N.l2h = bq('highpass'); N.l2h.frequency.value = 300; N.l2l = bq('lowpass'); N.l2l.frequency.value = 9000; N.l2g = ctx.createGain(); N.l2g.gain.value = 0; N.l2p = ctx.createStereoPanner();
+  N.ai.connect(N.l2d); N.l2d.connect(N.l2h); N.l2h.connect(N.l2l); N.l2l.connect(N.l2g); N.l2g.connect(N.l2p); N.l2p.connect(N.mix);
+  N.lfo = ctx.createOscillator(); N.lfoG = ctx.createGain(); N.lfo.connect(N.lfoG); N.lfoG.connect(N.l2d.delayTime); N.lfo.start();
+  N.ecd = ctx.createDelay(1); N.ecl = bq('lowpass'); N.ecl.frequency.value = 3500; N.ecf = ctx.createGain(); N.ecm = ctx.createGain(); N.ecm.gain.value = 0;
+  N.ai.connect(N.ecd); N.ecd.connect(N.ecl); N.ecl.connect(N.ecf); N.ecf.connect(N.ecd); N.ecl.connect(N.ecm); N.ecm.connect(N.mix);
+  N.pre = ctx.createDelay(.2); N.pre.delayTime.value = .012; N.rv = ctx.createConvolver(); N.rvl = bq('lowpass'); N.rvl.frequency.value = 7000; N.rvg = ctx.createGain(); N.rvg.gain.value = 0;
+  N.out = ctx.createGain(); N.lim = ctx.createDynamicsCompressor(); N.lim.threshold.value = -1; N.lim.ratio.value = 20; N.lim.attack.value = .003; N.lim.release.value = .08; N.lim.knee.value = 0;
+  N.mix.connect(N.pre); N.pre.connect(N.rv); N.rv.connect(N.rvl); N.rvl.connect(N.rvg); N.rvg.connect(N.out);   // reverb is a parallel send
+  N.mix.connect(N.out); N.out.connect(N.lim);
+  return N;
+}
+function applyFx(ctx, N, q, instant) {
+  const t = ctx.currentTime, s = (prm, v) => { if (instant) prm.value = v; else prm.setTargetAtTime(v, t, .02); };
+  s(N.bd.gain, q.bdG); s(N.pr.gain, q.prG); s(N.ai.gain, q.aiG); s(N.exG.gain, q.exM * 1.5);
+  s(N.l2g.gain, q.l2G); s(N.l2d.delayTime, q.l2D / 1000 + q.l2M / 2000 + .0005); s(N.lfoG.gain, q.l2M / 2000); N.lfo.frequency.value = q.l2R; s(N.l2p.pan, q.l2P);
+  N.ecd.delayTime.value = q.ecT / 1000; s(N.ecf.gain, q.ecF); s(N.ecm.gain, q.ecM);
+  s(N.rvg.gain, q.rvM); if (N.rvD !== q.rvD) { N.rv.buffer = mkIR(ctx, Math.min(4, q.rvD * 1.6), q.rvD); N.rvD = q.rvD; }
+  s(N.out.gain, Math.pow(10, q.mG / 20));
+}
+let AC = null, FX = null;
+function ensureAudio() {
+  if (!AC) { AC = new AudioContext({ sampleRate: 24000 }); FX = buildFx(AC); FX.lim.connect(AC.destination); applyFx(AC, FX, fp, true); }
+  return AC.resume();
+}
+function playChunk(c, at) {
+  const buf = AC.createBuffer(1, c.length, 24000); buf.copyToChannel(c, 0);
+  const src = AC.createBufferSource(); src.buffer = buf; src.connect(FX.input); window.__chickTalkOn && window.__chickTalkOn();
+  const when = Math.max(at, AC.currentTime); src.start(when); src.onended=function(){window.__chickTalkOff&&window.__chickTalkOff()}; return when + c.length / 24000;
+}
+async function renderFx(audio, q) {
+  const off = new OfflineAudioContext(1, audio.length + 24000 * 3, 24000), N = buildFx(off); N.lim.connect(off.destination); applyFx(off, N, q, true);
+  const b = off.createBuffer(1, audio.length, 24000); b.copyToChannel(audio, 0); const s = off.createBufferSource(); s.buffer = b; s.connect(N.input); s.start(); return (await off.startRendering()).getChannelData(0);
+}
+function wav(audio, sr) {
+  const b = new ArrayBuffer(44 + audio.length * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + audio.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, audio.length * 2, true);
+  audio.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true)); return new Blob([b], { type: 'audio/wav' });
+}
+function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+// effects UI
+const outs = {}, ins = {};
+for (const [g, rows] of FXP) {
+  const h = document.createElement('h3'); h.textContent = g; $('fx').appendChild(h);
+  for (const [k, lab, lo, hi, st, df] of rows) {
+    const r = document.createElement('div'); r.className = 'r'; r.innerHTML = `<span>${lab}</span><input type="range" min="${lo}" max="${hi}" step="${st}"><output></output>`;
+    const i = r.querySelector('input'), o = r.querySelector('output'); ins[k] = i; outs[k] = o;
+    i.oninput = () => { fp[k] = +i.value; syncFx(false); }; i.ondblclick = () => { fp[k] = df; syncFx(); }; $('fx').appendChild(r);
+  }
+}
+function syncFx(setInputs = true) { for (const k in ins) { if (setInputs) ins[k].value = fp[k]; outs[k].textContent = (+fp[k]).toFixed(+fp[k] % 1 ? 1 : 0); } if (AC) applyFx(AC, FX, fp, false); }
+for (const n of Object.keys(PRESETS)) { const o = document.createElement('option'); o.textContent = n; $('pre').appendChild(o); }
+$('pre').onchange = () => { fp = { ...FXD, ...PRESETS[$('pre').value] }; syncFx(); };
+$('fxreset').onclick = () => { fp = { ...FXD }; $('pre').selectedIndex = 0; syncFx(); };
+syncFx();
+
+// ---------------------------------------------------------------- model and speaking
+async function load() {
+  window.__chickShow && window.__chickShow();
+  $('go').disabled = true; $('go').textContent = 'Loading model…'; $('info').textContent = '';
+  window.__chickStatus && window.__chickStatus('Starting the model download...', 2);
+  const t0 = performance.now();
+  try {
+    const so = qs.get('opt');   // debugging aid: ?opt=disabled|basic|extended|all
+    tts = await Suaradee.load({ model: $('ver').value, g2pBase: './g2p/', device: $('dev').value, sessionOptions: so ? { graphOptimizationLevel: so } : undefined, progressCallback: (p) => { if (window.__chickStatus) window.__chickStatus((p.status || 'Loading') + (p.file ? ' ' + p.file : ''), Math.round(p.progress || 0)); } });
+    window.__chickStatus && window.__chickStatus('Model ready', 100);
+    $('info').textContent = `Model ready on ${tts.device} in ${((performance.now() - t0) / 1000).toFixed(1)} s.`;
+    $('go').textContent = 'Speak'; $('go').disabled = false; window.__chickHide && window.__chickHide();
+  } catch (e) {
+    if ($('dev').value !== 'wasm') {   // WebGPU can fail on some GPUs or inside the embedded frame: retry on the CPU build in a fresh page
+      $('info').textContent = 'WebGPU did not work here (' + String(e.message || e).slice(0, 90) + '). Switching to CPU (WASM)...';
+      $('dev').value = 'wasm'; setTimeout(() => navigate(speaker, $('ver').value), 900); return;
+    }
+    $('info').textContent = 'Could not load the model: ' + (e.message || e); $('go').textContent = 'Failed'; window.__chickHide && window.__chickHide();
+  }
+}
+$('go').onclick = async () => {
+  $('go').disabled = true;
+  await ensureAudio();
+  $('ph').textContent = tts.phonemize($('t').value).join(' | ');
+  const t0 = performance.now();   // time ONLY synthesis, not audio-context/FX setup
+  const speed = +$('sp').value, parts = []; let next = AC.currentTime + 0.06, firstT = null;
+  if ($('st').checked) {
+    for await (const c of tts.stream($('t').value, { speed })) { next = playChunk(c, next); parts.push(c); if (firstT === null) firstT = (performance.now() - t0) / 1000; }
+  } else {
+    const { audio } = await tts.speak($('t').value, { speed }); parts.push(audio); firstT = (performance.now() - t0) / 1000; playChunk(audio, next);
+  }
+  const n = parts.reduce((a, c) => a + c.length, 0); lastAudio = new Float32Array(n); let o = 0; for (const c of parts) { lastAudio.set(c, o); o += c.length; }
+  const s = (performance.now() - t0) / 1000, sec = n / 24000;
+  $('info').textContent = `${$('st').checked ? `first audio after ${firstT.toFixed(2)} s (streaming starts playback sooner; total synthesis is unchanged); ` : ''}${sec.toFixed(2)} s of audio in ${s.toFixed(2)} s on ${tts.device} (${(sec / s).toFixed(1)}x real time).`;
+  speedStrip(sec / s, s, firstT, tts.device, sec, $('st').checked);
+  $('stats').classList.add('on'); $('wave').classList.add('on');
+  waveStart = AC.currentTime + 0.06; drawWave(lastAudio, 0); startPlayhead();
+  for (const id of ['replay', 'dlraw', 'dlfx']) $(id).disabled = false;
+  $('go').disabled = false;
+};
+$('replay').onclick = async () => { if (!lastAudio) return; await ensureAudio(); waveStart = AC.currentTime + 0.03; playChunk(lastAudio, waveStart); startPlayhead(); };
+$('dlraw').onclick = () => lastAudio && download(wav(lastAudio, 24000), 'yati.wav');
+$('dlfx').onclick = async () => { if (lastAudio) download(wav(await renderFx(lastAudio, fp), 24000), 'yati_effects.wav'); };
+$('dev').value = qs.get('device') || 'auto';
+$('dev').onchange = $('ver').onchange = () => navigate(speaker, $('ver').value);
+window.__kecil = window.__suaradee = { load, get tts() { return tts; }, get speaker() { return speaker; } };
+if (window.self !== window.top) { const a = document.createElement('a'); a.href = 'https://suarify-suaradee-web.static.hf.space/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open full page (best for WebGPU) ↗'; a.style.cssText = 'color:var(--teal-d);font-size:13px;margin-left:auto'; $('card').parentNode.appendChild(a); }
+// v3: info modal
+$('infoBtn').onclick = () => { $('edgeModal').hidden = false; };
+$('fxBtn').onclick = () => { $('fxModal').hidden = false; };
+$('fxClose').onclick = () => { $('fxModal').hidden = true; };
+$('fxModal').onclick = (e) => { if (e.target === $('fxModal')) $('fxModal').hidden = true; };
+$('edgeClose').onclick = () => { $('edgeModal').hidden = true; };
+$('edgeModal').onclick = (e) => { if (e.target === $('edgeModal')) $('edgeModal').hidden = true; };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('edgeModal').hidden = true; $('fxModal').hidden = true; } });
+load();
+</script>
+<script>
+// ---- language (EN / BM) and dark mode. Stored per browser; ?lang=en|bm and ?theme=dark|light override.
+(function () {
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const D = {
+    en: {
+      by: 'by Suarify',
+      lead: 'Kecil-TTS-8M is a lightweight, Kokoro-style Malaysian Malay (Bahasa Melayu) text-to-speech model: 7.9 million parameters, under 10 MB, running entirely in your browser. No server, nothing you type leaves your device.',
+      h1s: '1 · Choose a speaker', h2s: '2 · Type Malay text', fxh: 'Effects lab (optional)', hbench: 'Benchmarks',
+      nbench: 'CER measured 2026-11-17 with Whisper large-v3 on 200 test + 60 held-out sentences; the v0.3.0 weights themselves are still being re-scored, so the numbers shown are from the checkpoint they continue (same text-model scope). Texture and periodicity measured on the same 6 sentences for both voices. No MOS or side-by-side human rating exists for either voice at this date.',
+      edgeh: 'Runs anywhere: edge, IoT, kiosk, vending machine',
+      capkiosk: 'Kiosk: speaks before the screen finishes loading',
+      capvend: 'Vending machine: a receipt that says its lines out loud',
+      edge1: 'Under 10 MB of weights: fits a Raspberry Pi, an Android kiosk, a mini-PC or a browser tab.',
+      edge2: 'Runs on one CPU thread — no GPU, no internet, no per-request cost, no audio leaving the device.',
+      edge3: 'Speaks in Bahasa Melayu Malaysia, including the English words Malaysians actually use.',
+      edge4: 'Same ONNX file everywhere: browser (WebGPU/WASM), Python, Node, .NET, Java, or on-device SDKs.',
+      kwh: 'Keywords',
+      ctah: 'Need custom software or an enterprise voice-AI system?',
+      ctap: 'Custom voices, on-premise deployment, call-centre agents and integrations for Malaysian businesses. Tell us what you need.',
+      theme: '◐ Dark',
+    },
+    bm: {
+      by: 'oleh Suarify',
+      lead: 'Kecil-TTS-8M ialah model teks-ke-ucapan Bahasa Melayu Malaysia yang ringan dan bergaya Kokoro: 7.9 juta parameter, kurang 10 MB, berjalan sepenuhnya dalam pelayar anda. Tiada pelayan, tiada apa yang anda taip meninggalkan peranti anda.',
+      h1s: '1 · Pilih suara', h2s: '2 · Taip teks Melayu', fxh: 'Makmal kesan (pilihan)', hbench: 'Penanda aras',
+      nbench: 'CER diukur 2026-11-17 dengan Whisper large-v3 pada 200 ayat ujian + 60 ayat held-out; pemberat v0.3.0 sendiri masih dinilai semula, jadi angka yang ditunjukkan adalah daripada checkpoint yang diteruskan (skop model teks yang sama). Tekstur dan periodicity diukur pada 6 ayat yang sama untuk kedua-dua suara. Tiada penilaian MOS atau perbandingan manusia pada tarikh ini.',
+      edgeh: 'Berjalan di mana-mana: edge, IoT, kiosk, mesin layan diri',
+      capkiosk: 'Kiosk: bercakap sebelum skrin selesai dimuatkan',
+      capvend: 'Mesin layan diri: resit yang menyebut barisnya dengan lantang',
+      edge1: 'Berat kurang 10 MB: muat dalam Raspberry Pi, kiosk Android, mini-PC atau tab pelayar.',
+      edge2: 'Berjalan pada satu teras CPU — tanpa GPU, tanpa internet, tanpa kos setiap permintaan, audio tidak keluar dari peranti.',
+      edge3: 'Bercakap dalam Bahasa Melayu Malaysia, termasuk perkataan Inggeris yang memang digunakan rakyat Malaysia.',
+      edge4: 'Fail ONNX yang sama di merata tempat: pelayar (WebGPU/WASM), Python, Node, .NET, Java atau SDK peranti.',
+      kwh: 'Kata kunci',
+      ctah: 'Perlukan perisian tersuai atau sistem suara-AI perusahaan?',
+      ctap: 'Suara tersuai, penggunaan di premis, ejen pusat panggilan dan integrasi untuk perniagaan Malaysia. Beritahu kami keperluan anda.',
+      theme: '◐ Gelap',
+    },
+  };
+  const qs = new URLSearchParams(location.search);
+  let lang = qs.get('lang') || store.get('kecil-lang') ||
+    ((navigator.language || '').toLowerCase().startsWith('ms') ? 'bm' : 'en');
+  if (!D[lang]) lang = 'en';
+  function applyLang() {
+    document.documentElement.lang = lang === 'bm' ? 'ms' : 'en';
+    for (const el of document.querySelectorAll('[data-i18n]')) {
+      const v = (D[lang] || D.en)[el.dataset.i18n];
+      if (v) el.textContent = v;
+    }
+    const b = document.getElementById('lang');
+    if (b) { b.textContent = lang === 'en' ? 'BM' : 'EN'; b.title = lang === 'en' ? 'Tukar ke Bahasa Melayu' : 'Switch to English'; }
+    document.getElementById('theme').textContent = D[lang].theme;
+  }
+  const themeBtn = document.getElementById('theme');
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? (lang === 'bm' ? '☀ Cerah' : '☀ Light') : D[lang].theme;
+  }
+  let theme = qs.get('theme') || store.get('kecil-theme') ||
+    (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyLang();
+  applyTheme(theme);
+  document.getElementById('lang').onclick = () => {
+    lang = lang === 'en' ? 'bm' : 'en';
+    store.set('kecil-lang', lang);
+    applyLang();
+    applyTheme(theme);
+  };
+  themeBtn.onclick = () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    store.set('kecil-theme', theme);
+    applyTheme(theme);
+  };
+})();
+</script>
+
+<div id="chickLoader" class="chick-loader" aria-live="polite">
+  <div class="clay-loader-card">
+    <div class="chick-sprite row2 runner"></div>
+    <div class="loader-title">Loading the little chick</div>
+    <div class="clay-load-track"><i></i></div>
+    <div class="loader-status" id="loaderStatus">Starting...</div>
+    <div class="loader-note">Everything runs on your device. No upload.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('chickLoader');
+  window.__chickShow=function(){if(el)el.classList.remove('hidden')};
+  window.__chickHide=function(){if(el)el.classList.add('hidden')};
+  window.__chickShow();
+  setTimeout(function(){window.__chickHide()},20000);
+})();
+</script>
+
+<script>
+(function(){
+  var c=document.getElementById('waveChick'), n=0;
+  window.__chickTalkOn=function(){n++; if(c)c.classList.add('talking')};
+  window.__chickTalkOff=function(){n=Math.max(0,n-1); if(!n&&c)c.classList.remove('talking')};
+  var p=document.getElementById('player');
+  if(p){
+    p.addEventListener('play',function(){if(c)c.classList.add('talking')});
+    p.addEventListener('pause',function(){if(c)c.classList.remove('talking')});
+    p.addEventListener('ended',function(){if(c)c.classList.remove('talking')});
+  }
+})();
+</script>
+
+<script>
+(function(){
+  document.documentElement.setAttribute('data-theme','light');
+  document.documentElement.removeAttribute('data-theme');
+  var t=document.querySelector('.theme-toggle'); void t;
+})();
+</script>
+
+<script>
+(function(){
+  var frames=['0%','25%','50%','75%','100%'];
+  var speeds={row1:150,row2:110,row3:170,row4:100};
+  function animate(el){
+    el.style.animation='none';
+    var row=Object.keys(speeds).filter(function(r){return el.classList.contains(r)})[0];
+    var speed=speeds[row]||140, i=0;
+    setInterval(function(){ i=(i+1)%5; el.style.backgroundPositionX=frames[i]; }, speed);
+  }
+  document.querySelectorAll('.chick-sprite').forEach(function(el){
+    if(!el.classList.contains('row5')) animate(el);
+  });
+  var th=document.getElementById('theme'); void th;
+})();
+</script>
+
+<script>
+(function(){
+  var bar=document.querySelector('.clay-load-track i'), label=document.getElementById('loaderStatus');
+  window.__chickStatus=function(text,pct){
+    if(label) label.textContent=text||'';
+    if(bar && typeof pct==='number'){
+      bar.style.animation='none';
+      bar.style.left='1px';
+      bar.style.width=Math.max(2,Math.min(100,pct))+'%';
+    }
+  };
+})();
+</script>
+
+</body></html>
