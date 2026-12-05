@@ -1285,28 +1285,8 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
   </div>
   <div class="snippet">
     <div class="snippet-head"><h3>Python (ONNX)</h3><button class="copy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('useitPy').textContent)">Copy</button></div>
-    <pre><code id="useitPy"># pip install onnxruntime numpy huggingface_hub soundfile
-# pip install https://huggingface.co/Suarify/kecil-tts-yati-v0.5.0/resolve/main/dist/kecil_tts-0.5.0-py3-none-any.whl
-
-import soundfile as sf
-from kecil_tts import KecilTTS, SAMPLE_RATE
-
-tts = KecilTTS.from_pretrained("Suarify/kecil-tts-yati-v0.5.0")  # cached after the first download
-y = tts("Assalamualaikum, selamat pagi.")                      # float32 @ 24 kHz
-
-sf.write("out.wav", y, SAMPLE_RATE)   # 16-bit PCM mono WAV
-
-# optional playback: pip install sounddevice
-# import sounddevice as sd
-# sd.play(y, SAMPLE_RATE); sd.wait()
-
-# streaming: first audio sooner
-# for piece in tts.stream("Assalamualaikum, selamat pagi."):
-#     play(piece)
-
-# local model instead of Hub: KecilTTS("/path/to/model_quantized.onnx")
-# env vars: SUARADEE_MODEL (local path) / SUARADEE_REPO (HF repo id)
-# note: python -m kecil_tts is broken in v0.5.0 - use this API instead</code></pre>
+    <pre><code id="useitPy"># Full runnable Python example (install, synth, WAV, streaming) is in the repo:
+# https://github.com/suarify/kecil-tts-js/blob/main/sample/python/kecil_tts_example.py</code></pre>
   </div>
 </section>
 
