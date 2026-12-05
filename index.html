@@ -846,20 +846,25 @@ header h1,header.header-card h1,.header-card h1{
 }
 </style>
 
-<style id="gh-boxes-exact">
-/* exact reference cloud.bg.html clay boxes, NO border line */
-.clay-card,.clay-card-sm,.card,#tryDetails,#codeDetails,#voiceDetails,header.clay-card,header.header-card,.header-card,
-.details-body,.snippet,.quickstart,.audio-out,.live-code,.panel,.topbar,.fx-head,.fx-modal .modal-card,.log-head,.log-modal .modal-card,.waveform-card,.spk>button{
+<style id="gh-clay-ref">
+/* verbatim reference cloud.bg.html clay-card, no border line */
+.clay-card{
   background:linear-gradient(165deg,rgba(255,253,246,.95) 0%,rgba(254,243,199,.94) 100%)!important;
-  border:none!important;border-width:0!important;outline:none!important;
-  border-radius:26px!important;padding:22px 24px!important;position:relative!important;color:#451a03!important;
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)!important;
+  border-radius:26px!important;padding:22px 24px!important;position:relative!important;border:none!important;
   box-shadow:0 16px 30px rgba(120,53,15,.14),0 4px 10px rgba(120,53,15,.08),inset 0 3px 6px rgba(255,255,255,.98),inset 0 -6px 10px rgba(217,119,6,.22)!important;
+  color:#451a03!important;
 }
-.clay-card-sm{background:linear-gradient(165deg,rgba(255,253,246,.94) 0%,rgba(253,230,138,.92) 100%)!important;border-radius:20px!important;padding:16px 22px!important;
-  box-shadow:0 10px 20px rgba(120,53,15,.13),inset 0 2px 4px rgba(255,255,255,.95),inset 0 -4px 7px rgba(217,119,6,.24)!important}
-/* no border line on inner boxes */
-.details-body,.snippet,.snippet pre,.quickstart,.audio-out,.live-code,.panel{border:none!important;box-shadow:none!important}
+.clay-card-sm{
+  background:linear-gradient(165deg,rgba(255,253,246,.94) 0%,rgba(253,230,138,.92) 100%)!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)!important;
+  border-radius:20px!important;padding:16px 22px!important;position:relative!important;border:none!important;
+  box-shadow:0 10px 20px rgba(120,53,15,.13),inset 0 2px 4px rgba(255,255,255,.95),inset 0 -4px 7px rgba(217,119,6,.24)!important;
+}
+/* apply to every top-level box, keep reference style, no border line */
+header.clay-card,header.header-card,.header-card,.card,#tryDetails,#codeDetails,#voiceDetails,section.card,.clay-card,.clay-card-sm{
+  border:none!important;
+}
 </style>
 
 </head>
