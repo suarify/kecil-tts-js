@@ -704,6 +704,20 @@ h2.spk-title{display:block}
 </style>
 
 <style id="gh-fix8">#audioOut.audio-out{border:none!important}</style>
+<style id="gh-clay3d">
+/* background clouds + sky in 3D clay style */
+.sky-decor{}
+.sky-cloud-a,.sky-cloud-b{
+  opacity:1!important;
+  filter:drop-shadow(0 8px 12px rgba(146,64,14,.24)) drop-shadow(0 -1px 3px rgba(255,255,255,.95)) drop-shadow(0 1px 1px rgba(120,53,15,.25));
+}
+.sky-cloud-a{fill:#fffdf5!important;stroke:#fde68a;stroke-width:1.5;paint-order:stroke fill}
+.sky-cloud-b{fill:#fef3c7!important;stroke:#f3d078;stroke-width:1.5;paint-order:stroke fill}
+/* 3D clay sun + general sky bits */
+.sky-sun,.sun{filter:drop-shadow(0 8px 14px rgba(146,64,14,.28))}
+.sky-sun,.sun,.sky-sun circle,.sun circle{fill:#fde047!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
