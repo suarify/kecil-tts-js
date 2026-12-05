@@ -824,6 +824,28 @@ header.header-card .benefits span{background:linear-gradient(145deg,#fef9c3,#fde
 .brand-left{min-width:0!important}
 </style>
 
+<style id="gh-fix3req">
+/* 1. details-body no border + no box-shadow (override) */
+.details-body,#tryDetails .details-body,#codeDetails .details-body,.card .details-body,details .details-body{
+  border:none!important;box-shadow:none!important;
+}
+/* 2. header-card logo column not too wide */
+header.header-card .mascot-tile,header .mascot-tile,.header-card .mascot-tile,
+header.header-card .badge,header .badge,.header-card .badge,
+header.header-card .brand-left>.mascot-tile,header.header-card .brand-left>.badge{
+  width:64px!important;height:64px!important;max-width:64px!important;max-height:64px!important;
+  flex:0 0 64px!important;flex-basis:64px!important;flex-shrink:0!important;
+}
+header.header-card .brand-left,.header-card .brand-left{min-width:0!important;gap:12px!important}
+header.header-card .mascot-tile .hero-chick,.mascot-tile .hero-chick,header.header-card .badge-chick{width:48px!important;height:48px!important}
+/* 3. kecil-tts 8m nicer + bigger */
+header h1,header.header-card h1,.header-card h1{
+  font-size:clamp(30px,4.4vw,44px)!important;font-weight:800!important;letter-spacing:-.02em!important;line-height:1.08!important;
+  color:#451a03!important;margin:0!important;
+  font-family:'Outfit','Silkscreen',sans-serif!important;
+}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
