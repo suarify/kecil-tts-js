@@ -891,6 +891,18 @@ input[type=range]::-moz-range-thumb{
 #fxWidget .fx-grid{gap:10px}
 </style>
 
+<style id="gh-sections">
+.section-hr{border:0!important;border-top:1px solid #e8b84b!important;margin:22px 0 14px!important;opacity:.85}
+.spk-title{margin-top:18px!important}
+#tryDetails .spk-title[data-i18n="text"]{margin-top:0!important}
+.audio-label.spk-title{margin-top:18px!important}
+/* Preview Audio: no box */
+#audioOut,#audioOut .waveform-card{border:none!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+#audioOut .waveform-card .wave-meta{color:#78350f!important}
+#audioOut .wave-bar{background:rgba(217,119,6,.65)!important;box-shadow:none!important}
+#audioOut .wave-bar.active{background:#b45309!important;box-shadow:0 0 8px #f59e0b!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
@@ -993,6 +1005,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
         </div>
       </div>
 
+      <hr class="section-hr">
       <h2 class="spk-title">2 &middot; Choose Your Speaker</h2>
       <div class="spk" id="spk"></div>
       <select id="voice" hidden aria-hidden="true">
@@ -1031,6 +1044,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </div>
 
       <div id="audioOut" class="audio-out" hidden>
+        <hr class="section-hr">
         <div class="audio-label spk-title">3 &middot; Preview Audio</div>
         <div id="waveChick" class="chick-sprite row1 wave-chick" aria-hidden="true"></div>
         <div class="waveform-card">
