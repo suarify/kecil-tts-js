@@ -1287,10 +1287,26 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
   </div>
   <div class="snippet">
     <div class="snippet-head"><h3>Python (ONNX)</h3><button class="copy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('useitPy').textContent)">Copy</button></div>
-    <pre><code id="useitPy">pip install onnxruntime
+    <pre><code id="useitPy">pip install kecil-tts        # or: pip install -e python  (onnxruntime + numpy)
+pip install sounddevice      # optional, for playback
 
-# load Kecil-TTS ONNX + G2P (stress=False, r='r', diph='glide', final_a='a')
-# output 24 kHz float PCM -> WAV. No model download code shown.</code></pre>
+from kecil_tts import KecilTTS, SAMPLE_RATE  # also: from suaradee import Suaradee
+
+tts = KecilTTS.from_pretrained()              # or KecilTTS('/path/to/model.onnx')
+y = tts('Assalamualaikum, selamat pagi.')     # float32 @ 24 kHz
+
+# play
+import sounddevice as sd
+sd.play(y, SAMPLE_RATE); sd.wait()
+
+# or save WAV (16-bit PCM mono @ 24 kHz)
+import wave, numpy as np
+pcm = (np.clip(y, -1, 1) * 32767).astype('<i2')
+with wave.open('out.wav', 'wb') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(SAMPLE_RATE)
+    w.writeframes(pcm.tobytes())
+
+# CLI: python -m kecil_tts 'Selamat pagi.' -o out.wav</code></pre>
   </div>
 </section>
 
