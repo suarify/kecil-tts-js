@@ -952,6 +952,12 @@ header.header-card .benefits{clear:both!important;margin-top:10px!important}
 header.header-card h1 .h1-8m,h1 .h1-8m{color:#0f766e!important;font-weight:800!important}
 </style>
 
+<style id="no-text-correction">
+/* No browser spellcheck / language-correction styling in the text box */
+textarea::spelling-error,textarea::grammar-error{text-decoration:none!important}
+#fxModal .fx-speed{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 14px!important;color:#451a03!important;font-weight:700!important}
+#fxModal .fx-speed #speed{width:180px}
+</style>
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
@@ -1041,7 +1047,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div class="text-wrap">
         <h2 class="spk-title" data-i18n="text">1 &middot; Type your Text</h2>
 <label>
-          <textarea id="text">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
+          <textarea id="text" spellcheck="false" autocorrect="off" autocapitalize="off">Assalamualaikum, selamat pagi! Boleh saya bantu encik dengan bayaran RM1,250.50. Jangan lupa juga ya, temu janji pukul empat petang nanti, kita berjumpa di Subang Jaya.</textarea>
         </label>
         <div id="loadOverlay" class="overlay" hidden>
           <div class="overlay-card">
@@ -1065,9 +1071,6 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       </select>
       <div class="row">
         <label><span data-i18n="version">Version</span> <select id="version"></select></label>
-        <label><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
-          <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
-        </label>
       </div>
 
       <div id="fxDetails" class="fx-head effects-row">
@@ -1081,6 +1084,9 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
           <button type="button" class="modal-close fx-close" id="fxClose" aria-label="Close">&#215;</button>
           <h2 id="fxModalTitle"><span data-i18n="effects">Effects</span> <span class="tag">same knobs as the HF Space</span></h2>
           <p class="note">Choose a preset or move any slider. The generated code at the bottom follows these settings.</p>
+          <label class="fx-speed"><span data-i18n="speed">Speed:</span> <span id="speedValue">1.0</span>
+            <input id="speed" type="range" min="0.5" max="2" step="0.1" value="1" />
+          </label>
           <label>Preset
             <select id="fxPreset"><option value="">Custom</option><option value="No effects">No effects</option></select>
           </label>
