@@ -1287,7 +1287,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
   </div>
   <div class="snippet">
     <div class="snippet-head"><h3>Python (ONNX)</h3><button class="copy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('useitPy').textContent)">Copy</button></div>
-    <pre><code id="useitPy">pip install kecil-tts        # or: pip install -e python  (onnxruntime + numpy)
+    <pre><code id="useitPy"># from repo root:  pip install -e python    # onnxruntime + numpy
 pip install sounddevice      # optional, for playback
 
 from kecil_tts import KecilTTS, SAMPLE_RATE
