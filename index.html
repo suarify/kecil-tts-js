@@ -718,6 +718,31 @@ h2.spk-title{display:block}
 .sky-sun,.sun,.sky-sun circle,.sun circle{fill:#fde047!important}
 </style>
 
+<style id="gh-clay3d2">
+/* sky clouds + sun: stronger 3D clay like the Generate (button.primary) clay look */
+.sky-cloud-a,.sky-cloud-b{
+  opacity:1!important;
+  filter:
+    drop-shadow(0 12px 18px rgba(146,64,14,.32))
+    drop-shadow(0 -3px 5px rgba(255,255,255,.96))
+    drop-shadow(0 2px 2px rgba(120,53,15,.30))!important;
+}
+.sky-cloud-a{fill:linear-gradient(#fffdf5,#fef3c7)!important;fill:#fffdf5!important;stroke:#fde68a!important;stroke-width:2!important;paint-order:stroke fill}
+.sky-cloud-b{fill:#fef3c7!important;stroke:#f3d078!important;stroke-width:2!important;paint-order:stroke fill}
+.sky-sun,.sun{
+  filter:drop-shadow(0 12px 18px rgba(146,64,14,.34)) drop-shadow(0 -2px 4px rgba(255,255,255,.9))!important;
+}
+.sky-sun circle,.sun circle,.sky-sun,.sun{fill:#fde047!important}
+.sky-sun,.sun [fill]{fill:#fde047!important}
+/* same clay family as button.primary / Generate audio */
+.card,.topbar,.waveform-card,.mascot-tile{
+  border-radius:18px 22px 20px 24px/22px 18px 24px 20px!important;
+}
+button.primary,#generate{
+  box-shadow:0 6px 14px rgba(180,83,9,.32),inset 0 2px 3px rgba(254,249,195,.85),inset 0 -3px 5px rgba(146,64,14,.45),0 8px 0 rgba(146,64,14,.18)!important;
+}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
