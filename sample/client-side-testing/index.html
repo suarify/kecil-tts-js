@@ -1306,7 +1306,12 @@ with wave.open('out.wav', 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SAMPLE_RATE)
     w.writeframes(pcm.tobytes())
 
-# CLI: python -m kecil_tts 'Selamat pagi.' -o out.wav</code></pre>
+# streaming: first audio sooner
+# for piece in tts.stream('Assalamualaikum, selamat pagi.'):
+#     play(piece)
+
+# CLI: python -m kecil_tts 'Selamat pagi.' -o out.wav
+# local model: KecilTTS('/path/to/model.onnx')  /  env KECIL_TTS_MODEL</code></pre>
   </div>
 </section>
 
