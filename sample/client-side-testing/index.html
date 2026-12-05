@@ -1290,7 +1290,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
     <pre><code id="useitPy">pip install kecil-tts        # or: pip install -e python  (onnxruntime + numpy)
 pip install sounddevice      # optional, for playback
 
-from kecil_tts import KecilTTS, SAMPLE_RATE  # also: from suaradee import Suaradee
+from kecil_tts import KecilTTS, SAMPLE_RATE
 
 tts = KecilTTS.from_pretrained()              # or KecilTTS('/path/to/model.onnx')
 y = tts('Assalamualaikum, selamat pagi.')     # float32 @ 24 kHz
