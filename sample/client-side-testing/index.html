@@ -753,8 +753,42 @@ footer{position:relative!important;overflow:hidden}
 footer .sky-runner-big{display:block!important}
 </style>
 
+<style id="cloud-bg-ref">
+/* ===== reference drifting 3D clay clouds ===== */
+:root{--sky-top:#93c5fd;--sky-mid:#bae6fd;--sky-low:#e0f2fe;--sun-glow:#fef9c3;--clay-cloud:#ffffff;--clay-cloud-shade:#dbeafe}
+body{
+  background:
+    radial-gradient(circle at 86% 8%, rgba(254,249,195,.95) 0%, rgba(254,240,138,.45) 18%, rgba(224,242,254,0) 42%),
+    linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 44%,var(--sky-low) 100%)!important;
+  overflow-x:hidden!important;position:relative;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;z-index:40;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='clayGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23clayGrain)' opacity='0.5'/%3E%3C/svg%3E");
+  mix-blend-mode:soft-light;}
+.sky-clouds{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+.clay-cloud{position:absolute;left:0;will-change:transform;filter:drop-shadow(0 12px 18px rgba(14,116,144,.14));opacity:.92;}
+.clay-cloud svg{display:block;width:100%;height:auto;}
+.cloud-1{top:5%;width:240px;animation:driftCloudSlow 58s linear infinite;animation-delay:-12s;}
+.cloud-2{top:22%;width:175px;opacity:.82;animation:driftCloudMid 44s linear infinite;animation-delay:-28s;}
+.cloud-3{top:48%;width:280px;opacity:.78;animation:driftCloudSlow 72s linear infinite;animation-delay:-41s;}
+.cloud-4{top:72%;width:200px;opacity:.85;animation:driftCloudFast 38s linear infinite;animation-delay:-8s;}
+.cloud-5{top:86%;width:155px;opacity:.75;animation:driftCloudMid 50s linear infinite;animation-delay:-19s;}
+@keyframes driftCloudSlow{0%{transform:translateX(-320px) translateY(0px);}50%{transform:translateX(calc(50vw - 120px)) translateY(-5px);}100%{transform:translateX(calc(100vw + 80px)) translateY(0px);}}
+@keyframes driftCloudMid{0%{transform:translateX(-260px) translateY(0px);}50%{transform:translateX(calc(50vw - 90px)) translateY(4px);}100%{transform:translateX(calc(100vw + 80px)) translateY(0px);}}
+@keyframes driftCloudFast{0%{transform:translateX(-280px) translateY(0px);}50%{transform:translateX(calc(50vw - 100px)) translateY(-4px);}100%{transform:translateX(calc(100vw + 80px)) translateY(0px);}}
+/* hide old simple clouds + my clay overrides on them */
+.sky-cloud-a,.sky-cloud-b{display:none!important;}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
+<div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
+    <div class="clay-cloud cloud-1"><svg viewBox="0 0 240 110" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clayCloudGrad1" cx="40%" cy="25%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="65%" stop-color="#f0f9ff"/><stop offset="100%" stop-color="#bae6fd"/></radialGradient></defs><path d="M46 88C24.5 88 10 74.5 10 56.5C10 40.2 21.8 27.6 37.8 25.6C43.5 11.4 57.5 4 74 4C92.5 4 107.8 14.5 113.5 29.8C118.2 26.8 123.8 25 130 25C143.5 25 154.6 33.4 158.6 45.2C163.5 43.2 169 42 174.8 42C198.5 42 218 57.5 218 76.5C218 83.2 212.5 88 205 88H46Z" fill="url(#clayCloudGrad1)"/><ellipse cx="74" cy="24" rx="26" ry="12" fill="#ffffff" opacity="0.85"/><ellipse cx="132" cy="40" rx="18" ry="8" fill="#ffffff" opacity="0.7"/></svg></div>
+    <div class="clay-cloud cloud-2"><svg viewBox="0 0 200 95" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clayCloudGrad2" cx="45%" cy="20%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#93c5fd"/></radialGradient></defs><path d="M36 76C18 76 8 65 8 50C8 37.5 17.5 27.5 30 25.5C35.5 13 48 6 62 6C78 6 91 15.5 96 29C105 25 116 26.5 123.5 33.5C130 31.5 137.5 31.5 144.5 34C165 40.5 178 55.5 178 69C178 73.5 173.5 76 167 76H36Z" fill="url(#clayCloudGrad2)"/><ellipse cx="62" cy="22" rx="20" ry="9" fill="#ffffff" opacity="0.8"/></svg></div>
+    <div class="clay-cloud cloud-3"><svg viewBox="0 0 260 115" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clayCloudGrad3" cx="38%" cy="22%" r="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#f0f9ff"/><stop offset="100%" stop-color="#bae6fd"/></radialGradient></defs><path d="M52 94C27 94 12 79 12 60C12 42 25 28 43 26C50 11 65 4 83 4C104 4 121 15 127 31C133 27 140 25 147 25C162 25 175 34 179 47C198 46 218 58 218 77C218 87 210 94 199 94H52Z" fill="url(#clayCloudGrad3)"/><ellipse cx="83" cy="22" rx="28" ry="12" fill="#ffffff" opacity="0.85"/></svg></div>
+    <div class="clay-cloud cloud-4"><svg viewBox="0 0 210 98" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clayCloudGrad4" cx="42%" cy="24%" r="76%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#bae6fd"/></radialGradient></defs><path d="M40 80C21 80 10 68 10 53C10 39 20 29 34 27C40 14 53 7 68 7C85 7 98 16 103 29C112 26 123 28 130 35C148 36 164 47 164 62C164 73 156 80 145 80H40Z" fill="url(#clayCloudGrad4)"/><ellipse cx="68" cy="24" rx="22" ry="9" fill="#ffffff" opacity="0.82"/></svg></div>
+    <div class="clay-cloud cloud-5"><svg viewBox="0 0 180 85" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="clayCloudGrad5" cx="45%" cy="25%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="75%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#93c5fd"/></radialGradient></defs><path d="M32 68C16 68 8 58 8 46C8 35 16 27 28 25C33 14 44 8 56 8C70 8 81 16 85 27C98 27 112 36 112 50C112 61 104 68 94 68H32Z" fill="url(#clayCloudGrad5)"/></svg></div>
+  </div>
 <svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice">
   <g class="sky-sun">
     <circle cx="1060" cy="58" r="30" fill="#fde047" opacity=".85"/>
