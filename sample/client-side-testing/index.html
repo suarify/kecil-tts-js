@@ -815,6 +815,15 @@ section.clay-card,.card.clay-card{
 .text-wrap{border:none!important;box-shadow:none!important;background:transparent!important}
 </style>
 
+<style id="gh-benefits-mascot">
+/* benefits inside header-card */
+header.header-card .benefits,.header-card .benefits{margin:14px 0 0!important;width:100%!important}
+header.header-card .benefits span{background:linear-gradient(145deg,#fef9c3,#fde047)!important;border:1px solid #f3d078!important;border-radius:999px!important}
+/* mascot tile column not too wide */
+.header-card .mascot-tile,.brand-left .mascot-tile,header .mascot-tile{width:74px!important;height:74px!important;max-width:74px!important;flex:0 0 74px!important;flex-shrink:0!important;flex-basis:74px!important}
+.brand-left{min-width:0!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
@@ -859,8 +868,7 @@ section.clay-card,.card.clay-card{
         <h1>kecil tts 8m</h1>
         <p class="sub" data-i18n="heroSub">Malay text to speech, fully on your device. No API key, no server.</p>
       </div>
-    </header>
-
+    
     <div class="benefits">
       <span data-i18n="benefitPrivacy">🔒 Privacy - text stays on your device</span>
       <span data-i18n="benefitOffline">⚡ Offline after first download</span>
@@ -868,6 +876,7 @@ section.clay-card,.card.clay-card{
       <span data-i18n="benefitLocal">🇲🇾 Localised Bahasa Melayu Malaysia</span>
       <span data-i18n="benefitEdge">🖥️ Runs on CPU / edge devices</span>
     </div>
+  </header>
 
     <div class="topbar">
       <h2 data-i18n="getStarted">Get started</h2>
