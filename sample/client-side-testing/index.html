@@ -1272,7 +1272,29 @@ const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + pres
     </details>
   </div>
 
-  <footer>
+  
+<section class="card clay-card" id="useIt">
+  <h2 class="spk-title card-heading">Use it in your project</h2>
+  <p class="note" style="margin:0 0 12px">Install the package and call <code>speak</code>. Or use the ONNX model in Python. No API key, no server.</p>
+  <div class="snippet">
+    <div class="snippet-head"><h3>npm (JS)</h3><button class="copy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('useitNpm').textContent)">Copy</button></div>
+    <pre><code id="useitNpm">npm i @suarify/kecil-tts
+
+import { speak } from '@suarify/kecil-tts';
+
+const { wav } = await speak('Assalamualaikum, selamat pagi.', { voice: 'yati' });
+new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</code></pre>
+  </div>
+  <div class="snippet">
+    <div class="snippet-head"><h3>Python (ONNX)</h3><button class="copy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('useitPy').textContent)">Copy</button></div>
+    <pre><code id="useitPy">pip install onnxruntime
+
+# load Kecil-TTS ONNX + G2P (stress=False, r='r', diph='glide', final_a='a')
+# output 24 kHz float PCM -> WAV. No model download code shown.</code></pre>
+  </div>
+</section>
+
+<footer>
 <img class="sky-runner-big" src="./chick_running.gif" alt="">
     <img class="footer-cat" src="./chick_running.gif" alt="Running Kecil chick" />
     <div class="footer-brand">Built by Suarify</div>
