@@ -903,6 +903,16 @@ input[type=range]::-moz-range-thumb{
 #audioOut .wave-bar.active{background:#b45309!important;box-shadow:0 0 8px #f59e0b!important}
 </style>
 
+<style id="gear-loader-gh">
+#loaderPct{display:block;text-align:center;font-family:'Silkscreen',monospace;font-size:12px;font-weight:700;color:#78350f;margin-top:5px}
+.fx-gear{width:44px;height:44px;border-radius:16px;border:1px solid #b45309;cursor:pointer;font-size:20px;line-height:1;color:#fffdf5!important;
+  background:linear-gradient(145deg,#fbbf24 0%,#d97706 100%)!important;
+  box-shadow:0 6px 12px rgba(120,53,15,.38),inset 0 2px 3px rgba(255,249,195,.95),inset 0 -3px 5px rgba(120,53,15,.5)!important;
+  text-shadow:0 1px 2px rgba(120,53,15,.55);transition:transform .12s ease!important}
+.fx-gear:hover{transform:rotate(25deg) scale(1.07) translateY(-1px)!important;filter:brightness(1.05)}
+.fx-gear:active{transform:rotate(45deg) scale(.96) translateY(2px)!important;box-shadow:0 2px 5px rgba(120,53,15,.4),inset 0 2px 4px rgba(120,53,15,.5)!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
@@ -1024,6 +1034,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
       <div id="fxDetails" class="fx-head effects-row">
         <span class="effects-left"><strong data-i18n="effects">Effects</strong> <span class="tag">same knobs as the HF Space</span></span>
         <button type="button" id="effectsToggle" class="clay-switch" aria-label="Toggle audio effects"></button>
+        <button type="button" class="fx-gear" id="fxGear" title="Effects settings" aria-label="Effects settings">⚙</button>
       </div>
 
       <div id="fxModal" class="fx-modal modal-wrap" hidden>
@@ -1465,6 +1476,8 @@ ${body}
       if (modelReady || loadingModel) return;
       loadingModel = true;
       window.__chickShow && window.__chickShow();
+      window.__chickStatus && window.__chickStatus('Starting model download...', 2);
+      window.__chickTick=setInterval(function(){ if(window.__chickPct==null) return; window.__chickStatus && window.__chickStatus('Downloading model files...', Math.min(92, window.__chickPct+(window.__chickPct<20?1.2:0.5))); },700);
       const model = resolveModel($('voice').value, { version: $('version').value });
       overlayLog(`Loading ${model}...`);
       try {
@@ -1472,12 +1485,17 @@ ${body}
           voice: $('voice').value,
           version: $('version').value,
           progressCallback: (p) => {
-            if (p.status === 'progress' && p.file) overlayLog(`${p.file}: ${(p.progress ?? 0).toFixed(0)}%`);
-            if (window.__chickStatus) window.__chickStatus((p.status || 'Loading') + (p.file ? ' ' + p.file : ''), Math.round(p.progress ?? 0));
+            var pct = 0, extra='';
+            if (typeof p.loaded === 'number' && typeof p.total === 'number' && p.total > 0) { pct = (p.loaded / p.total) * 100; extra=' '+(p.loaded/1048576).toFixed(1)+' / '+(p.total/1048576).toFixed(1)+' MB'; }
+            else if (typeof p.progress === 'number') pct = (p.progress <= 1 ? p.progress * 100 : p.progress);
+            else if (typeof p.percent === 'number') pct = p.percent;
+            if (p.status === 'progress' && p.file) overlayLog(`${p.file}: ${pct.toFixed(0)}%`);
+            if (window.__chickStatus) window.__chickStatus((p.status || 'Loading') + (p.file ? ' ' + p.file : '') + extra, pct);
             else if (p.status !== 'done') overlayLog(`${p.status}: ${p.file ?? ''}`);
           },
         });
         modelReady = true;
+        if(window.__chickTick){clearInterval(window.__chickTick);window.__chickTick=null;}
         window.__chickStatus && window.__chickStatus('Model ready', 100);
         window.__chickHide && window.__chickHide();
         $('text').disabled = false;
@@ -1487,6 +1505,7 @@ ${body}
         $('generate').disabled = false;
         log(`Model ready: ${model}`);
       } catch (e) {
+        if(window.__chickTick){clearInterval(window.__chickTick);window.__chickTick=null;}
         overlayLog(`ERROR: ${e.message}`);
         window.__chickHide && window.__chickHide();
         modelReady = false;
@@ -1726,6 +1745,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
     <div class="chick-sprite row2 runner"></div>
     <div class="loader-title">Loading the little chick</div>
     <div class="clay-load-track"><i></i></div>
+    <span id="loaderPct">0%</span>
     <div class="loader-status" id="loaderStatus">Starting...</div>
     <div class="loader-note">Everything runs on your device. No upload.</div>
   </div>
@@ -1792,10 +1812,14 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
   var bar=document.querySelector('.clay-load-track i'), label=document.getElementById('loaderStatus');
   window.__chickStatus=function(text,pct){
     if(label) label.textContent=text||'';
-    if(bar && typeof pct==='number'){
+    if(typeof pct!=='number'||!isFinite(pct)) return;
+    pct=Math.max(0,Math.min(100,Math.round(pct))); window.__chickPct=pct;
+    if(bar){
       bar.style.animation='none'; bar.style.left='1px';
-      bar.style.width=Math.max(2,Math.min(100,pct))+'%';
+      bar.style.width=pct+'%';
     }
+    var pctEl=document.getElementById('loaderPct');
+    if(pctEl) pctEl.textContent=pct+'%';
   };
 })();
 </script>
@@ -1904,5 +1928,6 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
 })();
 </script>
 
+<script>(function(){var b=document.getElementById('fxGear'),m=document.getElementById('fxModal');if(b&&m)b.onclick=function(){m.hidden=false;};})();</script>
 </body>
 </html>
