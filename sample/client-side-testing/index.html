@@ -780,6 +780,32 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;z-
 .sky-cloud-a,.sky-cloud-b{display:none!important;}
 </style>
 
+<style id="gh-header-clay">
+/* reference cloud.bg.html clay card + header + get-started box */
+.clay-card{
+  background:linear-gradient(165deg,rgba(255,253,246,.95) 0%,rgba(254,243,199,.94) 100%)!important;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)!important;
+  border-radius:26px!important;padding:22px 24px!important;position:relative!important;
+  box-shadow:0 16px 30px rgba(120,53,15,.14),0 4px 10px rgba(120,53,15,.08),inset 0 3px 6px rgba(255,255,255,.98),inset 0 -6px 10px rgba(217,119,6,.22)!important;
+  border:1px solid #f3d078!important;color:#451a03!important;
+}
+header.clay-card,header.header-card,.header-card{margin-bottom:18px!important}
+.header-card{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;flex-wrap:wrap!important}
+.brand-left{display:flex!important;align-items:center!important;gap:16px!important}
+/* header box + Get started box + card same styling */
+header,header.clay-card,#tryDetails,.card,.clay-card,
+section.clay-card,.card.clay-card{
+  background:linear-gradient(165deg,rgba(255,253,246,.95) 0%,rgba(254,243,199,.94) 100%)!important;
+  border-radius:26px!important;border:1px solid #f3d078!important;
+  box-shadow:0 16px 30px rgba(120,53,15,.14),0 4px 10px rgba(120,53,15,.08),inset 0 3px 6px rgba(255,255,255,.98),inset 0 -6px 10px rgba(217,119,6,.22)!important;
+}
+.header-actions{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important}
+/* mascot tile reference */
+.mascot-tile{width:74px!important;height:74px!important;border-radius:22px!important;background:linear-gradient(145deg,#fffbeb 0%,#fde047 100%)!important;box-shadow:0 10px 18px rgba(146,64,14,.18),inset 0 3px 5px #fff,inset 0 -4px 7px #eab308!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important}
+.offline-badge{background:linear-gradient(145deg,#fef9c3 0%,#fde047 100%)!important;border-radius:999px!important;padding:8px 13px!important;box-shadow:0 6px 14px rgba(146,64,14,.15),inset 0 2px 3px #fff,inset 0 -3px 5px #eab308!important}
+.card-heading{font-size:17px!important;font-weight:800!important;color:#451a03!important}
+</style>
+
 </head>
 <div class="sky-decor" aria-hidden="true">
 <div class="sky-clouds" id="skyCloudsLayer" aria-hidden="true">
@@ -817,7 +843,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;z-
   </button>
 
   <div class="wrap">
-    <header class="hero">
+    <header class="clay-card header-card">
       <div class="mascot-tile"><div class="chick-sprite row4 hero-chick" aria-label="Animated Kecil chick logo"></div></div>
       <div>
         <p class="eyebrow">@suarify/kecil-tts</p>
