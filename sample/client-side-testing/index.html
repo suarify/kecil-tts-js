@@ -1258,12 +1258,10 @@ writeFileSync('out.wav', Buffer.from(wav));</code></pre>
 
         <div class="snippet">
           <div class="snippet-head"><h3>applyEffects() - with live preview</h3><div class="head-actions"><button class="try" data-run="code-fx">Try it</button><button class="copy" data-code="code-fx">Copy</button></div></div>
-          <p class="purpose">Applies the HF Space effect chain - tone, exciter, doubling/chorus, echo, room and limiter - to audio.</p>
-          <pre><code id="code-fx">import { speak, applyEffects } from '@suarify/kecil-tts';
+          <p class="purpose">Applies the HF Space effect chain - tone, exciter, doubling/chorus, echo, room and limiter - to raw PCM. speak() already applies effects; use speakPCM() when you want to apply them yourself.</p>
+          <pre><code id="code-fx">import { speakPCM, applyEffects } from '@suarify/kecil-tts';
 
-const { audio, sampleRate } = await speak('Selamat malam.', {
-  voice: 'yati', effects: { preset: 'Warm + presence' },
-});
+const { audio, sampleRate } = await speakPCM('Selamat malam.');
 const shaped = applyEffects(audio, { sampleRate, effects: { preset: 'Warm + presence' } });</code></pre>
           <audio id="fxPreview" class="fx-preview" controls></audio>
           <p class="note">Press <b>Try it</b> to render the snippet and hear it here.</p>
@@ -1509,12 +1507,11 @@ sf.write("out.wav", y, SAMPLE_RATE)   # 16-bit PCM mono WAV
     }
     function updateFxCode() {
       const literal = effectsLiteral();
-      const code = `import { speak, applyEffects } from '@suarify/kecil-tts';
+      const code = `import { speakPCM, applyEffects } from '@suarify/kecil-tts';
 
-const { audio, sampleRate } = await speak('Selamat malam.', {
+const { audio, sampleRate } = await speakPCM('Selamat malam.', {
   voice: '${$('voice').value}',
   speed: ${Number($('speed').value)},
-  effects: ${literal},
 });
 const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
       const el = $('code-fx');
@@ -1523,13 +1520,17 @@ const shaped = applyEffects(audio, { sampleRate, effects: ${literal} });`;
     }
 
     function updateLiveCode() {
-      const model = $('version').value;
+      const voice = $('voice').value;
+      const version = $('version').value;
       const speed = Number($('speed').value);
       const literal = effectsLiteral();
-      const body = $('useStream').checked
-        ? `const chunks = [];\nfor await (const pcm of stream(text, { model: '${model}', speed: ${speed}, effects: ${literal} })) chunks.push(pcm);\nconst wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);`
-        : `const { wav } = await speak(text, { model: '${model}', speed: ${speed}, effects: ${literal} });`;
-      const code = `import { ${$('useStream').checked ? 'stream, concatFloat32, encodeWav, SAMPLE_RATE' : 'speak'} } from '@suarify/kecil-tts';
+      const streaming = $('useStream').checked;
+      const options = `voice: '${voice}', version: '${version}', speed: ${speed}`;
+      const body = streaming
+        ? `const chunks = [];\nfor await (const pcm of stream(text, { ${options} })) chunks.push(pcm);\nconst audio = applyEffects(concatFloat32(chunks), { sampleRate: SAMPLE_RATE, effects: ${literal} });\nconst wav = encodeWav(audio, SAMPLE_RATE);`
+        : `const { wav } = await speak(text, { ${options}, effects: ${literal} });`;
+      const imports = streaming ? 'stream, concatFloat32, applyEffects, encodeWav, SAMPLE_RATE' : 'speak';
+      const code = `import { ${imports} } from '@suarify/kecil-tts';
 
 const text = ${JSON.stringify($('text').value)};
 ${body}
@@ -1721,9 +1722,10 @@ ${body}
       },
       'code-node': async () => ({ message: 'Node-only snippet. Run: node sample/node-server-testing/server.mjs' }),
       'code-fx': async () => {
-        const r = await speak('Selamat malam, ini ujian efek.', { voice: 'nicole', effects: currentEffects() });
-        playResult(r.audio, r.sampleRate, 'fxPreview');
-        return r;
+        const { audio, sampleRate } = await speakPCM('Selamat malam, ini ujian efek.', { voice: 'nicole' });
+        const shaped = applyEffects(audio, { sampleRate, effects: currentEffects() });
+        playResult(shaped, sampleRate, 'fxPreview');
+        return { samples: shaped.length, sampleRate };
       },
     };
     document.querySelectorAll('.try').forEach((btn) => {
