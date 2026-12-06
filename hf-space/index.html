@@ -253,6 +253,11 @@ footer{text-align:center;margin-top:20px}
 .chick-sprite.row5.c1{background-position-x:0%}.chick-sprite.row5.c2{background-position-x:25%}
 .chick-sprite.row5.c3{background-position-x:50%}.chick-sprite.row5.c4{background-position-x:75%}
 .chick-sprite.row5.c5{background-position-x:100%}
+/* arbitrary static cell + second sprite sheet (5x5, 25 cells; both sheets loaded) */
+.chick-sprite.cell{animation:none!important}
+.chick-sprite.sprite2{background-image:url('./ElevenLabs_Background_removal.png')!important}
+.chick-sprite.c1{background-position-x:0%}.chick-sprite.c2{background-position-x:25%}
+.chick-sprite.c3{background-position-x:50%}.chick-sprite.c4{background-position-x:75%}.chick-sprite.c5{background-position-x:100%}
 @keyframes chickTalk{from{background-position-x:0%}to{background-position-x:100%}}
 @keyframes chickRun{from{background-position-x:0%}to{background-position-x:100%}}
 
@@ -787,8 +792,8 @@ let speaker = SPEAKERS[qs.get('speaker')] ? qs.get('speaker') : (qs.get('model')
 function drawSpeakers() {
   $('spk').innerHTML = '';
   for (const [k, s] of Object.entries(SPEAKERS)) {
-    const AV = { yati:'c3', michael:'c1', firdaus:'c2', nicole:'c4' };
-    const b = document.createElement('button'); b.className = k === speaker ? 'on' : ''; b.innerHTML = `<div class="chick-sprite row5 ${AV[k] || 'c3'} voice-avatar"></div><span class="vtxt"><b>${s.name}</b><span>${s.sub}</span></span>`;
+    const AV = { yati:'row2 c5 cell sprite2', michael:'row5 c1', firdaus:'row5 c2', nicole:'row3 c4 cell sprite2' };
+    const b = document.createElement('button'); b.className = k === speaker ? 'on' : ''; b.innerHTML = `<div class="chick-sprite ${AV[k] || 'row5 c3'} voice-avatar"></div><span class="vtxt"><b>${s.name}</b><span>${s.sub}</span></span>`;
     b.onclick = () => { if (k !== speaker) navigate(k, SPEAKERS[k].versions[0][0]); }; $('spk').appendChild(b);
   }
   const s = SPEAKERS[speaker]; $('ver').innerHTML = '';
@@ -1079,7 +1084,7 @@ load();
     setInterval(function(){ i=(i+1)%5; el.style.backgroundPositionX=frames[i]; }, speed);
   }
   document.querySelectorAll('.chick-sprite').forEach(function(el){
-    if(!el.classList.contains('row5')) animate(el);
+    if(!el.classList.contains('row5') && !el.classList.contains('cell')) animate(el);
   });
   var th=document.getElementById('theme'); void th;
 })();
