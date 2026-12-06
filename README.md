@@ -1,6 +1,8 @@
 # @suarify/kecil-tts
 
-<img src="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" alt="Kecil TTS chick logo" width="160" />
+<a href="https://suarify.github.io/kecil-tts-js/">
+  <img src="https://raw.githubusercontent.com/suarify/kecil-tts-js/main/sample/client-side-testing/kecil-logo.png" alt="Kecil TTS mascot — the Suarify chick" width="160" />
+</a>
 
 [![npm version](https://img.shields.io/npm/v/@suarify/kecil-tts)](https://www.npmjs.com/package/@suarify/kecil-tts)
 [![license](https://img.shields.io/npm/l/@suarify/kecil-tts)](LICENSE)
@@ -24,6 +26,19 @@ Good fits include IVR and call centre prompts, voice bots, kiosks, offline helpe
 [![Kecil TTS live demo](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/screenshot.jpg)](https://suarify.github.io/kecil-tts-js/)
 
 Open the [live demo](https://suarify.github.io/kecil-tts-js/) or the [Hugging Face Space](https://huggingface.co/spaces/Suarify/kecil-tts-web) to type Malay text and listen in the browser.
+
+### Sample audio
+
+All four speakers saying the same greeting, **"Assalamualaikum, selamat pagi."** Each clip is the raw output of that voice's default model at 24 kHz mono, with no effects applied. Click a voice to listen or download the WAV.
+
+| Voice | Sample |
+| --- | --- |
+| **Yati** (default, female) | [▶ Listen — 2.4 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-yati.wav) |
+| **Michael** (male) | [▶ Listen — 2.2 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-michael.wav) |
+| **Firdaus** (male) | [▶ Listen — 2.1 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-firdaus.wav) |
+| **Nicole** (female) | [▶ Listen — 2.5 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-nicole.wav) |
+
+To try different text, speeds and effects, use the [voice picker in the live demo](https://suarify.github.io/kecil-tts-js/). The clips can be regenerated with [`scripts/make-audio-samples.py`](scripts/make-audio-samples.py).
 
 ## Get started
 
@@ -126,6 +141,7 @@ Common options include `voice`, `version`, `model`, `speed`, `effects`, `device`
 - [`sample/client-side-testing`](sample/client-side-testing) browser demo.
 - [`sample/external-consumer-test`](sample/external-consumer-test) standalone npm frontend test.
 - [`sample/external-server-test`](sample/external-server-test) standalone npm server test.
+- [`docs/audio`](docs/audio) four WAV samples of all voices saying "Assalamualaikum, selamat pagi."
 
 ## Server-side ONNX
 

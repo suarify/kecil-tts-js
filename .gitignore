@@ -3,4 +3,5 @@
 dist/
 *.log
 *.wav
+!docs/audio/*.wav
 .DS_Store
