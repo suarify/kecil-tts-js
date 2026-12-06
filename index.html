@@ -250,6 +250,11 @@ footer{text-align:center;margin-top:20px}
 .chick-sprite.row5.c1{background-position-x:0%}.chick-sprite.row5.c2{background-position-x:25%}
 .chick-sprite.row5.c3{background-position-x:50%}.chick-sprite.row5.c4{background-position-x:75%}
 .chick-sprite.row5.c5{background-position-x:100%}
+/* arbitrary static cell + second sprite sheet (5x5, 25 cells; both sheets loaded) */
+.chick-sprite.cell{animation:none!important}
+.chick-sprite.sprite2{background-image:url('./ElevenLabs_Background_removal.png')!important}
+.chick-sprite.c1{background-position-x:0%}.chick-sprite.c2{background-position-x:25%}
+.chick-sprite.c3{background-position-x:50%}.chick-sprite.c4{background-position-x:75%}.chick-sprite.c5{background-position-x:100%}
 @keyframes chickTalk{from{background-position-x:0%}to{background-position-x:100%}}
 @keyframes chickRun{from{background-position-x:0%}to{background-position-x:100%}}
 
@@ -1827,9 +1832,9 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
 
 <script>
 (function(){
-  var map={yati:'c3',michael:'c1',firdaus:'c2',nicole:'c4'};
+  var map={yati:'row2 c5 cell sprite2',michael:'row5 c1',firdaus:'row5 c2',nicole:'row3 c4 cell sprite2'};
   var sel=document.getElementById('voice'), av=document.getElementById('voiceAvatar');
-  function upd(){ if(sel&&av) av.className='chick-sprite row5 '+(map[sel.value]||'c3')+' voice-avatar'; }
+  function upd(){ if(sel&&av) av.className='chick-sprite '+(map[sel.value]||'row5 c3')+' voice-avatar'; }
   if(sel) sel.addEventListener('change',upd);
   upd();
 })();
@@ -1868,7 +1873,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
     setInterval(function(){ i=(i+1)%5; el.style.backgroundPositionX=frames[i]; }, speed);
   }
   document.querySelectorAll('.chick-sprite').forEach(function(el){
-    if(!el.classList.contains('row5')) animate(el);
+    if(!el.classList.contains('row5') && !el.classList.contains('cell')) animate(el);
   });
   var th=document.getElementById('theme'); void th;
 })();
@@ -1916,7 +1921,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
 
 <script>
 (function(){
-  var speakers=[['yati','Yati','female','c3'],['michael','Michael','male','c1'],['firdaus','Firdaus','male','c2'],['nicole','Nicole','female','c4']];
+  var speakers=[['yati','Yati','female','row2 c5 cell sprite2'],['michael','Michael','male','row5 c1'],['firdaus','Firdaus','male','row5 c2'],['nicole','Nicole','female','row3 c4 cell sprite2']];
   var spk=document.getElementById('spk'), sel=document.getElementById('voice');
   function render(){
     if(!spk||!sel) return;
@@ -1925,7 +1930,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
       var k=speakers[i][0], name=speakers[i][1], g=speakers[i][2], cell=speakers[i][3];
       var b=document.createElement('button');
       b.className = k===sel.value ? 'on' : '';
-      b.innerHTML = '<div class="chick-sprite row5 '+cell+' voice-avatar"></div><span class="vtxt"><b>'+name+'</b><span>'+g+'</span></span>';
+      b.innerHTML = '<div class="chick-sprite '+cell+' voice-avatar"></div><span class="vtxt"><b>'+name+'</b><span>'+g+'</span></span>';
       (function(k){ b.onclick=function(){ sel.value=k; sel.dispatchEvent(new Event('change',{bubbles:true})); render(); }; })(k);
       spk.appendChild(b);
     }
