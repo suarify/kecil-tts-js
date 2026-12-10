@@ -797,7 +797,7 @@ let speaker = SPEAKERS[qs.get('speaker')] ? qs.get('speaker') : (qs.get('model')
 function drawSpeakers() {
   $('spk').innerHTML = '';
   for (const [k, s] of Object.entries(SPEAKERS)) {
-    const AV = { yati:'row2 c5 cell sprite2', michael:'row5 c1', firdaus:'row5 c2', nicole:'row3 c4 cell sprite2', sean:'row1 c1 cell sprite2' };
+    const AV = { yati:'row2 c5 cell sprite2', michael:'row5 c1', firdaus:'row5 c2', nicole:'row3 c4 cell sprite2', sean:'row2 c1 cell sprite2' };
     const b = document.createElement('button'); b.className = k === speaker ? 'on' : ''; b.innerHTML = `<div class="chick-sprite ${AV[k] || 'row5 c3'} voice-avatar"></div><span class="vtxt"><b>${s.name}</b><span>${s.sub}</span></span>`;
     b.onclick = () => { if (k !== speaker) navigate(k, SPEAKERS[k].versions[0][0]); }; $('spk').appendChild(b);
   }
