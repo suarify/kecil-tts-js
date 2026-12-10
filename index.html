@@ -1835,7 +1835,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
 
 <script>
 (function(){
-  var map={yati:'row2 c5 cell sprite2',michael:'row5 c1',firdaus:'row5 c2',nicole:'row3 c4 cell sprite2',sean:'row1 c1 cell sprite2'};
+  var map={yati:'row2 c5 cell sprite2',michael:'row5 c1',firdaus:'row5 c2',nicole:'row3 c4 cell sprite2',sean:'row2 c1 cell sprite2'};
   var sel=document.getElementById('voice'), av=document.getElementById('voiceAvatar');
   function upd(){ if(sel&&av) av.className='chick-sprite '+(map[sel.value]||'row5 c3')+' voice-avatar'; }
   if(sel) sel.addEventListener('change',upd);
@@ -1924,7 +1924,7 @@ document.addEventListener('fxchange', function(){ try{ updateFxCode(); }catch(e)
 
 <script>
 (function(){
-  var speakers=[['yati','Yati','female','row2 c5 cell sprite2'],['michael','Michael','male','row5 c1'],['firdaus','Firdaus','male','row5 c2'],['nicole','Nicole','female','row3 c4 cell sprite2'],['sean','Sean','male','row1 c1 cell sprite2']];
+  var speakers=[['yati','Yati','female','row2 c5 cell sprite2'],['michael','Michael','male','row5 c1'],['firdaus','Firdaus','male','row5 c2'],['nicole','Nicole','female','row3 c4 cell sprite2'],['sean','Sean','male','row2 c1 cell sprite2']];
   var spk=document.getElementById('spk'), sel=document.getElementById('voice');
   function render(){
     if(!spk||!sel) return;
