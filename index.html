@@ -1635,10 +1635,14 @@ ${body}
         const t0 = performance.now();
         if ($('useStream').checked) {
           const chunks = [];
-          for await (const chunk of stream($('text').value, opts())) chunks.push(chunk);
+          for await (const chunk of stream($('text').value, opts())) {
+            chunks.push(chunk);
+            currentWav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);   // download works while it streams
+          }
           let audio = concatFloat32(chunks);
           if (currentEffects() !== 'No effects') {
             audio = applyEffects(audio, { sampleRate: SAMPLE_RATE, effects: currentEffects() });
+            currentWav = encodeWav(audio, SAMPLE_RATE);
           }
           playAndShow(audio, SAMPLE_RATE);
           log(`Streamed ${chunks.length} chunks in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
@@ -1656,8 +1660,9 @@ ${body}
     });
     $('downloadIcon').addEventListener('click', () => {
       if (!currentWav) return log('Generate audio first.');
-      downloadWav(currentWav, { filename: 'kecil-tts.wav' });
-      log('Downloaded kecil-tts.wav');
+      const name = `kecil-tts-${$('voice').value}.wav`;
+      downloadWav(currentWav, { filename: name });
+      log(`Downloaded ${name}`);
     });
 
     // ---- Try-it runners ----
