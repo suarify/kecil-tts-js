@@ -705,7 +705,10 @@ const SPEAKERS = {
     versions: [['Suarify/kecil-tts-firdaus-v0.1', 'v0.1']] },
   nicole: { name: 'Nicole', sub: 'female', card: 'https://huggingface.co/Suarify/kecil-tts-nicole-v0.2',
     note: 'Female voice rebuilt from Yati v0.5 with fixed loudness and +25% volume (v0.2). v0.1 was an early, soft release.',
-    versions: [['Suarify/kecil-tts-nicole-v0.2', 'v0.2 (latest)'], ['Suarify/kecil-tts-nicole-v0.1', 'v0.1']] }
+    versions: [['Suarify/kecil-tts-nicole-v0.2', 'v0.2 (latest)'], ['Suarify/kecil-tts-nicole-v0.1', 'v0.1']] },
+  sean: { name: 'Sean', sub: 'male', card: 'https://huggingface.co/Suarify/kecil-tts-sean-v0.1',
+    note: 'Male voice, early release. Candidate int8 weights published at the owner request; see the model card for limits.',
+    versions: [['Suarify/kecil-tts-sean-v0.1', 'v0.1']] }
 };
 const qs = new URLSearchParams(location.search);
 // ---- speed benchmarks (1 CPU thread, 24 kHz audio) used by the live highlight ----
@@ -790,11 +793,11 @@ function playhead(){
 function startPlayhead(){ if (waveRAF) cancelAnimationFrame(waveRAF); waveRAF = requestAnimationFrame(playhead); }
 window.addEventListener('resize', () => drawWave(lastAudio, null));
 
-let speaker = SPEAKERS[qs.get('speaker')] ? qs.get('speaker') : (qs.get('model') || '').includes('michael') ? 'michael' : (qs.get('model') || '').includes('nicole') ? 'nicole' : (qs.get('model') || '').includes('firdaus') ? 'firdaus' : 'yati';
+let speaker = SPEAKERS[qs.get('speaker')] ? qs.get('speaker') : (qs.get('model') || '').includes('michael') ? 'michael' : (qs.get('model') || '').includes('nicole') ? 'nicole' : (qs.get('model') || '').includes('firdaus') ? 'firdaus' : (qs.get('model') || '').includes('sean') ? 'sean' : 'yati';
 function drawSpeakers() {
   $('spk').innerHTML = '';
   for (const [k, s] of Object.entries(SPEAKERS)) {
-    const AV = { yati:'row2 c5 cell sprite2', michael:'row5 c1', firdaus:'row5 c2', nicole:'row3 c4 cell sprite2' };
+    const AV = { yati:'row2 c5 cell sprite2', michael:'row5 c1', firdaus:'row5 c2', nicole:'row3 c4 cell sprite2', sean:'row1 c1 cell sprite2' };
     const b = document.createElement('button'); b.className = k === speaker ? 'on' : ''; b.innerHTML = `<div class="chick-sprite ${AV[k] || 'row5 c3'} voice-avatar"></div><span class="vtxt"><b>${s.name}</b><span>${s.sub}</span></span>`;
     b.onclick = () => { if (k !== speaker) navigate(k, SPEAKERS[k].versions[0][0]); }; $('spk').appendChild(b);
   }

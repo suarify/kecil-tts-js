@@ -62,6 +62,9 @@ export const VOICE_VERSIONS = Object.freeze({
     { id: 'Suarify/kecil-tts-nicole-v0.2', label: 'v0.2 (latest)' },
     { id: 'Suarify/kecil-tts-nicole-v0.1', label: 'v0.1' },
   ]),
+  sean: Object.freeze([
+    { id: 'Suarify/kecil-tts-sean-v0.1', label: 'v0.1' },
+  ]),
 });
 
 const voiceInfo = (key, name, gender, sub, card, note) => Object.freeze({
@@ -86,6 +89,9 @@ export const VOICES = Object.freeze({
   nicole: voiceInfo('nicole', 'Nicole', 'female', 'female voice',
     'https://huggingface.co/Suarify/kecil-tts-nicole-v0.2',
     'Rebuilt from Yati v0.5 with fixed loudness and +25% volume.'),
+  sean: voiceInfo('sean', 'Sean', 'male', 'male voice · new',
+    'https://huggingface.co/Suarify/kecil-tts-sean-v0.1',
+    'Early release. Candidate int8 weights published at the owner request; see the model card for limits.'),
 });
 
 export const DEFAULT_VOICE = 'yati';

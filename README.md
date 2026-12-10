@@ -17,7 +17,7 @@ Malay text to speech for browsers and Node.js. Each voice is one small ONNX file
 - Private by design. Synthesis runs locally with WebGPU or WASM, so typed text and audio do not leave the device.
 - No GPU needed. One CPU thread is enough for kiosks, edge devices and older laptops.
 - Malay, properly localized. Normalization and G2P are built in, including everyday Malaysian English words.
-- Four speakers with versions. Yati, Michael, Firdaus and Nicole, each with several releases.
+- Five speakers with versions. Yati, Michael, Firdaus, Nicole and Sean, each with several releases.
 
 Good fits include IVR and call centre prompts, voice bots, kiosks, offline helpers, accessible reading, e-learning and Node.js services that need speech without a cloud dependency.
 
@@ -29,7 +29,7 @@ Open the [live demo](https://suarify.github.io/kecil-tts-js/) or the [Hugging Fa
 
 ### Sample audio
 
-All four speakers saying the same greeting, **"Assalamualaikum, selamat pagi."** Each clip is the raw output of that voice's default model at 24 kHz mono, with no effects applied. Click a voice to listen or download the WAV.
+All five speakers saying the same greeting, **"Assalamualaikum, selamat pagi."** Each clip is the raw output of that voice's default model at 24 kHz mono, with no effects applied. Click a voice to listen or download the WAV.
 
 | Voice | Sample |
 | --- | --- |
@@ -37,6 +37,7 @@ All four speakers saying the same greeting, **"Assalamualaikum, selamat pagi."**
 | **Michael** (male) | [▶ Listen — 2.2 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-michael.wav) |
 | **Firdaus** (male) | [▶ Listen — 2.1 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-firdaus.wav) |
 | **Nicole** (female) | [▶ Listen — 2.5 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-nicole.wav) |
+| **Sean** (male) | [▶ Listen — 2.3 s](https://raw.githubusercontent.com/suarify/kecil-tts-js/main/docs/audio/assalamualaikum-selamat-pagi-sean.wav) |
 
 To try different text, speeds and effects, use the [voice picker in the live demo](https://suarify.github.io/kecil-tts-js/). The clips can be regenerated with [`scripts/make-audio-samples.py`](scripts/make-audio-samples.py).
 
@@ -90,6 +91,7 @@ For a full agent guide with use cases, voice tables, effect knobs and many examp
 | `michael` | `Suarify/kecil-tts-michael-v0.3.1` | v0.1, v0.2, v0.2.2, v0.3.0, v0.3.1 |
 | `firdaus` | `Suarify/kecil-tts-firdaus-v0.1` | v0.1 |
 | `nicole` | `Suarify/kecil-tts-nicole-v0.2` | v0.1, v0.2 |
+| `sean` | `Suarify/kecil-tts-sean-v0.1` | v0.1 |
 
 ```js
 import { listVoices, listVersions, resolveModel } from '@suarify/kecil-tts';
@@ -158,7 +160,7 @@ Numbers below come from the published model cards. They are measured on the rele
 | Output | 24 kHz mono |
 | CPU speed | about 19x to 21x real time on one ONNX Runtime thread, measured on Michael v0.3.x |
 | Runtime | WebGPU or WASM in the browser, ONNX Runtime in Node.js |
-| Voices | 4 speakers across 14 released versions |
+| Voices | 5 speakers across 15 released versions |
 | Cost | one file, fully offline, no server or API cost |
 
 ### Naturalness by voice

@@ -39,6 +39,7 @@ MODELS = {
     "michael": "Suarify/kecil-tts-michael-v0.3.1",
     "firdaus": "Suarify/kecil-tts-firdaus-v0.1",
     "nicole": "Suarify/kecil-tts-nicole-v0.2",
+    "sean": "Suarify/kecil-tts-sean-v0.1",
 }
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "docs", "audio")
