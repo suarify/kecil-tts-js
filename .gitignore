@@ -5,3 +5,8 @@ dist/
 *.wav
 !docs/audio/*.wav
 .DS_Store
+
+sample/enhance-compare/models/
+sample/enhance-compare/audio/
+sample/enhance-compare/spectro/
+sample/enhance-compare/stats.json

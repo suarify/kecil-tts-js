@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean voice — enhancement A/B · Kecil TTS</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap">
+  <div class="kicker">Suarify · Kecil TTS · local listening test</div>
+  <h1>Sean, before vs after speech enhancement</h1>
+  <p class="lede">
+    Same Sean model output, run through <b>FlashSR</b> (ONNX super-resolution),
+    <b>sherpa-onnx DPDFNet 2 HR</b>, <b>DeepFilterNet3</b> and two chains.
+    Every clip is loudness-matched to <b>−20 LUFS</b> (true peak ≤ −1.5 dBFS)
+    so only the timbre changes. Nothing leaves this machine.
+  </p>
+  <p class="hint">Shortcut: <kbd>space</kbd> flips A/B while playing.</p>
+</header>
+
+<main class="wrap">
+  <section class="panel ab" aria-label="A/B comparison">
+    <div class="ab-top">
+      <div class="tabs" id="textTabs" role="tablist"></div>
+      <div class="ab-actions">
+        <button id="blindBtn" class="ghost">Blind pick</button>
+        <button id="revealBtn" class="ghost" hidden>Reveal</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <button id="playBtn" class="play" aria-label="Play or pause">▶</button>
+      <div class="track">
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek">
+        <div class="times"><span id="cur">0:00.0</span><span id="dur">0:00.0</span></div>
+      </div>
+      <div class="side-switch">
+        <button id="sideA" class="side active">A · Raw</button>
+        <button id="sideB" class="side">B · <span id="bName">—</span></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="select">
+        <span>B source</span>
+        <select id="selB"></select>
+      </label>
+      <div class="now" id="now">A · Raw Sean · 24 kHz</div>
+    </div>
+
+    <div class="rating" id="ratingBox">
+      <span class="rating-label">Rate B — sounds…</span>
+      <div class="stars" id="stars" role="group" aria-label="Rate B naturalness">
+        <span class="star-hint">robotic</span>
+        <button data-v="1" title="1 · very robotic">1</button>
+        <button data-v="2" title="2 · robotic">2</button>
+        <button data-v="3" title="3 · same as raw">3</button>
+        <button data-v="4" title="4 · more natural">4</button>
+        <button data-v="5" title="5 · much more natural">5</button>
+        <span class="star-hint">natural</span>
+      </div>
+      <span class="rating-avg" id="ratingAvg"></span>
+    </div>
+  </section>
+
+  <section class="notes">
+    <h2>What to listen for</h2>
+    <ul>
+      <li><b>Air / sibilance:</b> FlashSR adds energy above 6 kHz. Does “s” sound clearer or splashy?</li>
+      <li><b>Metallic buzz:</b> denoisers can hollow out a clean TTS voice and leave a warble.</li>
+      <li><b>Prosody:</b> F0 spread should stay close to raw. Large drops mean flattened, robotic delivery.</li>
+      <li><b>Identity:</b> Sean should still sound like Sean, only cleaner — not like a different speaker.</li>
+    </ul>
+  </section>
+
+  <section id="cardSection">
+    <div class="section-head">
+      <h2>All variants</h2>
+      <p>Spectrogram + measured stats. Deltas are against the raw clip of the same sentence.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel ratings-panel">
+    <div class="section-head">
+      <h2>Your ratings</h2>
+      <p>Stored in this browser only. Use <b>Blind pick</b> above to rate without seeing the name.</p>
+    </div>
+    <div class="table-wrap"><table id="ratingTable"></table></div>
+  </section>
+
+  <section class="notes method">
+    <h2>Method</h2>
+    <p>
+      Sean <code>kecil-tts-sean-v0.1</code> quantized ONNX, 24 kHz mono, speed 1.0.
+      FlashSR: 24→16 kHz, ONNX upsampler → 48 kHz. DPDFNet: <code>dpdfnet2_48khz_hr.onnx</code>
+      from the sherpa-onnx speech-enhancement release, 24 kHz in → 48 kHz out. DeepFilterNet3 at 48 kHz.
+      Chains run denoise first, then the second model. Loudness matched with pyloudnorm.
+      Metrics computed at 48 kHz: spectral centroid, energy above 6 kHz, spectral flatness,
+      harmonic-to-residual ratio, pYIN F0 median/std in semitones.
+    </p>
+    <p class="muted">
+      Note: these enhancers are trained on noisy real speech. A clean synthetic voice is out of
+      distribution, so “enhancement” can just as easily remove the breath that makes it human.
+      The numbers are a guide; your ears decide.
+    </p>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

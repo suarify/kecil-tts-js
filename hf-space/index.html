@@ -588,6 +588,7 @@ Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari
     <div class="row">
       <button id="go" class="go" disabled>Loading model…</button>
       <button id="replay" class="sec" disabled>Replay</button>
+      <button id="dlquick" class="sec" disabled>Download wav</button>
     </div>
   </section>
   <section class="card bench"><details id="benchd"><summary data-i18n="hbench">Benchmarks</summary>
@@ -883,7 +884,21 @@ function wav(audio, sr) {
   w(0, 'RIFF'); v.setUint32(4, 36 + audio.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, audio.length * 2, true);
   audio.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true)); return new Blob([b], { type: 'audio/wav' });
 }
-function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+  document.body.appendChild(a);                       // Firefox/Safari need the anchor in the document
+  try { a.click(); } catch (e) { try { window.open(url, '_blank'); } catch (e2) { location.href = url; } }
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);   // keep the URL alive long enough for the save to start
+}
+function joinParts(parts) {
+  let n = 0; for (const c of parts) n += c.length;
+  const out = new Float32Array(n); let o = 0;
+  for (const c of parts) { out.set(c, o); o += c.length; }
+  return out;
+}
 // effects UI
 const outs = {}, ins = {};
 for (const [g, rows] of FXP) {
@@ -927,22 +942,32 @@ $('go').onclick = async () => {
   const t0 = performance.now();   // time ONLY synthesis, not audio-context/FX setup
   const speed = +$('sp').value, parts = []; let next = AC.currentTime + 0.06, firstT = null;
   if ($('st').checked) {
-    for await (const c of tts.stream($('t').value, { speed })) { next = playChunk(c, next); parts.push(c); if (firstT === null) firstT = (performance.now() - t0) / 1000; }
+    for await (const c of tts.stream($('t').value, { speed })) {
+      next = playChunk(c, next); parts.push(c);
+      if (firstT === null) firstT = (performance.now() - t0) / 1000;
+      lastAudio = joinParts(parts);                    // download/replay work while streaming, not only at the end
+      for (const id of ['replay', 'dlraw', 'dlfx', 'dlquick']) $(id).disabled = false;
+    }
   } else {
     const { audio } = await tts.speak($('t').value, { speed }); parts.push(audio); firstT = (performance.now() - t0) / 1000; playChunk(audio, next);
   }
-  const n = parts.reduce((a, c) => a + c.length, 0); lastAudio = new Float32Array(n); let o = 0; for (const c of parts) { lastAudio.set(c, o); o += c.length; }
+  lastAudio = joinParts(parts); const n = lastAudio.length;
   const s = (performance.now() - t0) / 1000, sec = n / 24000;
   $('info').textContent = `${$('st').checked ? `first audio after ${firstT.toFixed(2)} s (streaming starts playback sooner; total synthesis is unchanged); ` : ''}${sec.toFixed(2)} s of audio in ${s.toFixed(2)} s on ${tts.device} (${(sec / s).toFixed(1)}x real time).`;
   speedStrip(sec / s, s, firstT, tts.device, sec, $('st').checked);
   $('stats').classList.add('on'); $('wave').classList.add('on');
   waveStart = AC.currentTime + 0.06; drawWave(lastAudio, 0); startPlayhead();
-  for (const id of ['replay', 'dlraw', 'dlfx']) $(id).disabled = false;
+  for (const id of ['replay', 'dlraw', 'dlfx', 'dlquick']) $(id).disabled = false;
   $('go').disabled = false;
 };
 $('replay').onclick = async () => { if (!lastAudio) return; await ensureAudio(); waveStart = AC.currentTime + 0.03; playChunk(lastAudio, waveStart); startPlayhead(); };
-$('dlraw').onclick = () => lastAudio && download(wav(lastAudio, 24000), 'yati.wav');
-$('dlfx').onclick = async () => { if (lastAudio) download(wav(await renderFx(lastAudio, fp), 24000), 'yati_effects.wav'); };
+$('dlraw').onclick = () => lastAudio && download(wav(lastAudio, 24000), speaker + '.wav');
+$('dlquick').onclick = () => lastAudio && download(wav(lastAudio, 24000), speaker + '.wav');
+$('dlfx').onclick = async () => {
+  if (!lastAudio) return;
+  try { download(wav(await renderFx(lastAudio, fp), 24000), speaker + '_effects.wav'); }
+  catch (e) { $('info').textContent = 'Effects render failed: ' + (e.message || e); }
+};
 $('dev').value = qs.get('device') || 'auto';
 $('dev').onchange = $('ver').onchange = () => navigate(speaker, $('ver').value);
 window.__kecil = window.__suaradee = { load, get tts() { return tts; }, get speaker() { return speaker; } };
