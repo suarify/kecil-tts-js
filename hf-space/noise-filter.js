@@ -3,10 +3,7 @@
 // Off by default: these models target noisy microphone input, so they can
 // colour clean synthetic speech. Enable from the Effects lab only if useful.
 
-const RN_MODULE = './noise/rnnoise/index.js';
-const RN_WORKLET = './noise/rnnoise/workletProcessor.js';
-const RN_WASM = './noise/rnnoise/rnnoise.wasm';
-const RN_SIMD = './noise/rnnoise/rnnoise_simd.wasm';
+const RN_SYNC = './noise/rnnoise-sync.js';
 const DF_MODULE = './noise/deepfilternet.js';
 const DF_WASM = new URL('./noise/assets/deepfilternet/df_bg.wasm', import.meta.url).href;
 const DF_MODEL = new URL('./noise/assets/deepfilternet/DeepFilterNet3_onnx.tar.gz', import.meta.url).href;
@@ -16,11 +13,6 @@ let rnLoad, dfLoad, progressCb = null;
 
 export function setFilterProgress(cb) { progressCb = cb; }
 function report(p) { if (progressCb) { try { progressCb(p); } catch (e) { /* ignore UI errors */ } } }
-
-const simdOk = () => WebAssembly.validate(new Uint8Array([
-  0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123,
-  3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11,
-]));
 
 // fetch with real byte progress when the server sends Content-Length
 async function fetchWithProgress(url, method) {
@@ -53,19 +45,11 @@ async function resample(audio, from, to, tail = 0) {
   return (await ctx.startRendering()).getChannelData(0);
 }
 
-async function runWorklet(audio, makeNode, moduleUrl, sr = 48000) {
-  const ctx = new OfflineAudioContext(1, Math.ceil(audio.length * sr / 24000) + sr, sr);
-  await ctx.audioWorklet.addModule(moduleUrl);
-  const node = await makeNode(ctx);
-  const buf = ctx.createBuffer(1, audio.length, 24000);
-  buf.copyToChannel(audio, 0);
-  const src = ctx.createBufferSource();
-  src.buffer = buf;
-  src.connect(node).connect(ctx.destination);
-  src.start();
-  const out = (await ctx.startRendering()).getChannelData(0);
-  if (node.destroy) node.destroy();
-  return resample(out, sr, 24000);
+export function levelInfo(before, after) {
+  const rms = (a) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * a[i]; return Math.sqrt(s / Math.max(1, a.length)); };
+  const a = rms(before), b = rms(after);
+  const delta = 20 * Math.log10(Math.max(1e-9, b) / Math.max(1e-9, a));
+  return { beforeDb: 20 * Math.log10(Math.max(1e-9, a)), afterDb: 20 * Math.log10(Math.max(1e-9, b)), deltaDb: delta };
 }
 
 // Fetch + compile ahead of time so the settings panel can show real progress.
@@ -83,8 +67,8 @@ export async function preloadNoiseFilter(method) {
       await dfLoad;
     } else {
       if (!rnLoad) {
-        const wasm = await fetchWithProgress(simdOk() ? RN_SIMD : RN_WASM, method);
-        rnLoad = import(RN_MODULE).then((mod) => ({ mod, wasm }));
+        await fetchWithProgress(RN_SYNC, method);   // warms the browser cache
+        rnLoad = import(RN_SYNC).then((m) => m.Rnnoise.load());
       }
       await rnLoad;
     }
@@ -96,15 +80,21 @@ export async function preloadNoiseFilter(method) {
   }
 }
 
-// ~110 KB WASM, 48 kHz AudioWorklet. Fast, but can sound muffled/metallic.
+// Synchronous RNNoise frames (WASM) — no AudioWorklet timing races.
 export async function filterRNNoise(audio) {
   if (!rnLoad) await preloadNoiseFilter('rnnoise');
-  const { mod, wasm } = await rnLoad;
-  return runWorklet(
-    audio,
-    (ctx) => new mod.RnnoiseWorkletNode(ctx, { wasmBinary: wasm, maxChannels: 1 }),
-    RN_WORKLET,
-  );
+  const rn = await rnLoad;
+  const state = rn.createDenoiseState();
+  const x = await resample(audio, 24000, 48000);
+  const frame = rn.frameSize || 480;
+  const out = new Float32Array(x.length);
+  for (let i = 0; i + frame <= x.length; i += frame) {
+    const piece = x.subarray(i, i + frame);
+    state.processFrame(piece);   // mutates in place
+    out.set(piece, i);
+  }
+  state.destroy();
+  return resample(out, 48000, 24000);
 }
 
 // DeepFilterNet3, ~8 MB model + ~14 MB WASM, 48 kHz AudioWorklet.
@@ -112,24 +102,25 @@ export async function filterRNNoise(audio) {
 export async function filterDeepFilterNet(audio) {
   if (!dfLoad) await preloadNoiseFilter('deepfilternet');
   const mod = await dfLoad;
-  return runWorklet(
-    audio,
-    async (ctx) => {
-      const w = await mod.createDeepFilterNetAudioWorklet(ctx, {
-        speechAttenuationDb: 25,
-        pauseAttenuationDb: 25,
-        bypassUntilReady: false,
-        readyTimeoutMs: 20000,
-      });
-      const elapsed = ctx.state === 'running';
-      await Promise.race([
-        w.ready,
-        new Promise((res) => setTimeout(res, elapsed ? 3000 : 8000)),
-      ]);
-      return w.node;
-    },
-    DF_WORKLET,
-  );
+  const ctx = new OfflineAudioContext(1, Math.ceil(audio.length * 2) + 48000, 48000);
+  await ctx.audioWorklet.addModule(DF_WORKLET);
+  const w = await mod.createDeepFilterNetAudioWorklet(ctx, {
+    speechAttenuationDb: 25,
+    pauseAttenuationDb: 25,
+    bypassUntilReady: false,
+    readyTimeoutMs: 20000,
+  });
+  const buf = ctx.createBuffer(1, audio.length, 24000);
+  buf.copyToChannel(audio, 0);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(w.node).connect(ctx.destination);
+  src.start();
+  const rendering = ctx.startRendering();       // start first: worklet messages flow while rendering
+  await Promise.race([w.ready, new Promise((r) => setTimeout(r, 15000))]);
+  const out = (await rendering).getChannelData(0);
+  w.dispose();
+  return resample(out, 48000, 24000);
 }
 
 export async function applyNoiseFilter(audio, method) {
@@ -139,7 +130,7 @@ export async function applyNoiseFilter(audio, method) {
     const out = method === 'deepfilternet'
       ? await filterDeepFilterNet(audio)
       : await filterRNNoise(audio);
-    report({ phase: 'ready', method });
+    report({ phase: 'ready', method, ...levelInfo(audio, out) });
     return out;
   } catch (e) {
     report({ phase: 'error', method, error: e?.message || String(e) });

@@ -740,8 +740,9 @@ setFilterProgress((p) => {
     status.textContent = 'Filtering audio with ' + p.method + '…';
   } else if (p.phase === 'ready') {
     wrap.hidden = false; bar.style.width = '100%'; pct.textContent = '';
-    status.textContent = 'Ready — ' + p.method;
-    setTimeout(() => { if (!wrap.hidden) wrap.hidden = true; }, 1500);
+    const d = typeof p.deltaDb === 'number' ? ` · level ${p.deltaDb >= 0 ? '+' : ''}${p.deltaDb.toFixed(1)} dB` : '';
+    status.textContent = 'Ready — ' + p.method + d;
+    setTimeout(() => { if (!wrap.hidden) wrap.hidden = true; }, 2500);
   } else if (p.phase === 'error') {
     wrap.hidden = false; bar.style.width = '0%'; pct.textContent = '';
     status.textContent = 'Filter failed: ' + p.error;
