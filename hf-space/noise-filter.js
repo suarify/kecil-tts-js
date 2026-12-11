@@ -4,12 +4,15 @@
 // colour clean synthetic speech. Enable from the Effects lab only if useful.
 
 const RN_SYNC = './noise/rnnoise-sync.js';
+const GT_MODULE = './noise/rnnoise/index.js';        // @sapphi-red/web-noise-suppressor index (exports GtcrnWorkletNode)
+const GT_WASM = './noise/gtcrn/gtcrn.wasm';
+const GT_WORKLET = './noise/gtcrn/workletProcessor.js';
 const DF_MODULE = './noise/deepfilternet.js';
 const DF_WASM = new URL('./noise/assets/deepfilternet/df_bg.wasm', import.meta.url).href;
 const DF_MODEL = new URL('./noise/assets/deepfilternet/DeepFilterNet3_onnx.tar.gz', import.meta.url).href;
 const DF_WORKLET = new URL('./noise/assets/deepfilternet-worklet-processor.js', import.meta.url).href;
 
-let rnLoad, dfLoad, progressCb = null;
+let rnLoad, dfLoad, gtLoad, progressCb = null;
 
 export function setFilterProgress(cb) { progressCb = cb; }
 function report(p) { if (progressCb) { try { progressCb(p); } catch (e) { /* ignore UI errors */ } } }
@@ -65,6 +68,9 @@ export async function preloadNoiseFilter(method) {
         dfLoad = Promise.resolve(mod);
       }
       await dfLoad;
+    } else if (method === 'gtcrn') {
+      if (!gtLoad) gtLoad = Promise.all([fetchWithProgress(GT_WASM, method), import(GT_MODULE)]);
+      await gtLoad;
     } else {
       if (!rnLoad) {
         await fetchWithProgress(RN_SYNC, method);   // warms the browser cache
@@ -75,7 +81,9 @@ export async function preloadNoiseFilter(method) {
     report({ phase: 'ready', method, pct: 100 });
   } catch (e) {
     report({ phase: 'error', method, error: e?.message || String(e) });
-    if (method === 'deepfilternet') dfLoad = null; else rnLoad = null;
+    if (method === 'deepfilternet') dfLoad = null;
+    else if (method === 'gtcrn') gtLoad = null;
+    else rnLoad = null;
     throw e;
   }
 }
@@ -123,13 +131,42 @@ export async function filterDeepFilterNet(audio) {
   return resample(out, 48000, 24000);
 }
 
+// GTCRN: modern light speech restoration WASM (~197 KB), 48 kHz AudioWorklet.
+// Used only as a post-generation "voice fix" pass, never per streaming chunk.
+export async function filterGTCRN(audio) {
+  if (!gtLoad) await preloadNoiseFilter('gtcrn');
+  const [wasm, mod] = await gtLoad;
+  const up = await resample(audio, 24000, 48000);
+  const head = 48000;                               // 1 s lead-in for worklet init
+  const padded = new Float32Array(head + up.length);
+  padded.set(up, head);
+  const ctx = new OfflineAudioContext(1, padded.length + 4800, 48000);
+  await ctx.audioWorklet.addModule(GT_WORKLET);
+  const node = new mod.GtcrnWorkletNode(ctx, { wasmBinary: wasm, maxChannels: 1 });
+  const buf = ctx.createBuffer(1, padded.length, 48000);
+  buf.copyToChannel(padded, 0);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  src.connect(node).connect(ctx.destination);
+  src.start();
+  const rendered = (await ctx.startRendering()).getChannelData(0);
+  node.destroy();
+  const tail = rendered.subarray(head, head + up.length);
+  const out = await resample(tail, 48000, 24000);
+  let e = 0; for (let i = 0; i < out.length; i++) e += out[i] * out[i];
+  if (Math.sqrt(e / Math.max(1, out.length)) < 1e-4) throw new Error('GTCRN produced silence');
+  return out;
+}
+
 export async function applyNoiseFilter(audio, method) {
   if (!audio || !audio.length) return audio;
   report({ phase: 'filtering', method });
   try {
     const out = method === 'deepfilternet'
       ? await filterDeepFilterNet(audio)
-      : await filterRNNoise(audio);
+      : method === 'gtcrn'
+        ? await filterGTCRN(audio)
+        : await filterRNNoise(audio);
     report({ phase: 'ready', method, ...levelInfo(audio, out) });
     return out;
   } catch (e) {

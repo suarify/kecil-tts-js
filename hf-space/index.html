@@ -625,6 +625,7 @@ Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari
           <label>Method <select id="nsMethod">
             <option value="rnnoise">RNNoise — light, ~150 KB WASM</option>
             <option value="deepfilternet">DeepFilterNet v3 — best, ~23 MB first load</option>
+            <option value="gtcrn">Voice fix / restore (GTCRN WASM, ~200 KB, after generation)</option>
             <option value="clearervoice" disabled>ClearerVoice — needs manual ONNX export</option>
           </select></label>
         </div>
@@ -726,7 +727,7 @@ let tts, lastAudio, lastRawAudio;   // declared early: drawSpeakers()/speedStrip
 // optional noise suppression (off by default; saved per browser)
 const NS_KEY = 'kecil-noise-filter';
 const ns = { on: false, method: 'rnnoise' };
-try { const s = JSON.parse(localStorage.getItem(NS_KEY) || '{}'); ns.on = !!s.on; ns.method = s.method === 'deepfilternet' ? 'deepfilternet' : 'rnnoise'; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(NS_KEY) || '{}'); ns.on = !!s.on; ns.method = ['deepfilternet', 'gtcrn'].includes(s.method) ? s.method : 'rnnoise'; } catch (e) {}
 function saveNs() { try { localStorage.setItem(NS_KEY, JSON.stringify(ns)); } catch (e) {} }
 function nsNote(msg) { const el = $('nsStatus'); if (el) el.textContent = msg || ''; }
 setFilterProgress((p) => {
@@ -762,7 +763,7 @@ $('nsOn').onchange = () => {
 };
 $('nsMethod').onchange = () => {
   ns.method = $('nsMethod').value; saveNs(); updateNsTag();
-  if (ns.on) preloadNoiseFilter(ns.method).catch(() => {});
+  if (ns.on || ns.method === 'gtcrn') preloadNoiseFilter(ns.method).catch(() => {});   // background load
   nsNote(ns.on ? 'Filter on: ' + ns.method : '');
 };
 const SPEAKERS = {
@@ -1016,7 +1017,7 @@ $('go').onclick = async () => {
     for await (const c of tts.stream($('t').value, { speed })) {
       rawParts.push(c);
       let out = c;
-      if (ns.on) { try { out = await applyNoiseFilter(c, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = c; } }
+      if (ns.on && ns.method !== 'gtcrn') { try { out = await applyNoiseFilter(c, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = c; } }
       next = playChunk(out, next); parts.push(out);
       if (firstT === null) firstT = (performance.now() - t0) / 1000;
       lastAudio = joinParts(parts);                    // download/replay work while streaming, not only at the end
@@ -1026,10 +1027,16 @@ $('go').onclick = async () => {
     const { audio } = await tts.speak($('t').value, { speed });
     rawParts.push(audio);
     let out = audio;
-    if (ns.on) { try { out = await applyNoiseFilter(audio, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = audio; } }
+    if (ns.on && ns.method !== 'gtcrn') { try { out = await applyNoiseFilter(audio, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = audio; } }
     parts.push(out); firstT = (performance.now() - t0) / 1000; playChunk(out, next);
   }
   lastAudio = joinParts(parts); lastRawAudio = joinParts(rawParts);
+  // GTCRN is a post-generation voice fix: load in background, run only once audio is complete.
+  if (ns.on && ns.method === 'gtcrn') {
+    nsNote('Voice fix loading / running after generation…');
+    try { lastAudio = await applyNoiseFilter(lastRawAudio, 'gtcrn'); }
+    catch (e) { nsNote('Voice fix failed: ' + (e.message || e)); lastAudio = lastRawAudio; }
+  }
   $('nsPreviewRow').hidden = false; updateNsTag(); const n = lastAudio.length;
   const s = (performance.now() - t0) / 1000, sec = n / 24000;
   $('info').textContent = `${$('st').checked ? `first audio after ${firstT.toFixed(2)} s (streaming starts playback sooner; total synthesis is unchanged); ` : ''}${sec.toFixed(2)} s of audio in ${s.toFixed(2)} s on ${tts.device} (${(sec / s).toFixed(1)}x real time).`;
