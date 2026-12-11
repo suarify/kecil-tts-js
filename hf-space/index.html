@@ -899,7 +899,8 @@ const PRESETS = {
   'No effects': {}, 'Warm + presence': { bdG: 3, prG: 3, aiG: 2, mG: -1 }, 'Brighter': { prG: 4, aiG: 5, exM: .35 },
   'Haas double': { l2G: .45, l2D: 18, l2M: .8, l2R: .6, l2P: .7 }, 'Chorus thick': { l2G: .5, l2D: 24, l2M: 3.5, l2R: .9, l2P: -.5 },
   'Drag tail': { ecM: .35, ecT: 140, ecF: .45, l2G: .25, l2D: 35, l2M: 2, l2R: .4 }, 'Small room': { rvM: .22, rvD: .45 },
-  'Smooth the robot (try)': { bdG: 2, prG: 2.5, aiG: 2, exM: .25, l2G: .35, l2D: 12, l2M: 2.2, l2R: 1.4, l2P: .5, rvM: .12, rvD: .35 }
+  'Smooth the robot (try)': { bdG: 2, prG: 2.5, aiG: 2, exM: .25, l2G: .35, l2D: 12, l2M: 2.2, l2R: 1.4, l2P: .5, rvM: .12, rvD: .35 },
+  'Voice fix (for TTS)': { bdG: 4, prG: 5, aiG: 3, exM: .45, l2G: .4, l2D: 14, l2M: 2.5, l2R: 1.2, l2P: .45, rvM: .1, rvD: .3, mG: -1 }
 };
 let fp = { ...FXD };
 const curve = (d) => { const n = 1024, c = new Float32Array(n), k = 1 + d * 40; for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; c[i] = Math.tanh(k * x) / Math.tanh(k); } return c; };
