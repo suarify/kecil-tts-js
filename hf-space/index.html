@@ -577,6 +577,12 @@ Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari
 <div class="waveform-card"><div class="waveform-bars" id="waveformBars"></div>
     <canvas id="wave" class="wave" width="760" height="92" aria-label="Waveform of the generated speech"></canvas></div>
     <p class="micro" id="info" hidden></p>
+    <div class="row" id="nsPreviewRow" hidden style="align-items:center;gap:8px">
+      <span class="micro">Preview:</span>
+      <button class="sec" id="nsPreviewOff" type="button">Original</button>
+      <button class="sec" id="nsPreviewOn" type="button">Filtered</button>
+      <span class="tag" id="nsActiveTag" hidden></span>
+    </div>
     <p class="micro" hidden>Phonemes: <code id="ph"></code></p>
     <textarea id="t" rows="3">Selamat pagi, boleh saya bantu encik hari ini?</textarea>
     <div class="chips row" id="chips"></div>
@@ -622,7 +628,14 @@ Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari
             <option value="clearervoice" disabled>ClearerVoice — needs manual ONNX export</option>
           </select></label>
         </div>
-        <p class="note" id="nsStatus"></p>
+        <div id="nsProgress" hidden style="margin-top:10px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="flex:1;height:8px;border-radius:99px;background:#dbe6ec;overflow:hidden"><i id="nsBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#1f9a9a,#7fd6d6);transition:width .2s"></i></div>
+            <span id="nsPct" class="micro">0%</span>
+          </div>
+          <p class="micro" id="nsStatus" style="margin:6px 0 0"></p>
+        </div>
+        <p class="note" id="nsHint" style="margin:8px 0 0"></p>
       </div>
     </details>
   </section></div>
@@ -707,18 +720,50 @@ Kecil-TTS-8M is open source (Apache-2.0): free to use, but please credit <b>Suar
 </footer>
 <script type="module">
 import { Suaradee } from './kecil.js';
-import { applyNoiseFilter } from './noise-filter.js';
+import { applyNoiseFilter, preloadNoiseFilter, setFilterProgress } from './noise-filter.js';
 const $ = (id) => document.getElementById(id);
-let tts, lastAudio;   // declared early: drawSpeakers()/speedStrip()/resize listener use them before load()
+let tts, lastAudio, lastRawAudio;   // declared early: drawSpeakers()/speedStrip()/resize listener use them before load()
 // optional noise suppression (off by default; saved per browser)
 const NS_KEY = 'kecil-noise-filter';
 const ns = { on: false, method: 'rnnoise' };
 try { const s = JSON.parse(localStorage.getItem(NS_KEY) || '{}'); ns.on = !!s.on; ns.method = s.method === 'deepfilternet' ? 'deepfilternet' : 'rnnoise'; } catch (e) {}
 function saveNs() { try { localStorage.setItem(NS_KEY, JSON.stringify(ns)); } catch (e) {} }
 function nsNote(msg) { const el = $('nsStatus'); if (el) el.textContent = msg || ''; }
+setFilterProgress((p) => {
+  const wrap = $('nsProgress'), bar = $('nsBar'), pct = $('nsPct'), status = $('nsStatus');
+  if (!wrap || !bar) return;
+  if (p.phase === 'loading') {
+    wrap.hidden = false; bar.style.width = (p.pct || 0) + '%'; pct.textContent = (p.pct || 0) + '%';
+    status.textContent = `Loading ${p.method}… ${p.pct || 0}%`;
+  } else if (p.phase === 'filtering') {
+    wrap.hidden = false; bar.style.width = '100%'; pct.textContent = '…';
+    status.textContent = 'Filtering audio with ' + p.method + '…';
+  } else if (p.phase === 'ready') {
+    wrap.hidden = false; bar.style.width = '100%'; pct.textContent = '';
+    status.textContent = 'Ready — ' + p.method;
+    setTimeout(() => { if (!wrap.hidden) wrap.hidden = true; }, 1500);
+  } else if (p.phase === 'error') {
+    wrap.hidden = false; bar.style.width = '0%'; pct.textContent = '';
+    status.textContent = 'Filter failed: ' + p.error;
+  }
+});
+function updateNsTag() {
+  const tag = $('nsActiveTag');
+  if (!tag) return;
+  tag.hidden = !ns.on;
+  tag.textContent = ns.on ? '◉ ' + ns.method + ' applied' : '○ original';
+}
 $('nsOn').checked = ns.on; $('nsMethod').value = ns.method;
-$('nsOn').onchange = () => { ns.on = $('nsOn').checked; saveNs(); nsNote(ns.on ? 'Filter on: ' + ns.method : ''); };
-$('nsMethod').onchange = () => { ns.method = $('nsMethod').value; saveNs(); nsNote(ns.on ? 'Filter on: ' + ns.method : ''); };
+$('nsOn').onchange = () => {
+  ns.on = $('nsOn').checked; saveNs(); updateNsTag();
+  if (ns.on) preloadNoiseFilter(ns.method).catch(() => {});
+  nsNote(ns.on ? 'Filter on: ' + ns.method : 'Filter off');
+};
+$('nsMethod').onchange = () => {
+  ns.method = $('nsMethod').value; saveNs(); updateNsTag();
+  if (ns.on) preloadNoiseFilter(ns.method).catch(() => {});
+  nsNote(ns.on ? 'Filter on: ' + ns.method : '');
+};
 const SPEAKERS = {
   yati: { name: 'Yati', sub: 'female', card: 'https://huggingface.co/Suarify/kecil-tts-yati-v0.4.1',
     versions: [['Suarify/kecil-tts-yati-v0.5.0', 'v0.5 (latest)'], ['Suarify/kecil-tts-yati-v0.4.1', 'v0.4.1'], ['Suarify/kecil-tts-yati-v0.4', 'v0.4'], ['Suarify/kecil-tts-yati-v0.3', 'v0.3'], ['Suarify/kecil-tts-yati-v0.2', 'v0.2'], ['Suarify/kecil-tts-yati-v0.1', 'v0.1']] },
@@ -964,9 +1009,10 @@ $('go').onclick = async () => {
   await ensureAudio();
   $('ph').textContent = tts.phonemize($('t').value).join(' | ');
   const t0 = performance.now();   // time ONLY synthesis, not audio-context/FX setup
-  const speed = +$('sp').value, parts = []; let next = AC.currentTime + 0.06, firstT = null;
+  const speed = +$('sp').value, parts = [], rawParts = []; let next = AC.currentTime + 0.06, firstT = null;
   if ($('st').checked) {
     for await (const c of tts.stream($('t').value, { speed })) {
+      rawParts.push(c);
       let out = c;
       if (ns.on) { try { out = await applyNoiseFilter(c, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = c; } }
       next = playChunk(out, next); parts.push(out);
@@ -976,11 +1022,13 @@ $('go').onclick = async () => {
     }
   } else {
     const { audio } = await tts.speak($('t').value, { speed });
+    rawParts.push(audio);
     let out = audio;
     if (ns.on) { try { out = await applyNoiseFilter(audio, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = audio; } }
     parts.push(out); firstT = (performance.now() - t0) / 1000; playChunk(out, next);
   }
-  lastAudio = joinParts(parts); const n = lastAudio.length;
+  lastAudio = joinParts(parts); lastRawAudio = joinParts(rawParts);
+  $('nsPreviewRow').hidden = false; updateNsTag(); const n = lastAudio.length;
   const s = (performance.now() - t0) / 1000, sec = n / 24000;
   $('info').textContent = `${$('st').checked ? `first audio after ${firstT.toFixed(2)} s (streaming starts playback sooner; total synthesis is unchanged); ` : ''}${sec.toFixed(2)} s of audio in ${s.toFixed(2)} s on ${tts.device} (${(sec / s).toFixed(1)}x real time).`;
   speedStrip(sec / s, s, firstT, tts.device, sec, $('st').checked);
@@ -990,6 +1038,22 @@ $('go').onclick = async () => {
   $('go').disabled = false;
 };
 $('replay').onclick = async () => { if (!lastAudio) return; await ensureAudio(); waveStart = AC.currentTime + 0.03; playChunk(lastAudio, waveStart); startPlayhead(); };
+$('nsPreviewOff').onclick = async () => {
+  if (!lastRawAudio) return;
+  await ensureAudio();
+  lastAudio = lastRawAudio; ns.on = false; $('nsOn').checked = false; saveNs(); updateNsTag();
+  nsNote('Previewing original (unfiltered)');
+  waveStart = AC.currentTime + 0.05; drawWave(lastAudio, 0); playChunk(lastAudio, waveStart); startPlayhead();
+};
+$('nsPreviewOn').onclick = async () => {
+  if (!lastRawAudio) return;
+  await ensureAudio();
+  ns.on = true; $('nsOn').checked = true; saveNs(); updateNsTag();
+  try { lastAudio = await applyNoiseFilter(lastRawAudio, ns.method); }
+  catch (e) { nsNote('Filter failed: ' + (e.message || e)); lastAudio = lastRawAudio; }
+  nsNote('Previewing filtered: ' + ns.method);
+  waveStart = AC.currentTime + 0.05; drawWave(lastAudio, 0); playChunk(lastAudio, waveStart); startPlayhead();
+};
 $('dlraw').onclick = () => lastAudio && download(wav(lastAudio, 24000), speaker + '.wav');
 $('dlquick').onclick = () => lastAudio && download(wav(lastAudio, 24000), speaker + '.wav');
 $('dlfx').onclick = async () => {
