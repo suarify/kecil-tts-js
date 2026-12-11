@@ -611,6 +611,20 @@ Bahasa Melayu: Kecil TTS ialah model teks-ke-suara Bahasa Melayu yang kecil dari
     <p class="info">Shape the voice after it is made: tone, a delayed second layer (doubling / chorus), an echo tail and a small room. Everything runs in your browser, live while it plays. Pick a preset or move the sliders (double-click a slider to reset it).</p>
     <div class="row"><select id="pre"></select><button class="sec" id="fxreset">Reset</button><button class="sec" id="dlraw" disabled>Download wav</button><button class="sec" id="dlfx" disabled>Download wav with effects</button></div>
     <div class="fx" id="fx"></div>
+    <details id="nsDetails" style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Noise suppression (optional, off by default)</summary>
+      <div style="padding-top:10px">
+        <p class="info">Runs a denoiser on each streamed chunk and on the downloaded WAV. These models are built for noisy microphone input, so they can colour clean synthetic speech — listen before relying on them.</p>
+        <div class="row">
+          <label class="check" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="nsOn"> Enable noise filter</label>
+          <label>Method <select id="nsMethod">
+            <option value="rnnoise">RNNoise — light, ~150 KB WASM</option>
+            <option value="deepfilternet">DeepFilterNet v3 — best, ~23 MB first load</option>
+            <option value="clearervoice" disabled>ClearerVoice — needs manual ONNX export</option>
+          </select></label>
+        </div>
+        <p class="note" id="nsStatus"></p>
+      </div>
+    </details>
   </section></div>
   <div class="modal-wrap" id="edgeModal" hidden><section class="card modal-card" id="edge"><button class="modal-close" id="edgeClose" aria-label="Close">&#215;</button><h2 data-i18n="edgeh">Runs anywhere: edge, IoT, kiosk, vending machine</h2>
     <div class="edge">
@@ -693,8 +707,18 @@ Kecil-TTS-8M is open source (Apache-2.0): free to use, but please credit <b>Suar
 </footer>
 <script type="module">
 import { Suaradee } from './kecil.js';
+import { applyNoiseFilter } from './noise-filter.js';
 const $ = (id) => document.getElementById(id);
 let tts, lastAudio;   // declared early: drawSpeakers()/speedStrip()/resize listener use them before load()
+// optional noise suppression (off by default; saved per browser)
+const NS_KEY = 'kecil-noise-filter';
+const ns = { on: false, method: 'rnnoise' };
+try { const s = JSON.parse(localStorage.getItem(NS_KEY) || '{}'); ns.on = !!s.on; ns.method = s.method === 'deepfilternet' ? 'deepfilternet' : 'rnnoise'; } catch (e) {}
+function saveNs() { try { localStorage.setItem(NS_KEY, JSON.stringify(ns)); } catch (e) {} }
+function nsNote(msg) { const el = $('nsStatus'); if (el) el.textContent = msg || ''; }
+$('nsOn').checked = ns.on; $('nsMethod').value = ns.method;
+$('nsOn').onchange = () => { ns.on = $('nsOn').checked; saveNs(); nsNote(ns.on ? 'Filter on: ' + ns.method : ''); };
+$('nsMethod').onchange = () => { ns.method = $('nsMethod').value; saveNs(); nsNote(ns.on ? 'Filter on: ' + ns.method : ''); };
 const SPEAKERS = {
   yati: { name: 'Yati', sub: 'female', card: 'https://huggingface.co/Suarify/kecil-tts-yati-v0.4.1',
     versions: [['Suarify/kecil-tts-yati-v0.5.0', 'v0.5 (latest)'], ['Suarify/kecil-tts-yati-v0.4.1', 'v0.4.1'], ['Suarify/kecil-tts-yati-v0.4', 'v0.4'], ['Suarify/kecil-tts-yati-v0.3', 'v0.3'], ['Suarify/kecil-tts-yati-v0.2', 'v0.2'], ['Suarify/kecil-tts-yati-v0.1', 'v0.1']] },
@@ -943,13 +967,18 @@ $('go').onclick = async () => {
   const speed = +$('sp').value, parts = []; let next = AC.currentTime + 0.06, firstT = null;
   if ($('st').checked) {
     for await (const c of tts.stream($('t').value, { speed })) {
-      next = playChunk(c, next); parts.push(c);
+      let out = c;
+      if (ns.on) { try { out = await applyNoiseFilter(c, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = c; } }
+      next = playChunk(out, next); parts.push(out);
       if (firstT === null) firstT = (performance.now() - t0) / 1000;
       lastAudio = joinParts(parts);                    // download/replay work while streaming, not only at the end
       for (const id of ['replay', 'dlraw', 'dlfx', 'dlquick']) $(id).disabled = false;
     }
   } else {
-    const { audio } = await tts.speak($('t').value, { speed }); parts.push(audio); firstT = (performance.now() - t0) / 1000; playChunk(audio, next);
+    const { audio } = await tts.speak($('t').value, { speed });
+    let out = audio;
+    if (ns.on) { try { out = await applyNoiseFilter(audio, ns.method); } catch (e) { nsNote('Filter failed: ' + (e.message || e)); out = audio; } }
+    parts.push(out); firstT = (performance.now() - t0) / 1000; playChunk(out, next);
   }
   lastAudio = joinParts(parts); const n = lastAudio.length;
   const s = (performance.now() - t0) / 1000, sec = n / 24000;
