@@ -169,7 +169,6 @@ UTMOS22-strong at 16 kHz on a fixed 80 sentence set, 40 general, 20 code switch 
 
 | Model | UTMOS mean | UTMOS p10 |
 | --- | ---: | ---: |
-| Chatterbox teacher clips (ceiling) | 3.553 | 3.162 |
 | Yati v0.5 | 2.275 | 1.793 |
 | Yati v0.4.1 | 2.158 | 1.738 |
 | Nicole v0.2 | 1.939 | 1.514 |
@@ -179,20 +178,20 @@ UTMOS22-strong at 16 kHz on a fixed 80 sentence set, 40 general, 20 code switch 
 ```mermaid
 xychart-beta
     title "UTMOS22-strong mean (higher is better, 80-sentence set)"
-    x-axis ["Teacher", "Yati v0.5", "Yati v0.4.1", "Nicole v0.2", "Firdaus v0.1", "Michael v0.3.1"]
+    x-axis ["Yati v0.5", "Yati v0.4.1", "Nicole v0.2", "Firdaus v0.1", "Michael v0.3.1"]
     y-axis "UTMOS mean" 0 --> 4
-    bar [3.553, 2.275, 2.158, 1.939, 1.843, 1.813]
+    bar [2.275, 2.158, 1.939, 1.843, 1.813]
 ```
 
 ```mermaid
 xychart-beta
     title "Share of test sentences at or below 8% CER (higher is better)"
-    x-axis ["Yati v0.4", "Michael C4", "Michael v0.2"]
+    x-axis ["Yati v0.4", "Michael v0.3.x", "Michael v0.2"]
     y-axis "Share (%)" 0 --> 100
     bar [68, 55, 49]
 ```
 
-Read the two families of numbers separately. UTMOS predicts how a voice sounds, while CER tells whether the words arrive. Yati v0.5 is the clearest and most natural of the set, but its gain over v0.4.1 is only +0.12 UTMOS and was not clearly perceptible in a blind loudness matched test. The teacher ceiling is about 1.28 UTMOS above it. Nicole v0.2 fixes loudness rather than naturalness, and Firdaus v0.1 is published at the owner request despite a robotic sound. No published CER exists for Nicole or Firdaus. Recognition CER is in the limitations section below.
+Read the two families of numbers separately. UTMOS predicts how a voice sounds, while CER tells whether the words arrive. Yati v0.5 is the clearest and most natural of the set, but its gain over v0.4.1 is only +0.12 UTMOS and was not clearly perceptible in a blind loudness matched test. Nicole v0.2 fixes loudness rather than naturalness, and Firdaus v0.1 sounds robotic. No published CER exists for Nicole or Firdaus. Recognition CER is in the limitations section below.
 
 ### Signal path
 
@@ -200,7 +199,7 @@ Malay text is normalized and converted to phonemes by the bundled G2P. The ONNX 
 
 ## How it compares to other small TTS models
 
-Small open TTS models are plentiful, but published Malay voices are rare. Most tiny systems are English only. The multilingual ones usually cover Bahasa Indonesia, which is related to Bahasa Melayu but not interchangeable, and their G2P and training data target different vowels and rhythm.
+Small open TTS models are plentiful, but published Malay voices are rare. Most tiny systems are English only. The multilingual ones usually cover Bahasa Indonesia, which is related to Bahasa Melayu but not interchangeable, and their G2P targets different vowels and rhythm.
 
 | System | Inference parameters | Download size | Languages | Bahasa Melayu | License |
 | --- | ---: | --- | --- | --- | --- |
@@ -236,12 +235,12 @@ What this means in practice:
 
 ## Known limitations and measured error rates
 
-Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters in the training clips, so 0% is not realistic. Differences under about 1.5 points are noise.
+Recognition scores use Whisper large-v3 character error rate, shown as median / capped mean. Whisper itself misreads about 9% of characters on held-out inputs, so 0% is not realistic. Differences under about 1.5 points are noise.
 
 | Model | 200 sentence test | 60 sentence held-out | Sentences at or below 8% CER |
 | --- | --- | --- | --- |
 | Yati v0.4/v0.5 | 5.5% / 9.5% | 4.8% / 8.5% | 68% |
-| Michael C4 / v0.3.x | 6.9% / 10.6% | 2.2% / 8.2% | 55% |
+| Michael v0.3.x | 6.9% / 10.6% | 2.2% / 8.2% | 55% |
 
 Yati with mixed Malay and English words is about 17.9% / 24.9%, clearly the weak spot.
 
@@ -249,9 +248,9 @@ Caveats users should know:
 
 - Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
 - English words and long sentences are the documented weak spots.
-- Audio quality is not studio grade. Yati v0.5 scores 2.275 UTMOS against a 3.553 teacher reference, and Michael scores 1.813.
+- Audio quality is not studio grade. Yati v0.5 scores 2.275 UTMOS, and Michael scores 1.813.
 - Yati has about 18% voiced dropouts in the F0 path and can have a faint watery tail at sentence ends.
-- Michael carries a slightly damp long vowel timbre from double voice conversion and is less periodic.
+- Michael can sound slightly damp on long vowels and is less periodic.
 - Standard Kecil voices have no emotion or style control.
 - Very long text is chunked, which can change pacing and prosody.
 - Synthetic speech should be disclosed to listeners.

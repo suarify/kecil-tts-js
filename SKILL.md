@@ -171,7 +171,7 @@ Recognition scores use Whisper large-v3 character error rate, shown as median / 
 | Model | 200 sentence test | 60 sentence held-out | Sentences at or below 8% CER |
 | --- | --- | --- | --- |
 | Yati v0.4/v0.5 | 5.5% / 9.5% | 4.8% / 8.5% | 68% |
-| Michael C4 / v0.3.x | 6.9% / 10.6% | 2.2% / 8.2% | 55% |
+| Michael v0.3.x | 6.9% / 10.6% | 2.2% / 8.2% | 55% |
 
 Yati with mixed Malay and English words is about 17.9% / 24.9%, clearly the weak spot.
 
@@ -179,9 +179,9 @@ Tell users:
 
 - Long or rare words, names, acronyms and English loanwords can be mispronounced because the G2P is rule based.
 - English words and long sentences are the documented weak spots.
-- Audio quality is not studio grade. Yati v0.5 scores 2.275 UTMOS against a 3.553 teacher reference, and Michael scores 1.813.
+- Audio quality is not studio grade. Yati v0.5 scores 2.275 UTMOS, and Michael scores 1.813.
 - Yati has about 18% voiced dropouts in the F0 path and can have a faint watery tail at sentence ends.
-- Michael carries a slightly damp long vowel timbre from double voice conversion and is less periodic.
+- Michael can sound slightly damp on long vowels and is less periodic.
 - Standard Kecil voices have no emotion or style control.
 - Very long text is chunked, which can change pacing and prosody.
 - The speech is synthetic and should be disclosed.
@@ -195,4 +195,4 @@ Mitigations: prefer Yati, keep sentences short, spell names the way they should 
 - Cache model instances with `loadTTS()`; models are ~8 MB each.
 - This is synthetic speech. Disclose it when used.
 
-Credits: built by Suarify (https://suarify.my). Inspired by Kokoro; built on Paradee-8M, Kokoro-82M and Chatterbox. See `NOTICE`.
+Credits: built by Suarify (https://suarify.my). See `NOTICE` for attribution.
