@@ -54,7 +54,10 @@ export class Suaradee {
       if (inNode || typeof navigator === 'undefined' || !navigator.gpu) return false;
       try { return !!(await navigator.gpu.requestAdapter()); } catch { return false; }
     };
-    const tries = device !== 'auto' ? [device] : inNode ? ['cpu'] : ((await webgpuOk()) ? ['webgpu', 'wasm'] : ['wasm']);
+    // Sean's graph fails a WebGPU kernel ([Mul] /head/Mul_41) at real text lengths even
+    // though the short warm-up passes, so run Sean on WASM like the 1M graphs.
+    const isSean = typeof model === 'string' && model.includes('kecil-tts-sean');
+    const tries = device !== 'auto' ? [device] : inNode ? ['cpu'] : isSean ? ['wasm'] : ((await webgpuOk()) ? ['webgpu', 'wasm'] : ['wasm']);
     const rules = g2p || createG2P(G2P_OPTIONS);
     let lastErr;
     for (const d of tries) {
