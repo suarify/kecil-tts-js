@@ -43,17 +43,10 @@ export const VOICE_VERSIONS = Object.freeze({
   yati: Object.freeze([
     { id: 'Suarify/kecil-tts-yati-v0.5.0', label: 'v0.5 (latest)' },
     { id: 'Suarify/kecil-tts-yati-v0.4.1', label: 'v0.4.1' },
-    { id: 'Suarify/kecil-tts-yati-v0.4', label: 'v0.4' },
-    { id: 'Suarify/kecil-tts-yati-v0.3', label: 'v0.3' },
-    { id: 'Suarify/kecil-tts-yati-v0.2', label: 'v0.2' },
-    { id: 'Suarify/kecil-tts-yati-v0.1', label: 'v0.1' },
   ]),
   michael: Object.freeze([
     { id: 'Suarify/kecil-tts-michael-v0.3.1', label: 'v0.3.1 (latest)' },
     { id: 'Suarify/kecil-tts-michael-v0.3.0', label: 'v0.3.0' },
-    { id: 'Suarify/kecil-tts-michael-v0.2.2', label: 'v0.2.2' },
-    { id: 'Suarify/kecil-tts-michael-v0.2', label: 'v0.2' },
-    { id: 'Suarify/kecil-tts-michael-v0.1', label: 'v0.1' },
   ]),
   firdaus: Object.freeze([
     { id: 'Suarify/kecil-tts-firdaus-v0.1', label: 'v0.1' },

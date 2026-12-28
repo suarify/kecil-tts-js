@@ -78,7 +78,7 @@ const wav = encodeWav(concatFloat32(chunks), SAMPLE_RATE);
 
 ```js
 await speak('Selamat pagi.', { voice: 'yati', version: 'v0.4.1' });
-await speak('Selamat pagi.', { model: 'Suarify/kecil-tts-yati-v0.4' });
+await speak('Selamat pagi.', { model: 'Suarify/kecil-tts-yati-v0.4.1' });
 ```
 
 For a full agent guide with use cases, voice tables, effect knobs and many examples, read [SKILL.md](https://github.com/suarify/kecil-tts-js/blob/main/SKILL.md).
@@ -87,8 +87,8 @@ For a full agent guide with use cases, voice tables, effect knobs and many examp
 
 | Voice key | Default model | Versions |
 | --- | --- | --- |
-| `yati` (default) | `Suarify/kecil-tts-yati-v0.5.0` | v0.1, v0.2, v0.3, v0.4, v0.4.1, v0.5 |
-| `michael` | `Suarify/kecil-tts-michael-v0.3.1` | v0.1, v0.2, v0.2.2, v0.3.0, v0.3.1 |
+| `yati` (default) | `Suarify/kecil-tts-yati-v0.5.0` | v0.4.1, v0.5 |
+| `michael` | `Suarify/kecil-tts-michael-v0.3.1` | v0.3.0, v0.3.1 |
 | `firdaus` | `Suarify/kecil-tts-firdaus-v0.1` | v0.1 |
 | `nicole` | `Suarify/kecil-tts-nicole-v0.2` | v0.1, v0.2 |
 | `sean` | `Suarify/kecil-tts-sean-v0.1` | v0.1 |
