@@ -964,6 +964,31 @@ header.header-card h1 .h1-8m,h1 .h1-8m{color:#0f766e!important;font-weight:800!i
 textarea::spelling-error,textarea::grammar-error{text-decoration:none!important}
 #fxModal .fx-speed{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 14px!important;color:#451a03!important;font-weight:700!important}
 #fxModal .fx-speed #speed{width:180px}
+
+/* Clay-pop writing: puffy extruded 3D isometric clay text on all copy + textarea */
+h1{
+  transform: perspective(700px) rotateX(13deg) rotateZ(-1.6deg);
+  transform-origin: left center;
+  text-shadow: 0 -1px 1px rgba(255,255,255,.75), 0 2px 0 rgba(146,64,14,.32), 0 4px 0 rgba(146,64,14,.26), 0 6px 0 rgba(146,64,14,.19), 0 9px 0 rgba(146,64,14,.12), 0 14px 22px rgba(120,53,15,.32);
+}
+h2, h3, summary, .card h2, .topbar h2{
+  text-shadow: 0 -1px 1px rgba(255,255,255,.7), 0 2px 0 rgba(146,64,14,.26), 0 4px 0 rgba(146,64,14,.18), 0 7px 12px rgba(120,53,15,.26);
+}
+label, button, select, .tag, .chip, .tag-sun, .stat .lbl, .purpose, footer p, footer a, .links-row, .npm-link{
+  text-shadow: 0 1px 0 rgba(255,255,255,.55), 0 2px 3px rgba(146,64,14,.20);
+}
+textarea{
+  border-radius: 18px !important;
+  font-weight: 600;
+  caret-color: #16a34a;
+  text-shadow: 0 1px 0 rgba(255,255,255,.75), 0 2px 4px rgba(146,64,14,.18);
+  box-shadow: inset 0 3px 6px rgba(255,255,255,.9), inset 0 -7px 13px rgba(146,64,14,.30), inset 3px 0 9px rgba(146,64,14,.14), inset -3px 0 9px rgba(255,255,255,.65), 0 2px 0 rgba(255,255,255,.7) !important;
+}
+textarea::placeholder{ text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+:root[data-theme="dark"] h1{ text-shadow: 0 -1px 1px rgba(255,255,255,.16), 0 2px 0 rgba(0,0,0,.5), 0 4px 0 rgba(0,0,0,.42), 0 7px 0 rgba(0,0,0,.3), 0 12px 20px rgba(0,0,0,.5); }
+:root[data-theme="dark"] h2, :root[data-theme="dark"] h3, :root[data-theme="dark"] summary{ text-shadow: 0 -1px 1px rgba(255,255,255,.12), 0 2px 0 rgba(0,0,0,.45), 0 5px 10px rgba(0,0,0,.4); }
+:root[data-theme="dark"] label, :root[data-theme="dark"] button, :root[data-theme="dark"] .tag, :root[data-theme="dark"] .chip{ text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+:root[data-theme="dark"] textarea{ text-shadow: 0 1px 2px rgba(0,0,0,.6); box-shadow: inset 0 4px 9px rgba(0,0,0,.55), inset 0 -3px 7px rgba(253,224,71,.14), 0 1px 0 rgba(255,255,255,.08) !important; }
 </style>
 </head>
 <div class="sky-decor" aria-hidden="true">
@@ -1312,7 +1337,7 @@ new Audio(URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }))).play();</
     <div style="margin-top:8px">
       Original demo: <a href="https://huggingface.co/spaces/Suarify/kecil-tts-web" target="_blank" rel="noopener">Kecil-TTS web Space ↗</a> ·
       companion: <a href="https://github.com/suarify/kecil-tts-js" target="_blank" rel="noopener">@suarify/kecil-tts on GitHub ↗</a> ·
-      package: <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">@suarify/kecil-tts ↗</a>
+      package: <a href="https://www.npmjs.com/package/@suarify/kecil-tts" target="_blank" rel="noopener">@suarify/kecil-tts ↗</a> &middot; 1M demo: <a href="https://suarify.github.io/kecil-tts-1m-js/" target="_blank" rel="noopener">Kecil TTS 1M</a>
     </div>
   </footer>
 
